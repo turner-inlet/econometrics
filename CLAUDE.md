@@ -16,4 +16,4 @@ Read `README.md` first. Standing rules:
 - The artifact: publish `outputs/site/index.html`; update the existing artifact in place by its URL
   (recorded below) rather than creating a new one.
 
-Artifact URL: (set on first publish)
+Artifact URL: https://claude.ai/artifact/25kRtynmm8Dxkb42jmHG85
