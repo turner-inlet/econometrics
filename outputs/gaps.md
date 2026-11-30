@@ -44,12 +44,12 @@ As of 2026-11-30. Generated from `data/gaps.mjs`.
 - What happened: Network is open; both sites return 403 to automated clients. Not worked around. Agenda items reach the tracker through news coverage for now.
 - Next step: Chapter 119 requests to each Building Department for the same F / S new-construction list; ask each Planning Department for the 2025 to 2026 site plan and rezoning log.
 
-## West Melbourne, Titusville, Cocoa, Rockledge agendas
+## Planning board and council agendas
 
-- Status: next
-- Host: westmelbourne.gov, titusville.com, cocoafl.org, cityofrockledge.org (open)
-- What happened: Reachable. An agenda pass is running; results fold into project stage claims.
-- Next step: None.
+- Status: used
+- Host: westmelbourne.gov, cityofrockledge.org (CivicPlus); titusvillefl / cocoafl / melbournefl / cocoabeachfl .api.civicclerk.com; webapi.legistar.com/v1/brevardfl (all open)
+- What happened: June 2025 to Nov 2026 scanned from packets and minutes. Added Heritage Gateway (245,700 SF, West Melbourne, council 12/1/2026), West Melbourne Business Center Bldgs 3-4, 9075 Ellis Rd, Cirrus flex, Cocoa 3600 Grissom 40 ac, Linde, Rockledge Yellow Place, Melbourne Lansing St. Palm Bay agendas could not be read directly; Melbourne before Oct 2025 not covered.
+- Next step: Next: an agenda importer on the Legistar and CivicClerk APIs (keyword search for rezoning to industrial, site plans, CUPs). Palm Bay: ask the City Clerk for the 2025-2026 P&Z and council packets.
 
 ## Melbourne Airport Authority
 
