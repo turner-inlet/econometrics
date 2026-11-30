@@ -1,7 +1,7 @@
 id,project,building,address,city,submarket,type,competitive,stage,stageDate,sf,sfSrc,delivery,deliverySrc,fwdYear,fwdYearEst,probability,entitlement
 BRV-001,Space Coast Innovation Park,"Phase I, Bldg 1",1325 Perimeter Rd,Titusville,North,Spec Warehouse,true,Under Construction,2026-10,212240,costar-sub,2027-07,hines-scip,2027,false,0.95,false
-BRV-001,Space Coast Innovation Park,"Phase I, Bldg 2",1315 Perimeter Rd,Titusville,North,Spec Warehouse,true,Under Construction,2026-10,206700,costar-sub,2027-06,costar-sub,2027,false,0.95,false
-BRV-001,Space Coast Innovation Park,"Phase I, Bldg 3",1305 Perimeter Rd,Titusville,North,Spec Warehouse,true,Under Construction,2026-10,220100,costar-sub,2027-06,costar-sub,2027,false,0.95,false
+BRV-001,Space Coast Innovation Park,"Phase I, Bldg 2",1315 Perimeter Rd,Titusville,North,Spec Warehouse,true,Under Construction,2026-10,206700,costar-sub,2027-07,hines-scip,2027,false,0.95,false
+BRV-001,Space Coast Innovation Park,"Phase I, Bldg 3",1305 Perimeter Rd,Titusville,North,Spec Warehouse,true,Under Construction,2026-10,220100,costar-sub,2027-07,hines-scip,2027,false,0.95,false
 BRV-001,Space Coast Innovation Park,"Phase II, Bldg 4",7980 Grissom Pky,Titusville,North,Spec Warehouse,true,Proposed,2026-11-30,217560,costar-sub,2028-Q3,hines-scip,2028,false,0.35,false
 BRV-001,Space Coast Innovation Park,"Phase II, Bldg 5",7980 Grissom Pky,Titusville,North,Spec Warehouse,true,Proposed,2026-11-30,248160,costar-sub,2028-Q3,hines-scip,2028,false,0.35,false
 BRV-001,Space Coast Innovation Park,Phase III PID (master plan capacity),,Titusville,North,Spec Warehouse,true,Approved,2026-10-13,3542146,tv-cc-2026-10-13,,,2029,true,0.6,true
