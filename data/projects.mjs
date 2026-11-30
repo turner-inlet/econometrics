@@ -278,8 +278,8 @@ export const projects = [
     type: "Build-to-Suit",
     acres: [c(117, "scd-zeppelin", { note: "city records" }), c(90, "madison-supp", { note: "acres bought" })],
     totalSf: [c(2261088, "wm-projlist-2026-10", { note: "city project list: industrial warehouse SF for the Gateway master plan, plus 55,250 SF commercial" })],
-    parts: [{ name: "Fulfillment building", sf: [c(652000, "scd-zeppelin"), c(652060, "madison-supp"), c(1200000, "wfit-zeppelin", { note: "about, 60 ft tall" })], stage: [st("Proposed", "2025-05-14", "scd-zeppelin"), st("Approved", "2025-12-17", "cp-zeppelin", { note: "amended master plan, 6-1" }), st("Approved", "2026-08-12", "wm-pz-2026-08-12", { note: "site plan submitted" })], delivery: [] }],
-    notes: "About 1,000 jobs. SF conflict: 652k (2025) vs ~1.2M (May 2026 coverage of the expanded footprint). No construction start found. Captive (Amazon-occupied), but the largest single South Brevard project; it competes for labor, trucks and land near John Rodes / I-95.",
+    parts: [{ name: "Fulfillment building", sf: [c(652000, "scd-zeppelin"), c(652060, "madison-supp"), c(1200000, "wfit-zeppelin", { note: "about, 60 ft tall" }), c(1200000, "ft-zeppelin-2026-05", { note: "per search summary; 82.4 ac Amazon site, 739 car / 401 truck spaces" })], stage: [st("Proposed", "2025-05-14", "scd-zeppelin"), st("Approved", "2025-12-17", "cp-zeppelin", { note: "amended master plan, 6-1" }), st("Approved", "2026-08-12", "wm-pz-2026-08-12", { note: "site plan submitted" })], delivery: [] }],
+    notes: "About 1,000 jobs. SF conflict: 652k (2025) vs ~1.2M (May 2026 coverage of the expanded footprint). The 652k figure predates the 12/16/2025 amended master plan: per the council minutes (wm-cc-2025-12-16) Amazon lowered the roof (55 ft at its highest), dropped the multi-height design for a typical single-level warehouse and widened the footprint; Acquest keeps ~14 ac / ~55,000 SF of commercial on US 192. The minutes give no building SF, so the preferred 652k (Madison, 3/2026, repeating the 2025 figure) is likely stale; confirm with the submitted site plan. No construction start found. Captive (Amazon-occupied), but the largest single South Brevard project; it competes for labor, trucks and land near John Rodes / I-95.",
   },
   {
     id: "BRV-061", name: "West Melbourne Business Center", aliases: ["U.S. 192 Business Center", "205 Coastal Ln"],
@@ -380,14 +380,15 @@ export const projects = [
     id: "BRV-103", name: "SpaceX Gigabay (Florida)",
     developer: [c("SpaceX", "se-gigabay")], address: "KSC, Roberts Rd area", city: "Federal / Space Florida", area: "Spaceport",
     type: "Aerospace",
-    parts: [{ name: "Gigabay", sf: [c(815000, "se-gigabay")], stage: [st("Under Construction", "2025-01-31", "se-gigabay")], delivery: [c("2026-08", "se-gigabay", { note: "FAA documents" }), c("end of 2026", "se-gigabay")] }],
-    notes: "No 2026 source confirms completion.",
+    parts: [{ name: "Gigabay", sf: [c(815000, "se-gigabay")], stage: [st("Under Construction", "2025-01-31", "se-gigabay"), st("Under Construction", "2026-05-09", "ft-gigabay-2026-05", { note: "still rising; 380 ft tall" })], delivery: [c("2026-08", "se-gigabay", { note: "FAA documents" }), c("end of 2026", "se-gigabay"), c("2026-08", "ft-gigabay-2026-05", { note: "construction expected to last until August 2026" })] }],
+    notes: "No 2026 source confirms completion; latest report found (5/9/2026) has it still under construction. A Florida Tech professor quoted in May 2026 called a 2026 Florida Starship debut increasingly uncertain.",
   },
   {
     id: "BRV-104", name: "SpaceX Florida Starfactory",
     developer: [c("SpaceX", "nsf-starfactory")], address: "KSC", city: "Federal / Space Florida", area: "Spaceport",
     type: "Aerospace",
     parts: [{ name: "Factory", sf: [c(1500000, "nsf-starfactory", { note: "one report" })], stage: [st("Proposed", "2025-04", "nsf-starfactory")], delivery: [] }],
+    notes: "Single source: the 1.5M SF figure is one April 2025 NASASpaceflight report (planned, about 50% larger than the Starbase Starfactory). Rechecked 11/2026: no permit, ERP, NOI or report of construction found for the building itself; the active work at Roberts Rd is the Gigabay (BRV-103). NASA's preliminary draft EA (10/13/2026) covers ~400 ac of new SpaceX campus around Roberts Rd (manufacturing, warehouses, payload processing, a test stand; ~3,300 workers by 2045) and is not yet approved (wesh-spacex-ea). Treat SF and timing as low confidence.",
   },
   {
     id: "BRV-105", name: "Amazon Leo (Kuiper) Support Facility",

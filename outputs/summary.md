@@ -82,7 +82,7 @@ Hand-written read of the 11/30/2026 build. Figures exclude the Spaceport (federa
 - **Versus the broker numbers:** the tracker's CoStar-listed buildings reconcile to CoStar's 2,195,217 SF under construction once two items are removed: Eyster Commons is double listed in CoStar (+93,632 SF), and Launch Commerce Center is 137k per the developer and LBR (CoStar 175k). 13,376 SF of CoStar's total is not itemized in the report. Owner-built plants (Lockheed's 225k in Titusville, L3Harris in Palm Bay) and federal-land factories (SpaceX Gigabay 815k, Blue Origin Horizon 830k, All Points 541k) sit outside CoStar's count, which is why CoStar's 2027 forecast (589k SF of net inventory growth) looks far below the tracker's 2027 total.
 - **Biggest open questions:** Amazon Zeppelin's final building SF (652k vs about 1.2M, within a 2.26M SF master plan) and start date; who the Project Sky and Autobahn users are at MLB; Cranes Creek Commerce's size and user; jurisdiction for Adelon Flex Space (31 ac pending ERP near Babcock and Malabar Rd); and the last 24 months of SJRWMD ERP issuances, which the public map layer does not carry yet.
 
-## Conflicts between sources (18)
+## Conflicts between sources (20)
 
 - Space Coast Innovation Park: Full build-out SF: 1000000 (ns13-scip) vs 2000000 (costar-news-scip)
 - Launch Commerce Center, Building 1: Building SF: 137000 (inlight-lcc) vs 175000 (costar-sub)
@@ -95,7 +95,9 @@ Hand-written read of the 11/30/2026 build. Figures exclude the Spaceport (federa
 - Northrop Grumman Engineering Facility, Engineering building (Building 250): Building SF: 300000 (defpost-northrop) vs 335000 (madison-supp)
 - Northrop Grumman Engineering Facility, Engineering building (Building 250): Building SF: 300000 (lbr-q3) vs 335000 (madison-supp)
 - Amazon Project Zeppelin, Fulfillment building: Building SF: 652000 (scd-zeppelin) vs 1200000 (wfit-zeppelin)
+- Amazon Project Zeppelin, Fulfillment building: Building SF: 652000 (scd-zeppelin) vs 1200000 (ft-zeppelin-2026-05)
 - Amazon Project Zeppelin, Fulfillment building: Building SF: 652060 (madison-supp) vs 1200000 (wfit-zeppelin)
+- Amazon Project Zeppelin, Fulfillment building: Building SF: 652060 (madison-supp) vs 1200000 (ft-zeppelin-2026-05)
 - Amazon Project Zeppelin: Acres: 117 (scd-zeppelin) vs 90 (madison-supp)
 - West Melbourne Business Center: Developer: West Melbourne Business Center, LLC (sjrwmd-erp) vs GPK Property Management / Avid Asset Management (costar-sub)
 - Blue Origin Project Horizon, Upper-stage factory: Building SF: 800000 (jmco-horizon) vs 830000 (spacefl-horizon)
