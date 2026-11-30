@@ -44,7 +44,7 @@ BRV-048,"Melbourne Small Industrial (Atlantis Rd, Sonny Dale Dr, Aurora Rd)",676
 BRV-048,"Melbourne Small Industrial (Atlantis Rd, Sonny Dale Dr, Aurora Rd)",672 Atlantis Rd,,Melbourne,South,Flex,true,Delivered,2025-01,16000,costar-sub,2025-01,costar-sub,,false,1,false
 BRV-048,"Melbourne Small Industrial (Atlantis Rd, Sonny Dale Dr, Aurora Rd)",6940 Sonny Dale Dr,,Melbourne,South,Flex,true,Delivered,2026-03,6000,costar-sub,2026-03,costar-sub,,false,1,false
 BRV-048,"Melbourne Small Industrial (Atlantis Rd, Sonny Dale Dr, Aurora Rd)",2324 Aurora Rd,,Melbourne,South,Flex,true,Proposed,2026-11-30,20000,costar-sub,2027-11,costar-sub,2027,false,0.35,false
-BRV-060,Amazon Project Zeppelin,Fulfillment building,,West Melbourne,South,Build-to-Suit,false,Approved,2026-08-12,652060,madison-supp,,,2029,true,0.6,false
+BRV-060,Amazon Project Zeppelin,Fulfillment building,,West Melbourne,South,Build-to-Suit,false,Approved,2026-08-12,1200000,wfit-zeppelin,,,2029,true,0.6,false
 BRV-061,West Melbourne Business Center,Building 1,,West Melbourne,South,Flex,true,Delivered,2026-03,33024,costar-sub,2026-03,costar-sub,,false,1,false
 BRV-061,West Melbourne Business Center,Building 2,,West Melbourne,South,Flex,true,Delivered,2026-01,23424,costar-sub,2026-01,costar-sub,,false,1,false
 BRV-061,West Melbourne Business Center,Buildings 3 and 4,,West Melbourne,South,Flex,true,Approved,2025-10-23,51720,wm-projlist-2026-10,,,2028,true,0.6,false

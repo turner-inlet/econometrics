@@ -13,7 +13,7 @@ import { specs, leaseComps, saleComps } from "../data/specs.mjs";
 import { fees, feeSources } from "../data/fees.mjs";
 import { HORIZON, STAGE_PROBABILITY, DEFAULT_MONTHS_TO_DELIVERY, COMPETITIVE_TYPES } from "../data/assumptions.mjs";
 import { STAGES, JURISDICTIONS, SUBMARKETS, preferred } from "../lib/model.mjs";
-import { validate, resolve, pivot } from "../lib/resolve.mjs";
+import { validate, resolve, pivot, observedLags, STALE_MONTHS } from "../lib/resolve.mjs";
 import { renderSite } from "../lib/site.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -35,6 +35,7 @@ if (errors.length) {
 if (process.argv.includes("--check")) { console.log(`ok: ${projects.length} projects, ${Object.keys(sources).length} sources`); process.exit(0); }
 
 const { rows, duplicates } = resolve({ projects, sources, asOf: AS_OF });
+const lags = observedLags(projects);
 const live = rows.filter(r => !r.excluded);
 const PIPE = ["Proposed", "Approved", "Permitted", "Under Construction"];
 
@@ -105,7 +106,7 @@ const commentaryMd = existsSync(join(ROOT, "data/commentary.md")) ? readFileSync
 const costarQ = JSON.parse(readFileSync(join(ROOT, "data/costar-quarterly.json"), "utf8"));
 const noiLeads = existsSync(join(ROOT, "data/noi-leads.json")) ? JSON.parse(readFileSync(join(ROOT, "data/noi-leads.json"), "utf8")) : [];
 const geo = existsSync(join(ROOT, "data/geo.json")) ? JSON.parse(readFileSync(join(ROOT, "data/geo.json"), "utf8")) : null;
-const model = { asOf: AS_OF, geo, fees, feeSources, costarQ, noiLeads, commentaryMd, costarSupply, raw: projects, specs, rows, duplicates, totals, forward, recon, biggest, allConflicts, specRows, leaseComps, saleComps,
+const model = { asOf: AS_OF, geo, fees, feeSources, costarQ, noiLeads, commentaryMd, costarSupply, raw: projects, specs, rows, duplicates, totals, forward, recon, biggest, allConflicts, specRows, leaseComps, saleComps, lags, staleMonths: STALE_MONTHS,
   benchmarks, gaps, leads, sources, stages: STAGES, cityOrder, subOrder, byCity, bySub,
   assumptions: { STAGE_PROBABILITY, DEFAULT_MONTHS_TO_DELIVERY, COMPETITIVE_TYPES, HORIZON } };
 
@@ -114,7 +115,7 @@ mkdirSync(join(OUT, "site"), { recursive: true });
 // ---------------------------------------------------------------- CSV
 const csvCell = v => { const s = v == null ? "" : Array.isArray(v) ? v.join("; ") : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 const toCsv = (head, data) => [head.join(","), ...data.map(r => head.map(h => csvCell(r[h])).join(","))].join("\n") + "\n";
-const projCols = ["id", "name", "developer", "address", "parcels", "city", "submarket", "acres", "sf", "type", "stage", "stageDate", "stageMix", "delivery", "sources", "notes", "excluded"];
+const projCols = ["id", "name", "developer", "address", "parcels", "city", "submarket", "acres", "sf", "type", "stage", "stageDate", "stageMix", "delivery", "confidence", "lastEvidence", "stale", "sources", "notes", "excluded"];
 writeFileSync(join(OUT, "projects.csv"), toCsv(projCols, rows.map(r => ({ ...r, sf: r.sf, sources: r.sources }))));
 const bldgCols = ["id", "project", "building", "address", "city", "submarket", "type", "competitive", "stage", "stageDate", "sf", "sfSrc", "delivery", "deliverySrc", "fwdYear", "fwdYearEst", "probability", "entitlement"];
 writeFileSync(join(OUT, "buildings.csv"), toCsv(bldgCols, rows.filter(r => !r.excluded).flatMap(r => r.parts.map(p => ({ id: r.id, project: r.name, building: p.name, city: r.city, submarket: r.submarket, ...p })))));
@@ -163,7 +164,7 @@ sheet("Projects", [
   { h: "Parcel ID(s)", k: "parcels", w: 16 }, { h: "City", k: "city", w: 16 }, { h: "Submarket", k: "submarket", w: 11 }, { h: "Acres", k: "acres", w: 8 },
   { h: "Building SF (sum of parts)", k: "sf", w: 14, num: N }, { h: "SF complete?", k: "sfComplete", w: 8 }, { h: "Type", k: "type", w: 15 },
   { h: "Stage (most advanced)", k: "stage", w: 17 }, { h: "Stage date", k: "stageDate", w: 11 }, { h: "Stage mix", k: "stageMix", w: 34 },
-  { h: "Expected delivery", k: "delivery", w: 22 }, { h: "Conflicts", k: "nConf", w: 9 }, { h: "Sources", k: "srcs", w: 40 }, { h: "Notes", k: "notes", w: 80 }, { h: "Excluded", k: "excluded", w: 24 },
+  { h: "Expected delivery", k: "delivery", w: 22 }, { h: "Confidence", k: "confidence", w: 11 }, { h: "Newest evidence", k: "lastEvidence", w: 11 }, { h: "Gone quiet?", k: "stale", w: 9 }, { h: "Conflicts", k: "nConf", w: 9 }, { h: "Sources", k: "srcs", w: 40 }, { h: "Notes", k: "notes", w: 80 }, { h: "Excluded", k: "excluded", w: 24 },
 ], rows.map(r => ({ ...r, parcels: r.parcels.join("; "), nConf: r.conflicts.length || null, srcs: r.sources.join("; ") })));
 
 sheet("Buildings", [
@@ -192,8 +193,9 @@ sheet("ERP leads", [{ h: "Permit", k: "permit", w: 12 }, { h: "Project name", k:
 sheet("Sources", [{ h: "Key", k: "key", w: 18 }, { h: "Kind", k: "kind" }, { h: "As of", k: "asOf", w: 11 }, { h: "Title", k: "title", w: 70 }, { h: "Publisher", k: "publisher", w: 30 }, { h: "Access", k: "access" }, { h: "Licensed", k: "licensed" }, { h: "URL / file", k: "loc", w: 70 }],
   Object.entries(sources).map(([key, s]) => ({ key, ...s, loc: s.url ?? s.file ?? "" })));
 sheet("Gaps", [{ h: "Source", k: "source", w: 36 }, { h: "Status", k: "status" }, { h: "Host", k: "host", w: 40 }, { h: "What happened", k: "detail", w: 70 }, { h: "What to request", k: "ask", w: 80 }], gaps);
-sheet("Assumptions", [{ h: "Stage", k: "s", w: 20 }, { h: "Probability of delivery", k: "p" }, { h: "Months to delivery if undated", k: "m" }],
-  STAGES.map(s => ({ s, p: STAGE_PROBABILITY[s], m: DEFAULT_MONTHS_TO_DELIVERY[s] ?? "" })));
+sheet("Assumptions", [{ h: "Stage", k: "s", w: 20 }, { h: "Probability of delivery", k: "p" }, { h: "Months to delivery if undated", k: "m" },
+  { h: "Observed median months (tracker)", k: "om" }, { h: "Observed range", k: "or", w: 12 }, { h: "Observed buildings", k: "on" }],
+  STAGES.map(s => ({ s, p: STAGE_PROBABILITY[s], m: DEFAULT_MONTHS_TO_DELIVERY[s] ?? "", om: lags[s]?.median ?? "", or: lags[s] ? `${lags[s].min} to ${lags[s].max}` : "", on: lags[s]?.n ?? "" })));
 
 await wb.xlsx.writeFile(join(OUT, "brevard-industrial-pipeline.xlsx"));
 
@@ -217,6 +219,18 @@ md.push(``, `## Expected deliveries by year`, ``, `| Year | Stated date SF | Est
 forward.forEach(f => md.push(`| ${f.year} | ${fmt(f.statedSf)} | ${fmt(f.estSf)} | ${fmt(f.riskSf)} | ${fmt(f.competitiveSf)} | ${fmt(f.captiveSf)} |`));
 md.push(``, `## Biggest pipeline projects`, ``, `| Project | City | Pipeline SF | Stage mix |`, `| --- | --- | ---: | --- |`);
 biggest.forEach(x => md.push(`| ${x.r.name} | ${x.r.city} | ${fmt(x.sf)} | ${x.r.stageMix} |`));
+const conf = Object.fromEntries(["High", "Medium", "Low"].map(c => [c, live.filter(r => r.confidence === c)]));
+const pipeSfOf = r => r.parts.filter(p => PIPE.includes(p.stage) && !p.entitlement).reduce((t, p) => t + (p.sf ?? 0), 0);
+const recheck = live.filter(r => r.stale || (r.confidence === "Low" && pipeSfOf(r) > 0)).sort((a, b) => pipeSfOf(b) - pipeSfOf(a));
+md.push(``, `## Confidence and recheck list`, ``,
+  `Confidence is the weaker of the sources behind a project's SF and its stage: High = a public record we read, or two or more sources with one we read; Medium = one source we read, or two or more summaries; Low = a single search summary or press item. Projects: ${conf.High.length} High, ${conf.Medium.length} Medium, ${conf.Low.length} Low (pipeline SF ${fmt(conf.Low.reduce((t, r) => t + pipeSfOf(r), 0))} on Low).`, ``,
+  `Recheck first (Low confidence with pipeline SF, or no new source in ${STALE_MONTHS} months):`, ``,
+  `| Project | Pipeline SF | Confidence | Newest evidence | Why |`, `| --- | ---: | --- | --- | --- |`,
+  ...recheck.map(r => `| ${r.name} | ${fmt(pipeSfOf(r))} | ${r.confidence} | ${r.lastEvidence ?? ""} | ${[r.confidence === "Low" ? "thin sourcing" : "", r.stale ? "gone quiet" : ""].filter(Boolean).join("; ")} |`), ``,
+  `## Delivery lags: assumed vs observed`, ``,
+  `| From stage | Assumed months | Observed median | Range | Buildings |`, `| --- | ---: | ---: | --- | ---: |`,
+  ...PIPE.map(s => `| ${s} | ${DEFAULT_MONTHS_TO_DELIVERY[s] ?? ""} | ${lags[s]?.median ?? ""} | ${lags[s] ? `${lags[s].min} to ${lags[s].max}` : ""} | ${lags[s]?.n ?? 0} |`), ``,
+  `Observed = months from a stage date or construction start to delivery, for buildings recorded as delivered. Too few cases to replace the assumptions yet; add stage and start dates when recording deliveries so this fills in.`);
 md.push(``, `## Reconciliation with CoStar under construction`, ``,
   `- CoStar under construction: ${fmt(recon.costarUc)} SF.`,
   `- This tracker, under construction: ${fmt(recon.oursUc)} SF, of which ${fmt(recon.oursUcCostarTracked)} SF are buildings CoStar also lists and ${fmt(recon.oursUcNotInCostar)} SF are owner-user and federal-land buildings CoStar does not track:`,

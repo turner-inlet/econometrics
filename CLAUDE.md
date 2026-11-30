@@ -4,7 +4,8 @@ Read `README.md` first. Standing rules:
 
 - **Output preference: no em-dashes**, anywhere (data, outputs, commits, PRs, chat).
 - `data/projects.mjs` is the single source of truth. One record per project; every figure is a
-  claim list `[{ v, src }]`. Add claims, never overwrite or delete an older source's claim.
+  claim list `[{ v, src }]`. Add claims, never overwrite or delete an older source's claim; when a newer
+  record replaces one, mark it `superseded: "<reason>"`.
 - Never invent SF, acres or dates. Leave blank; estimates need `est: true` and a `basis`.
 - Business names only. Drop individuals' names, phones, emails and addresses (the SJRWMD API
   returns owner phone numbers and emails: never store them).

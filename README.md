@@ -27,6 +27,15 @@ data/erp-leads.json (importer output)   --+                                outpu
   flags look-alikes on the same street, and `distinctFrom` records a checked non-duplicate.
   Known cross-source matches are written in each project's notes (e.g. CoStar's five unnamed
   Grissom Pkwy buildings = Smith Development's Space Coast Business Park, 728,188 SF exactly).
+- **Superseded claims.** When a newer record shows an older figure no longer applies (a redesign, a
+  replaced plan), mark that claim `superseded: "<reason>"` instead of deleting it. It stays on the
+  record, struck through, and never wins or counts as a conflict.
+- **Confidence and recheck list.** Each project gets High / Medium / Low from the sources behind its
+  SF and stage (a read public record or two sources with one read = High; one read source or two
+  summaries = Medium; one search summary = Low). An undelivered project with no source newer than 12
+  months is flagged "gone quiet". `outputs/summary.md` lists both as the recheck list for the next refresh.
+- **Lags are tested.** The build measures stage-to-delivery months on delivered buildings and shows
+  them next to the assumed lags. Record stage and start dates when logging a delivery so this fills in.
 - **Estimates are labeled.** Stage probabilities and default delivery lags live in
   `data/assumptions.mjs` and are Inlet's, not sourced. Anything derived from them says "est.".
 - **Never hand-edit `outputs/`.** Edit `data/`, run the build.
@@ -57,7 +66,8 @@ matched projects) that gets folded into the canonical records by hand.
 2. Run the importers; work through each `staging/*.md` review list: add new projects, add new
    claims to existing ones (keep the old claims), update stages.
 3. Update `data/benchmarks.mjs` from the new CoStar / broker reports and `data/commentary.md`.
-4. Set `AS_OF` in `scripts/build.mjs`, build, test, commit, then republish the artifact from
+4. Work the recheck list at the end of `outputs/summary.md` (Low confidence and gone-quiet projects).
+5. Set `AS_OF` in `scripts/build.mjs` (the chart's "now" and overdue flags follow it), build, test, commit, then republish the artifact from
    `outputs/site/index.html`.
 
 ## Sources and gaps
