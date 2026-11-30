@@ -5,9 +5,9 @@ import ExcelJS from "exceljs";
 
 // Industrial by name. Covers every industrial type: warehouse / distribution / logistics, flex,
 // manufacturing / fabrication, aerospace / hangar / MRO, IOS / truck / equipment yards, cold storage.
-export const INDUSTRIAL = /warehouse|distribut|logistic|industr|commerce (center|park)|business (center|park)|flex|manufactur|fabricat|factory|machin|aero|space(?! coast (village|landing))|rocket|launch|satellite (facility|processing|factory|integration)|hangar|\bmro\b|assembly|processing (facility|center)|outdoor storage|\bios\b|truck|equipment (yard|storage)|contractor yard|cold storage|freezer|depot|innovation park|exploration park|blue origin|spacex|relativity|lockheed|northrop|l3harris|amazon|firefly/i;
+export const INDUSTRIAL = /warehouse|distribut|logistic|industr|\bcommerce\b|business (center|park)|flex|manufactur|fabricat|factory|\bplant\b|truss|aggregate|concrete|asphalt|machin|aero|space exploration|space force|spaceport|rocket|launch|satellite (facility|processing|factory|integration)|hangar|\bmro\b|assembly|processing (facility|center)|outdoor storage|\bios\b|truck|equipment|contractor yard|cold storage|freezer|depot|recycl|innovation park|exploration park|blue origin|spacex|relativity|lockheed|northrop|l3harris|amazon|kuiper|firefly|astrotech/i;
 // Names that match a keyword above but are not industrial supply.
-export const NOT_INDUSTRIAL = /self[- ]?storage|mini[- ]?storage|church|school|apartment|residential|subdivision|single family|restoration|shoreline|culvert|dredg|seawall|dock\b|boat ramp|park and ride|space coast (high|middle)/i;
+export const NOT_INDUSTRIAL = /self[- ]?storage|mini[- ]?storage|church|school|apartment|residential|subdivision|single family|restoration|shoreline|culvert|dredg|seawall|dock\b|boat ramp|park and ride|space coast (high|middle)|credit union|surgery|irrigation|water (main|distribution)|plant city|treatment plant|wtp\b|wwtp/i;
 
 export const isIndustrial = name => INDUSTRIAL.test(name ?? "") && !NOT_INDUSTRIAL.test(name ?? "");
 
