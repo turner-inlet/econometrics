@@ -62,7 +62,6 @@ BRV-101,Blue Origin Payload Processing Facility,Facility,,Federal / Space Florid
 BRV-102,All Points Spaceport Logistics and Spacecraft Processing Centers,Spaceport Logistics Center,,Federal / Space Florida,Spaceport,Spec Warehouse,true,Approved,2026-04-15,266000,allpoints-pr,2027-12,allpoints-pr,2027,false,0.6,false
 BRV-102,All Points Spaceport Logistics and Spacecraft Processing Centers,Spacecraft Processing Center,,Federal / Space Florida,Spaceport,Aerospace,false,Approved,2026-04-15,275000,allpoints-pr,,,2028,true,0.6,false
 BRV-103,SpaceX Gigabay (Florida),Gigabay,,Federal / Space Florida,Spaceport,Aerospace,false,Under Construction,2026-05-09,815000,se-gigabay,2026-08,ft-gigabay-2026-05,2026,false,0.95,false
-BRV-104,SpaceX Florida Starfactory,Factory,,Federal / Space Florida,Spaceport,Aerospace,false,Proposed,2025-04,1500000,nsf-starfactory,,,2028,true,0.35,false
 BRV-105,Amazon Leo (Kuiper) Support Facility,Secondary support facility,,Federal / Space Florida,Spaceport,Aerospace,false,Under Construction,2025-02-06,42000,amazon-kuiper,2025-Q1,amazon-kuiper,2026,false,0.95,false
 BRV-106,Relativity Space Terran R Expansion (KSC tract),"Manufacturing, payload processing and test",,Federal / Space Florida,Spaceport,Aerospace,false,Proposed,2026-07-21,,,,,2030,true,0.35,true
 BRV-107,Project Beep (Exploration Park),Campus,,Federal / Space Florida,Spaceport,Aerospace,false,Approved,2025-05-28,,,,,2027,true,0.6,true

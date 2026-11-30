@@ -91,7 +91,17 @@ test("confidence: thin sourcing is Low, a read public record is High", () => {
   assert.equal(sourceConfidence(["cs", "pr"], src), "High");
   assert.equal(sourceConfidence(["ag"], src), "High");
   const { rows } = resolve({ projects, sources, asOf: "2026-11-30" });
-  const sf = rows.find(r => r.id === "BRV-104");
-  assert.equal(sf.confidence, "Low");
-  assert.equal(sf.stale, true);
+  assert.equal(rows.find(r => r.id === "BRV-104").confidence, "Low");
+  assert.equal(rows.find(r => r.id === "BRV-104").stale, false, "excluded projects are not flagged");
+  assert.equal(rows.find(r => r.id === "BRV-008").stale, true);
+});
+
+test("county address lookup needs every street word, not just the first", async () => {
+  const { streetMatcher } = await import("../importers/brevard-gis.mjs");
+  const al = streetMatcher("Al Kleinfeldt");
+  assert.equal(al.word, "KLEINFELDT");
+  assert.equal(al.ok("ALACHUA"), false);
+  assert.equal(al.ok("AL KLEINFELDT"), true);
+  assert.equal(streetMatcher("US Hwy 1").ok("NICKLAUS"), false);
+  assert.equal(streetMatcher("Grissom").ok("GRISSOM"), true);
 });

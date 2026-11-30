@@ -35,7 +35,7 @@ export const projects = [
       { name: "Phase II, Bldg 5", address: "7980 Grissom Pky", sf: [c(248160, "costar-sub")], stage: [st("Proposed", "2026-09-17", "hines-scip"), st("Proposed", "2026-11-30", "costar-sub")], start: [c("2027-01", "costar-sub"), c("2027-Q2", "hines-scip")], delivery: [c("2028-04", "costar-sub"), c("2028-Q3", "hines-scip")] },
       { name: "Phase III PID (master plan capacity)", entitlement: true, sf: [c(3542146, "ttv-scip3-preview", { note: "gross floor area cap in the pre-vote preview" }), c(3542146, "tv-cc-2026-10-13", { note: "max 0.23 FAR; 205.53 industrial ac; 148.06 ac conservation easement" })], stage: [st("Approved", "2026-10-13", "ttv-scip3"), st("Proposed", "2026-10-13", "tv-cc-2026-10-13", { note: "adoption hearing; outcome not posted on the city site" })], delivery: [] },
     ],
-    notes: "Phase I sum 639,040 SF (CoStar) vs 'more than 639,000' (Hines) and ~640,000 (OBJ): consistent. Phase II sum 465,720 SF matches Hines 'nearly 466,000'. CoStar lists Phase II at 7980 Grissom Pky, the same address Talk of Titusville gives for Blue Origin's Titusville site (BRV-008); verify with BCPAO. Phase III: Ordinances 33/34/35-2026, 353.55 ac, industrial area ~206 ac. Brevard BCC heard the Enterprise Park easement vacation (7.46 ac, east of Grissom, south of Perimeter Rd) for the park on 11/10/2026.",
+    notes: "Phase I sum 639,040 SF (CoStar) vs 'more than 639,000' (Hines) and ~640,000 (OBJ): consistent. Phase II sum 465,720 SF matches Hines 'nearly 466,000'. CoStar lists Phase II at 7980 Grissom Pky, the same address Talk of Titusville gives for Blue Origin's Titusville site (BRV-008); checked 11/2026: separate sites. 7980 Grissom Pky is the 67.33 ac former Eckler's parcel (23 3510-01-1) that Blue Origin's CUP covers, with less than 10% coverage at full build-out; Phase II (466k SF on ~50 ac, between Challenger Rd and Grissom Pky) cannot fit there, so the listings borrowed the nearest street address. Phase III: Ordinances 33/34/35-2026, 353.55 ac, industrial area ~206 ac. Brevard BCC heard the Enterprise Park easement vacation (7.46 ac, east of Grissom, south of Perimeter Rd) for the park on 11/10/2026.",
     distinctFrom: ["BRV-008"],
   },
   {
@@ -127,8 +127,8 @@ export const projects = [
       { name: "Bldg 4", address: "3901 Grissom Pky", sf: [c(57590, "costar-sub")], stage: [st("Proposed", "2026-11-30", "costar-sub")], start: [c("2027-01", "costar-sub")], delivery: [c("2028-03", "costar-sub")] },
       { name: "Bldg 5", address: "3902 Grissom Pky", sf: [c(57590, "costar-sub")], stage: [st("Proposed", "2026-11-30", "costar-sub")], start: [c("2027-01", "costar-sub")], delivery: [c("2028-03", "costar-sub")] },
     ],
-    notes: "Matched: CoStar's five unnamed proposed buildings on Grissom Pky / Al Kleinfeldt Way sum to 728,188 SF, the exact total listings give for Smith Development's Space Coast Business Park. Groundbreaking planned Q1 2027; first buildings from Q4 2027 per Oct 2026 report. Cocoa Ordinances 01/02-2026 (45.26 ac annexation) passed first reading 4/14/2026; final adoption not confirmed.",
-    distinctFrom: ["BRV-001", "BRV-021"],
+    notes: "Matched: CoStar's five unnamed proposed buildings on Grissom Pky / Al Kleinfeldt Way sum to 728,188 SF, the exact total listings give for Smith Development's Space Coast Business Park. Groundbreaking planned Q1 2027; first buildings from Q4 2027 per Oct 2026 report. Cocoa Ordinances 01/02-2026 (45.26 ac annexation) passed first reading 4/14/2026; final adoption not confirmed. Not mapped: 3925 Al Kleinfeldt Way is not in county parcel data yet (an earlier pin landed on a house lot on Alachua Ave, Titusville). Checked 11/2026 against 3955 Grissom Pky (BRV-027): a neighbour with a different developer and a delivered 10k SF building, not part of this park.",
+    distinctFrom: ["BRV-001", "BRV-021", "BRV-027"],
   },
   {
     id: "BRV-021", name: "Grissom Pkwy 48k Warehouse (Sims Crane)",
@@ -160,12 +160,14 @@ export const projects = [
       { name: "3051 Oxbow Cir", sf: [c(21000, "costar-sub")], stage: [st("Delivered", "2025-07", "costar-sub")], delivery: [c("2025-07", "costar-sub")] },
     ],
     notes: "3092 Oxbow Cir: Relativity Space leased 38,000 SF (Aug 2026, LBR).",
+    distinctFrom: ["BRV-027"],
   },
   {
     id: "BRV-024", name: "Ideal Business Center",
     developer: [c("Ideal Business Center", "costar-sub")], address: "3500 US Hwy 1", city: "Cocoa",
     type: "Flex",
     parts: [{ name: "Campus (1 two-story bldg + 15 detached units)", sf: [c(45520, "costar-sub"), c(45520, "listing-ideal")], stage: [st("Under Construction", "2023-01", "costar-sub")], delivery: [c("2027-01", "costar-sub"), c("2026-Q4", "listing-ideal")] }],
+    notes: "Not mapped: the only 3500 US-1 parcel in county data is a 2.44 ac retail store in unincorporated Brevard, which does not fit a 16-building campus (an earlier pin landed on a house on Nicklaus Dr, Titusville). City is CoStar's and listings' 'Cocoa'; not confirmed against city limits.",
   },
   {
     id: "BRV-025", name: "Eyster Commons Industrial Park", aliases: ["Dr. Joe Lee Smith Dr buildings 2-8"],
@@ -252,6 +254,7 @@ export const projects = [
     developer: [c("Undisclosed aeronautical company; Melbourne Airport Authority (lessor)", "scc-sky")], address: "NW side of MLB, north of General Aviation Dr", city: "Melbourne",
     type: "Aerospace", acres: [c(30, "scc-sky")],
     parts: [{ name: "Ground lease", entitlement: true, sf: [], stage: [st("Approved", "2026-09-23", "scc-sky", { note: "39-year lease approved" })], delivery: [] }],
+    distinctFrom: ["BRV-047"],
   },
   {
     id: "BRV-047", name: "Project Autobahn (MLB)",
@@ -308,7 +311,7 @@ export const projects = [
     id: "BRV-081", name: "L3Harris Advanced Microelectronics Facility",
     developer: [c("L3Harris", "l3h-2024-12")], address: "L3Harris Palm Bay campus", city: "Palm Bay", type: "Aerospace",
     parts: [{ name: "Cleanroom facility", sf: [c(98000, "l3h-2024-12")], stage: [st("Approved", "2024-12", "l3h-2024-12"), st("Under Construction", "2026-09", "l3h-factsheet")], delivery: [] }],
-    distinctFrom: ["BRV-080"],
+    distinctFrom: ["BRV-080", "BRV-082"],
   },
   {
     id: "BRV-082", name: "2400 Palm Bay Rd NE (L3Harris)",
@@ -359,6 +362,7 @@ export const projects = [
     type: "Aerospace",
     parts: [{ name: "Upper-stage factory", sf: [c(800000, "jmco-horizon"), c(830000, "spacefl-horizon"), c(800000, "madison-supp")], stage: [st("Proposed", "2025-03", "madison-supp"), st("Permitted", "2026-03-26", "jmco-horizon", { note: "SJRWMD permit reported in trade press" })], delivery: [] }],
     notes: "$600M, 500 jobs; 31 ac south of 8082 Space Commerce Way (Exploration Park). Space Florida approved up to $24.2M SIP (6/2/2026). Construction start not confirmed; an FDEP 5+ ac construction NOI for 'blue origin, llc' was issued 7/30/2026 (site not confirmed as Horizon).",
+    distinctFrom: ["BRV-101"],
   },
   {
     id: "BRV-101", name: "Blue Origin Payload Processing Facility",
@@ -382,11 +386,12 @@ export const projects = [
     type: "Aerospace",
     parts: [{ name: "Gigabay", sf: [c(815000, "se-gigabay")], stage: [st("Under Construction", "2025-01-31", "se-gigabay"), st("Under Construction", "2026-05-09", "ft-gigabay-2026-05", { note: "still rising; 380 ft tall" })], delivery: [c("2026-08", "se-gigabay", { note: "FAA documents" }), c("end of 2026", "se-gigabay"), c("2026-08", "ft-gigabay-2026-05", { note: "construction expected to last until August 2026" })] }],
     notes: "No 2026 source confirms completion; latest report found (5/9/2026) has it still under construction. A Florida Tech professor quoted in May 2026 called a 2026 Florida Starship debut increasingly uncertain.",
+    distinctFrom: ["BRV-104"],
   },
   {
     id: "BRV-104", name: "SpaceX Florida Starfactory",
     developer: [c("SpaceX", "nsf-starfactory")], address: "KSC", city: "Federal / Space Florida", area: "Spaceport",
-    type: "Aerospace",
+    type: "Aerospace", excluded: "Press report only: no rezoning, site plan, ERP or permit found, so it does not meet the Proposed stage. Re-add when a filing appears.",
     parts: [{ name: "Factory", sf: [c(1500000, "nsf-starfactory", { note: "one report" })], stage: [st("Proposed", "2025-04", "nsf-starfactory")], delivery: [] }],
     notes: "Single source: the 1.5M SF figure is one April 2025 NASASpaceflight report (planned, about 50% larger than the Starbase Starfactory). Rechecked 11/2026: no permit, ERP, NOI or report of construction found for the building itself; the active work at Roberts Rd is the Gigabay (BRV-103). NASA's preliminary draft EA (10/13/2026) covers ~400 ac of new SpaceX campus around Roberts Rd (manufacturing, warehouses, payload processing, a test stand; ~3,300 workers by 2045) and is not yet approved (wesh-spacex-ea). Treat SF and timing as low confidence.",
   },
