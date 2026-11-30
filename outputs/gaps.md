@@ -2,61 +2,75 @@
 
 As of 2026-11-30. Generated from `data/gaps.mjs`.
 
-## SJRWMD ERP (ArcGIS layer)
+## SJRWMD ERP map layer
 
 - Status: partial
-- Host: permitting.sjrwmd.com
-- What happened: Public ERP Boundaries layer pulled (11,283 Brevard records). Decided permits are digitized late: almost none after 2023, so it shows pending ERPs and older approvals, not the last 24 months of issuances.
-- Next step: In ePermitting, Search > Regulatory Search: County = Brevard, Application type = ERP, Received date 12/1/2024 to today, Export to Excel. Drop the file in inputs/ and run: node scripts/import.mjs sjrwmd-export inputs/<file>.xlsx
+- Host: permitting.sjrwmd.com/arcgis02 (open)
+- What happened: All 11,283 Brevard ERP records pulled. Decided permits are digitized late (few after 2023), so it yields pending ERPs and older approvals, not the latest issuances. 18 industrial leads; 5 matched to projects.
+- Next step: For the last 24 months: in ePermitting (Search > Regulatory Search), County = Brevard, type = ERP, received since 12/1/2024, Export to Excel, drop it in inputs/, run node scripts/import.mjs sjrwmd-export inputs/<file>. The live search API needs that screen's session, so a person has to run the export.
 
-## SJRWMD ePermitting search API
-
-- Status: blocked
-- Host: permitting.sjrwmd.com/restapi
-- What happened: The project search endpoint answers but ignores county and permit-type filters without the app's session form; the search screen does not render headless.
-- Next step: Same manual export as above.
-
-## FDEP stormwater NOIs (CGP)
-
-- Status: not-tried
-- Host: geodata.dep.state.fl.us (reachable), ca.dep.state.fl.us (blocked by the site)
-- What happened: Not pulled this run.
-- Next step: Next run: query FDEP's NPDES stormwater layer for Brevard NOIs since 12/2024, or request the Brevard CGP NOI list from FDEP Central District (Chapter 119).
-
-## Brevard County BASS / Accela permits
-
-- Status: blocked
-- Host: bass.brevardfl.gov, www.brevardfl.gov (site returns 403 to automated clients)
-- What happened: County GIS (gis.brevardfl.gov/gissrv) is reachable and has Accela and Planning_Development folders; not yet mined.
-- Next step: Chapter 119 request to Brevard County Building Code Division: commercial new-construction permits, occupancy F and S, issued since 12/1/2024, with parcel ID, SF, valuation, status.
-
-## City permit portals (Palm Bay, Melbourne, West Melbourne, Titusville, Cocoa, Rockledge)
-
-- Status: blocked
-- Host: www.palmbayfl.gov, www.melbourneflorida.org (403 to automated clients); westmelbourne.gov, titusville.com, cocoafl.org reachable
-- What happened: Not pulled this run.
-- Next step: Chapter 119 request to each building department for the same F / S occupancy new-construction list. Palm Bay, Melbourne and West Melbourne first (closest to the John Rodes site).
-
-## P&Z agendas
+## FDEP construction stormwater NOIs
 
 - Status: partial
-- Host: various
-- What happened: Used through news coverage (Titusville Ordinances 33-35-2026, West Melbourne Zeppelin, Palm Bay Emerald Lakes). Pending: West Melbourne BJ Lane annexation for an industrial warehouse site (Council item 8.D, 10/20/2026), Cocoa Ordinances 01/02-2026 second reading.
-- Next step: Pull the West Melbourne 10/20/2026 packet and the Cocoa second-reading minutes.
+- Host: ca.dep.state.fl.us/arcgis (open)
+- What happened: Active Construction Generic Permit NOIs pulled and placed with county GIS. The public layer returns only about 200 Brevard records and misses known sites (Harbour, TruLogics, Innovation Park), so it is a partial feed. Found Cranes Creek Commerce, EquipmentShare Titusville, Titan Melbourne aggregate plant, Tibbetts Truss Plant.
+- Next step: Request the full Brevard CGP NOI list since 12/1/2024 from FDEP Central District (Chapter 119), or export it from FDEP's ezDocs / NPDES search.
 
-## BCPAO parcel data
+## BCPAO parcel data (via Brevard County GIS)
 
-- Status: blocked
-- Host: www.bcpao.us (403 to automated clients); gis.bcpao.us, publicdata.bcpao.us (proxy 502)
-- What happened: No parcel IDs, acres or use codes filled from BCPAO yet.
-- Next step: Download the BCPAO Public Data parcel extract (bcpao.us > Public Data) and drop it in inputs/, or allow gis.bcpao.us in the environment network settings.
+- Status: used
+- Host: gis.brevardfl.gov/gissrv (open); bcpao.us site refuses automated clients
+- What happened: The county GIS parcel layer carries BCPAO's parcel ID, acres, DOR use code, owner and situs address, plus city limits and zoning. Used to place NOIs and fill parcel data.
+- Next step: None needed. bcpao.us itself is not required.
+
+## Space Florida board and Investment Committee packets
+
+- Status: used
+- Host: spaceflorida.gov (open)
+- What happened: 27 packets from 2025 to 2026 read in full. Confirmed Project Daisy is Northrop Grumman (merged), added Blue Origin payload facility 125k SF, Project Horizon SIP, Beep terms, Relativity (Forge) financing. No building SF disclosed for Relativity, Beep, Horseshoe.
+- Next step: Re-check after the 12/10/2026 board (Relativity KSC sublease).
+
+## Brevard County permits (BASS / Accela) and county website
+
+- Status: site-refuses
+- Host: brevardfl.gov, bass.brevardfl.gov
+- What happened: Network is open; the site returns 403 to automated clients. Not worked around.
+- Next step: Chapter 119 request to Brevard County Building Code Division: commercial new-construction permits, occupancy F and S, issued since 12/1/2024, with parcel ID, SF, valuation and status. Or export from BASS in a browser and drop the file in inputs/.
+
+## Palm Bay and Melbourne permit portals and agendas
+
+- Status: site-refuses
+- Host: palmbayfl.gov, melbourneflorida.org
+- What happened: Network is open; both sites return 403 to automated clients. Not worked around. Agenda items reach the tracker through news coverage for now.
+- Next step: Chapter 119 requests to each Building Department for the same F / S new-construction list; ask each Planning Department for the 2025 to 2026 site plan and rezoning log.
+
+## West Melbourne, Titusville, Cocoa, Rockledge agendas
+
+- Status: next
+- Host: westmelbourne.gov, titusville.com, cocoafl.org, cityofrockledge.org (open)
+- What happened: Reachable. An agenda pass is running; results fold into project stage claims.
+- Next step: None.
+
+## Melbourne Airport Authority
+
+- Status: site-refuses
+- Host: mlbair.com
+- What happened: Site returns 403 to automated clients. Project Sky and Autobahn come from press summaries.
+- Next step: Request the Project Sky and Autobahn lease packets from the Authority, or download them in a browser.
+
+## EDC of Florida's Space Coast
+
+- Status: next
+- Host: spacecoastedc.org (open now)
+- What happened: Reachable after the network change; announcements so far came via search summaries.
+- Next step: None.
 
 ## CoStar
 
 - Status: used
 - Host: upload
-- What happened: Industrial Submarket and Capital reports, 11/30/2026. The construction list is a PDF summary.
-- Next step: Export CoStar's property list (Industrial, Brevard, Construction Status = Proposed / Under Construction / Delivered since 12/2024) as CSV or Excel with clear height, docks, parcel and coordinates, and drop it in inputs/.
+- What happened: Submarket and Capital reports, 11/30/2026. Quarterly chart values read from the chart image (approximate). The construction list is a PDF summary without clear heights or parcels.
+- Next step: Export CoStar's property list (Industrial, Brevard, status Proposed / Under Construction / delivered since 1/2024) as Excel with clear height, docks, parcel, coordinates and quarterly figures; drop it in inputs/.
 
 ## Broker reports (Colliers, CBRE, Cushman & Wakefield)
 
@@ -65,9 +79,9 @@ As of 2026-11-30. Generated from `data/gaps.mjs`.
 - What happened: None of the three publishes a Space Coast industrial report. LBR Q3 2026 (Drive) and NAI Realvest 3Q25 used.
 - Next step: Ask LBR and NAI Realvest for their Q4 2026 under-construction lists.
 
-## News sites (Florida Today, Orlando Business Journal)
+## News (Florida Today, Orlando Business Journal)
 
-- Status: blocked
-- Host: www.floridatoday.com (402 paywall), www.bizjournals.com (403)
-- What happened: Read through search summaries and syndicated copies only.
-- Next step: None needed; key items are cross-checked against CoStar and developer releases.
+- Status: site-refuses
+- Host: floridatoday.com (402 paywall), bizjournals.com (403)
+- What happened: Read through search summaries and syndicated copies.
+- Next step: None needed; key facts are cross-checked against primary sources.

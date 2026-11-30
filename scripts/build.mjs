@@ -10,6 +10,7 @@ import { sources } from "../data/sources.mjs";
 import { benchmarks, costarSupply } from "../data/benchmarks.mjs";
 import { gaps } from "../data/gaps.mjs";
 import { specs, leaseComps, saleComps } from "../data/specs.mjs";
+import { fees, feeSources } from "../data/fees.mjs";
 import { HORIZON, STAGE_PROBABILITY, DEFAULT_MONTHS_TO_DELIVERY, COMPETITIVE_TYPES } from "../data/assumptions.mjs";
 import { STAGES, JURISDICTIONS, SUBMARKETS, preferred } from "../lib/model.mjs";
 import { validate, resolve, pivot } from "../lib/resolve.mjs";
@@ -101,7 +102,10 @@ const specRows = Object.entries(specs).map(([k, s]) => {
 });
 
 const commentaryMd = existsSync(join(ROOT, "data/commentary.md")) ? readFileSync(join(ROOT, "data/commentary.md"), "utf8") : "";
-const model = { asOf: AS_OF, commentaryMd, costarSupply, raw: projects, specs, rows, duplicates, totals, forward, recon, biggest, allConflicts, specRows, leaseComps, saleComps,
+const costarQ = JSON.parse(readFileSync(join(ROOT, "data/costar-quarterly.json"), "utf8"));
+const noiLeads = existsSync(join(ROOT, "data/noi-leads.json")) ? JSON.parse(readFileSync(join(ROOT, "data/noi-leads.json"), "utf8")) : [];
+const geo = existsSync(join(ROOT, "data/geo.json")) ? JSON.parse(readFileSync(join(ROOT, "data/geo.json"), "utf8")) : null;
+const model = { asOf: AS_OF, geo, fees, feeSources, costarQ, noiLeads, commentaryMd, costarSupply, raw: projects, specs, rows, duplicates, totals, forward, recon, biggest, allConflicts, specRows, leaseComps, saleComps,
   benchmarks, gaps, leads, sources, stages: STAGES, cityOrder, subOrder, byCity, bySub,
   assumptions: { STAGE_PROBABILITY, DEFAULT_MONTHS_TO_DELIVERY, COMPETITIVE_TYPES, HORIZON } };
 

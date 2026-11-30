@@ -28,7 +28,7 @@ export const projects = [
     acres: [c(450, "hines-scip", { note: "whole park" })],
     totalSf: [c(1000000, "ns13-scip", { note: "workspace at completion" }), c(2000000, "costar-news-scip", { note: "up to" })],
     parts: [
-      { name: "Phase I, Bldg 1", address: "1325 Perimeter Rd", sf: [c(212240, "costar-sub")], stage: [st("Under Construction", "2026-10", "costar-sub"), st("Under Construction", "2026-09-17", "hines-scip")], start: [c("2026-10", "costar-sub")], delivery: [c("2027-06", "costar-sub")] },
+      { name: "Phase I, Bldg 1", address: "1325 Perimeter Rd", sf: [c(212240, "costar-sub")], stage: [st("Under Construction", "2026-10", "costar-sub"), st("Under Construction", "2026-09-17", "hines-scip")], start: [c("2026-10", "costar-sub")], delivery: [c("2027-06", "costar-sub"), c("2027-07", "hines-scip")] },
       { name: "Phase I, Bldg 2", address: "1315 Perimeter Rd", sf: [c(206700, "costar-sub")], stage: [st("Under Construction", "2026-10", "costar-sub")], start: [c("2026-10", "costar-sub")], delivery: [c("2027-06", "costar-sub")] },
       { name: "Phase I, Bldg 3", address: "1305 Perimeter Rd", sf: [c(220100, "costar-sub")], stage: [st("Under Construction", "2026-10", "costar-sub")], start: [c("2026-10", "costar-sub")], delivery: [c("2027-06", "costar-sub")] },
       { name: "Phase II, Bldg 4", address: "7980 Grissom Pky", sf: [c(217560, "costar-sub")], stage: [st("Proposed", "2026-09-17", "hines-scip"), st("Proposed", "2026-11-30", "costar-sub")], start: [c("2027-01", "costar-sub"), c("2027-Q2", "hines-scip")], delivery: [c("2028-12", "costar-sub"), c("2028-Q3", "hines-scip")] },
@@ -84,13 +84,13 @@ export const projects = [
   },
   {
     id: "BRV-006", name: "Amazon Project Satellite (Titusville)",
-    developer: [c("Amazon", "ttv-amazon-tix"), c("Amazon", "madison-supp")], address: "Titusville (45 ac site)", city: "Titusville",
+    developer: [c("Amazon", "ttv-amazon-tix"), c("Amazon", "madison-supp")], address: "Horizon Dr", city: "Titusville",
     type: "Build-to-Suit",
-    acres: [c(45, "madison-supp")],
+    acres: [c(45, "madison-supp", { note: "site bought" }), c(24, "ttv-amazon-tix-2", { note: "warehouse portion of the 45 ac Horizon Dr site" })],
     parts: [
-      { name: "Facility", sf: [], stage: [st("Proposed", "2026-03-23", "ttv-amazon-tix")], delivery: [] },
+      { name: "Warehouse", sf: [c(112372, "ttv-amazon-tix-2")], stage: [st("Proposed", "2026-03-23", "ttv-amazon-tix", { note: "plans filed with the water district" })], delivery: [] },
     ],
-    notes: "Plans not yet public on building SF. Flag: SF unknown.",
+    notes: "Horizon Dr, Titusville; land bought for $6.1M Dec 2025. No site-plan approval or building permit found yet.",
   },
   {
     id: "BRV-008", name: "Blue Origin Titusville Manufacturing Facility",
@@ -173,7 +173,7 @@ export const projects = [
     address: "Dr. Joe Lee Smith Dr", addresses: ["200 Dr. Joe Lee Smith Dr", "300 Dr. Joe Lee Smith Dr", "400 Dr. Joe Lee Smith Dr", "500 Dr. Joe Lee Smith Dr", "600 Dr. Joe Lee Smith Dr", "700 Dr. Joe Lee Smith Dr", "800 Dr. Joe Lee Smith Dr"],
     city: "Rockledge", type: "Flex",
     totalSf: [c(125388, "costar-sub", { note: "CoStar park record" }), c(93632, "costar-sub", { note: "sum of CoStar's separate Bldg 2-8 records (7 x 13,376)" })],
-    parts: [{ name: "Park (8 small-bay condo buildings)", sf: [c(125388, "costar-sub")], stage: [st("Under Construction", "2025-07", "costar-sub"), st("Under Construction", "2026-10", "listing-eyster")], start: [c("2025-07", "costar-sub")], delivery: [c("2027-01", "costar-sub"), c("2027-01", "listing-eyster")] }],
+    parts: [{ name: "Park (8 small-bay condo buildings)", sf: [c(125388, "costar-sub")], stage: [st("Under Construction", "2025-04-16", "fdep-noi", { note: "construction NOI FLR10XP16, 5+ ac" }), st("Under Construction", "2025-07", "costar-sub"), st("Under Construction", "2026-10", "listing-eyster")], start: [c("2025-07", "costar-sub")], delivery: [c("2027-01", "costar-sub"), c("2027-01", "listing-eyster")] }],
     notes: "DOUBLE COUNT IN COSTAR: CoStar lists the 125,388 SF park and also Buildings 2-8 (13,376 SF each, 93,632 SF) as separate under-construction records. Counted once here, at the park figure.",
   },
   {
@@ -216,8 +216,8 @@ export const projects = [
   {
     id: "BRV-041", name: "TruLogics Distribution Center", aliases: ["Melbourne Distribution Center", "Opportunity Drive"],
     developer: [c("Trusot Development", "costar-sub"), c("Trusot Development", "costar-news-trusot"), c("Smith Development", "lbr-q3", { note: "LBR names Smith Development; no other source does" })],
-    address: "Opportunity Dr at North Dr", city: "Melbourne", type: "Spec Warehouse",
-    acres: [c(40, "trulogics-flyer")],
+    address: "Opportunity Dr at North Dr", addresses: ["4035 Opportunity Dr"], parcels: ["27 3626-00-2"], city: "Melbourne", type: "Spec Warehouse",
+    acres: [c(40, "trulogics-flyer"), c(40, "brevard-gis", { note: "parcel 27 3626-00-2, DOR 4000 vacant industrial; owner of record SDH Melbourne BP LLC" })],
     totalSf: [c(583440, "trulogics-flyer"), c(583440, "costar-sub", { note: "sum of 3 buildings" })],
     parts: [
       { name: "Bldg 1", sf: [c(194480, "costar-sub"), c(194000, "lbr-q3")], stage: [st("Under Construction", "2026-06", "costar-sub"), st("Under Construction", "2026-06", "costar-news-trusot")], start: [c("2026-06", "costar-sub")], delivery: [c("2027-03", "costar-sub"), c("2027-Q1", "lbr-q3"), c("2027-Q1", "trulogics-flyer"), c("mid-2027", "costar-news-trusot")] },
@@ -241,17 +241,11 @@ export const projects = [
     notes: "SF varies by source: 175,000 (2023 coverage), 200,000 (Aviation Week), 228,568 MRO + 52,222 paint hangar (site plan), ~250,000 (Investment Monitor). Captive.",
   },
   {
-    id: "BRV-044", name: "Northrop Grumman Engineering Facility",
+    id: "BRV-044", name: "Northrop Grumman Engineering Facility", aliases: ["Project Daisy", "Building 250"],
     developer: [c("Northrop Grumman", "defpost-northrop")], address: "Northrop Grumman Melbourne campus at MLB", city: "Melbourne",
     type: "Office/R&D", excluded: "Office / engineering building, not industrial space",
-    parts: [{ name: "Engineering building", sf: [c(300000, "defpost-northrop"), c(300000, "lbr-q3")], stage: [st("Delivered", "2026-08", "defpost-northrop")], delivery: [c("2026-08", "defpost-northrop")] }],
-  },
-  {
-    id: "BRV-045", name: "Project Daisy (MLB)",
-    developer: [c("Undisclosed", "madison-supp")], address: "Melbourne Orlando International Airport", city: "Melbourne",
-    type: "Aerospace",
-    parts: [{ name: "Facility", sf: [c(335000, "madison-supp")], stage: [st("Approved", "2024-11", "madison-supp")], delivery: [] }],
-    notes: "Single source (Madison supplement, 1,200 jobs). May be the same as a later-named MLB project; verify with the Melbourne Airport Authority.",
+    parts: [{ name: "Engineering building (Building 250)", sf: [c(300000, "defpost-northrop"), c(300000, "lbr-q3"), c(335000, "madison-supp", { note: "as 'Project Daisy'" })], stage: [st("Approved", "2024-11", "madison-supp", { note: "as 'Project Daisy'" }), st("Delivered", "2026-08", "defpost-northrop")], delivery: [c("2026-08", "defpost-northrop")] }],
+    notes: "MERGED: 'Project Daisy' (335,000 SF approved at MLB 11/2024, Madison supplement) is this building. Site plan: 303,600 SF office plus 17,000 SF high bay on a 15.3 ac lease option (city approval ~11/12/2024, per press summaries found by the Space Florida research pass). Office, so excluded from industrial totals.",
   },
   {
     id: "BRV-046", name: "Project Sky (MLB ground lease)",
@@ -362,13 +356,13 @@ export const projects = [
     developer: [c("Blue Origin (Space Florida co-applicant)", "spacefl-horizon")], address: "Exploration Park / Rocket Park, Merritt Island", city: "Federal / Space Florida", area: "Spaceport",
     type: "Aerospace",
     parts: [{ name: "Upper-stage factory", sf: [c(800000, "jmco-horizon"), c(830000, "spacefl-horizon"), c(800000, "madison-supp")], stage: [st("Proposed", "2025-03", "madison-supp"), st("Permitted", "2026-03-26", "jmco-horizon", { note: "SJRWMD permit reported in trade press" })], delivery: [] }],
-    notes: "$600M, 500 jobs. Construction start not confirmed.",
+    notes: "$600M, 500 jobs; 31 ac south of 8082 Space Commerce Way (Exploration Park). Space Florida approved up to $24.2M SIP (6/2/2026). Construction start not confirmed; an FDEP 5+ ac construction NOI for 'blue origin, llc' was issued 7/30/2026 (site not confirmed as Horizon).",
   },
   {
     id: "BRV-101", name: "Blue Origin Payload Processing Facility",
     developer: [c("Blue Origin", "ns13-bo-ppf")], address: "Cape Canaveral Space Force Station (LC-18 or LC-36)", city: "Federal / Space Florida", area: "Spaceport",
     type: "Aerospace",
-    parts: [{ name: "Facility", sf: [c(120000, "ns13-bo-ppf")], stage: [st("Under Construction", "2026-08-31", "ns13-bo-ppf")], delivery: [c("2027-12", "ns13-bo-ppf"), c("early 2028", "ns13-bo-ppf", { note: "WFTV" })] }],
+    parts: [{ name: "Facility", sf: [c(120000, "ns13-bo-ppf"), c(125000, "spacefl-bod-2026-09", { note: "140 ft tall; $2.5M SIP" })], stage: [st("Under Construction", "2026-08-31", "ns13-bo-ppf")], delivery: [c("2027-12", "ns13-bo-ppf"), c("early 2028", "ns13-bo-ppf", { note: "WFTV" })] }],
   },
   {
     id: "BRV-102", name: "All Points Spaceport Logistics and Spacecraft Processing Centers",
@@ -397,7 +391,7 @@ export const projects = [
     id: "BRV-105", name: "Amazon Leo (Kuiper) Support Facility",
     developer: [c("Amazon", "amazon-kuiper")], address: "Launch and Landing Facility, KSC", city: "Federal / Space Florida", area: "Spaceport",
     type: "Aerospace",
-    parts: [{ name: "Secondary support facility", sf: [c(42000, "amazon-kuiper")], stage: [st("Under Construction", "2024-08", "amazon-kuiper")], delivery: [c("2025-Q1", "amazon-kuiper")] }],
+    parts: [{ name: "Secondary support facility", sf: [c(42000, "amazon-kuiper")], stage: [st("Under Construction", "2024-08", "amazon-kuiper"), st("Under Construction", "2025-02-06", "fdep-noi", { note: "construction NOI 'Project Kuiper SPOC', 5+ ac" })], delivery: [c("2025-Q1", "amazon-kuiper")] }],
     notes: "Planned early 2025 delivery not confirmed.",
   },
   {
@@ -411,6 +405,37 @@ export const projects = [
     id: "BRV-107", name: "Project Beep (Exploration Park)",
     developer: [c("Undisclosed aerospace company", "yahoo-beep")], address: "Exploration Park, Merritt Island", city: "Federal / Space Florida", area: "Spaceport",
     type: "Aerospace", acres: [c(25, "yahoo-beep")],
-    parts: [{ name: "Campus", entitlement: true, sf: [], stage: [st("Approved", "2025-05-28", "yahoo-beep", { note: "Space Florida authorized lease negotiations" })], delivery: [] }],
+    parts: [{ name: "Campus", entitlement: true, sf: [], stage: [st("Approved", "2025-05-28", "spacefl-ic-2025-03", { note: "board authorized 30-year lease; tenant builds; no SF disclosed" })], delivery: [] }],
+  },
+
+  // ---------------------------------------------------------------- Found through FDEP construction NOIs (placed with county GIS)
+  {
+    id: "BRV-049", name: "Cranes Creek Commerce",
+    developer: [], address: "600 John Rodes Blvd", parcels: ["27 3623-00-516"], city: "Melbourne", cityBasis: "county GIS city limits at the NOI location",
+    type: "Spec Warehouse", typeBasis: "name only; use not confirmed",
+    acres: [c(7.36, "brevard-gis", { note: "parcel; DOR 4000 vacant industrial land" })],
+    parts: [{ name: "Site", sf: [], stage: [st("Under Construction", "2026-11-09", "fdep-noi", { note: "construction NOI FLR10YW29, 5+ ac disturbed" })], delivery: [] }],
+    notes: "On the John Rodes Blvd corridor; not in CoStar's list or the press yet. NOI means site work is permitted to begin; building SF and user unknown. Check Melbourne site plan records.",
+  },
+  {
+    id: "BRV-050", name: "Titan Melbourne Aggregate Distribution Plant",
+    developer: [c("Titan", "fdep-noi")], address: "2575 Avocado Ave", parcels: ["27 3708-00-757"], city: "Melbourne", cityBasis: "county GIS",
+    type: "IOS", acres: [c(14.39, "brevard-gis", { note: "parcel; DOR 4710 concrete / asphalt plant" })],
+    parts: [{ name: "Aggregate yard and plant", sf: [], stage: [st("Under Construction", "2026-02-07", "fdep-noi", { note: "construction NOI FLR10YF98, 5+ ac" })], delivery: [] }],
+    notes: "Heavy industrial yard; adds little or no building SF. Captive.",
+  },
+  {
+    id: "BRV-051", name: "EquipmentShare Titusville",
+    developer: [c("EquipmentShare", "fdep-noi")], address: "Titusville", parcels: ["23 3502-01-*-90"], city: "Titusville", cityBasis: "county GIS",
+    type: "IOS", acres: [c(3.25, "brevard-gis", { note: "parcel at the NOI point; NOI covers 5+ ac" })],
+    parts: [{ name: "Equipment rental yard", sf: [], stage: [st("Under Construction", "2026-05-30", "fdep-noi", { note: "construction NOI FLR10YM88, 5+ ac" })], delivery: [] }],
+    notes: "Equipment yard with a small shop building (typical); SF unknown. Captive.",
+  },
+  {
+    id: "BRV-088", name: "Tibbetts Truss Plant",
+    developer: [c("Tibbetts", "fdep-noi")], address: "2780 Kirby Cir", parcels: ["28 3714-77-2"], city: "Palm Bay", cityBasis: "county GIS",
+    type: "Manufacturing", acres: [c(9.48, "brevard-gis", { note: "parcel" })],
+    parts: [{ name: "Truss manufacturing plant", sf: [], stage: [st("Under Construction", "2025-01-30", "fdep-noi", { note: "construction NOI FLR10XJ89, 5+ ac" })], delivery: [] }],
+    notes: "NOI from Jan 2025; may be complete. Owner-user manufacturing; SF unknown.",
   },
 ];
