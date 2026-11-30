@@ -1,0 +1,26 @@
+{
+  "name": "brevard-industrial-tracker",
+  "version": "1.0.0",
+  "description": "econometrics",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "test": "node --test",
+    "import": "node scripts/import.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/turner-inlet/econometrics.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/turner-inlet/econometrics/issues"
+  },
+  "homepage": "https://github.com/turner-inlet/econometrics#readme",
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  },
+  "type": "module",
+  "private": true
+}

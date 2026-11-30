@@ -1,0 +1,4 @@
+node_modules/
+inputs/*
+!inputs/README.md
+staging/*.raw.json
