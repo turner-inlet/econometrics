@@ -24,14 +24,14 @@
   "matched": "BRV-022"
  },
  {
-  "permit": "188514-2",
-  "name": "Space Coast Service Center",
-  "status": "Issued",
-  "rule": "ERP Individual",
-  "decision": "2023-07-27",
-  "acres": 17.7,
+  "permit": "32204-3",
+  "name": "City of Palm Bay Public Works Equipment Shelter",
+  "status": "Pending",
+  "rule": "ERP Pre-Application",
+  "decision": null,
+  "acres": 24.04,
   "applicant": null,
-  "link": "https://permitting.sjrwmd.com/ep/#/prmtInfo?offclId=188514&seqNo=2",
+  "link": "https://permitting.sjrwmd.com/ep/#/prmtInfo?offclId=32204&seqNo=3",
   "address": null,
   "matched": null
  },
