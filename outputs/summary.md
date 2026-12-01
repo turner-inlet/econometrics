@@ -85,6 +85,75 @@ Recheck first (Low confidence with pipeline SF, or no new source in 12 months):
 
 Observed = months from a stage date or construction start to delivery, for buildings recorded as delivered. Too few cases to replace the assumptions yet; add stage and start dates when recording deliveries so this fills in.
 
+## Beyond CoStar
+
+Each building is counted once. Of the 8,401,769 SF pipeline, 3,861,177 SF is in CoStar's report and 4,540,592 SF is not (adds to CoStar).
+
+| Stage | In CoStar (bldgs) | In CoStar SF | Not in CoStar (bldgs) | Not in CoStar SF |
+| --- | ---: | ---: | ---: | ---: |
+| Proposed | 13 | 1,810,968 | 6 | 376,072 |
+| Approved | 0 | 0 | 9 | 2,029,520 |
+| Permitted | 0 | 0 | 1 | 830,000 |
+| Under Construction | 13 | 2,050,209 | 9 | 1,305,000 |
+| Delivered (last 36 mo) | 15 | 589,096 | 2 | 294,000 |
+
+Not in CoStar:
+
+| Project | Building | City | Stage | SF | Why CoStar misses it |
+| --- | --- | --- | --- | ---: | --- |
+| Dassault Falcon Jet MRO Facility | MRO hangar and shops | Melbourne | Delivered | 200,000 | Owner-user or build-to-suit |
+| L3Harris Satellite Integration and Test Facility (Building 31) | Building 31 | Palm Bay | Delivered | 94,000 | Owner-user or build-to-suit |
+| SpaceX Gigabay (Florida) | Gigabay | Federal / Space Florida | Under Construction | 815,000 | Federal / Space Florida land |
+| Lockheed Martin D5LE2 Production Facility | Production facility | Titusville | Under Construction | 225,000 | Owner-user or build-to-suit |
+| Blue Origin Payload Processing Facility | Facility | Federal / Space Florida | Under Construction | 125,000 | Federal / Space Florida land |
+| L3Harris Advanced Microelectronics Facility | Cleanroom facility | Palm Bay | Under Construction | 98,000 | Owner-user or build-to-suit |
+| Amazon Leo (Kuiper) Support Facility | Secondary support facility | Federal / Space Florida | Under Construction | 42,000 | Federal / Space Florida land |
+| Cranes Creek Commerce | Site | Melbourne | Under Construction | unknown | Spec or flex, not yet in CoStar |
+| Titan Melbourne Aggregate Distribution Plant | Aggregate yard and plant | Melbourne | Under Construction | unknown | Owner-user or build-to-suit |
+| EquipmentShare Titusville | Equipment rental yard | Titusville | Under Construction | unknown | Owner-user or build-to-suit |
+| Tibbetts Truss Plant | Truss manufacturing plant | Palm Bay | Under Construction | unknown | Owner-user or build-to-suit |
+| Blue Origin Project Horizon | Upper-stage factory | Federal / Space Florida | Permitted | 830,000 | Federal / Space Florida land |
+| Amazon Project Zeppelin | Fulfillment building | West Melbourne | Approved | 1,200,000 | Owner-user or build-to-suit |
+| All Points Spaceport Logistics and Spacecraft Processing Centers | Spacecraft Processing Center | Federal / Space Florida | Approved | 275,000 | Federal / Space Florida land |
+| All Points Spaceport Logistics and Spacecraft Processing Centers | Spaceport Logistics Center | Federal / Space Florida | Approved | 266,000 | Federal / Space Florida land |
+| Blue Origin Titusville Manufacturing Facility | Phase III building | Titusville | Approved | 142,000 | Owner-user or build-to-suit |
+| West Melbourne Business Center | Buildings 3 and 4 | West Melbourne | Approved | 51,720 | Spec or flex, not yet in CoStar |
+| Blue Origin Titusville Manufacturing Facility | Phase II building | Titusville | Approved | 50,000 | Owner-user or build-to-suit |
+| 9075 Ellis Rd Warehouse and Freight Yard | Warehouse / storage buildings and freight parking | West Melbourne | Approved | 44,800 | Owner-user or build-to-suit |
+| Linde Air Separation Plant Expansion (Mims) | Plant expansion (cryogenic cold box) | Unincorporated Brevard | Approved | unknown | Owner-user or build-to-suit |
+| Lansing St Outdoor RV Storage | Outdoor storage yard | Melbourne | Approved | unknown | Owner-user or build-to-suit |
+| Heritage Gateway (BJ Lane) | Warehouse / distribution building | West Melbourne | Proposed | 245,700 | Spec or flex, not yet in CoStar |
+| Amazon Project Satellite (Titusville) | Warehouse | Titusville | Proposed | 112,372 | Owner-user or build-to-suit |
+| Cirrus Properties Flex Warehouse | Flex warehouse | Unincorporated Brevard | Proposed | 18,000 | Spec or flex, not yet in CoStar |
+| Diamondback Industrial Complex | Pending ERP modification (108896-5) | Cocoa | Proposed | unknown | Owner-user or build-to-suit |
+| Cocoa 11 Truck, Boat, RV and Equipment Storage | Storage yard | Cocoa | Proposed | unknown | Owner-user or build-to-suit |
+| Adelon Flex Space at Malabar | Flex campus | Palm Bay | Proposed | unknown | Spec or flex, not yet in CoStar |
+
+Not counted in the totals (kept on the record):
+
+| Project | Building | Stage | SF | Why |
+| --- | --- | --- | ---: | --- |
+| Northrop Grumman Engineering Facility |  | Delivered | 300,000 | Excluded: Office / engineering building, not industrial space |
+| SpaceX Florida Starfactory |  | Proposed | 1,500,000 | Excluded: Press report only: no rezoning, site plan, ERP or permit found, so it does not meet the Proposed stage. Re-add when a filing appears. |
+| Space Coast Innovation Park | Phase III PID (master plan capacity) | Approved | 3,542,146 | Entitlement capacity only (no building plan); not added to SF |
+| Project Sky (MLB ground lease) | Ground lease | Approved |  | Entitlement or lease with no SF stated |
+| Project Autobahn (MLB) | Lease options | Proposed |  | Entitlement or lease with no SF stated |
+| Foundation Commerce Center | Phase II (BTS 50,000 to 250,000 SF) | Proposed |  | Entitlement or lease with no SF stated |
+| Emerald Lakes Phase II Logistics Entitlement | Logistics uses (no SF stated) | Approved |  | Entitlement or lease with no SF stated |
+| Relativity Space Terran R Expansion (KSC tract) | Manufacturing, payload processing and test | Proposed |  | Entitlement or lease with no SF stated |
+| Project Beep (Exploration Park) | Campus | Approved |  | Entitlement or lease with no SF stated |
+| 3600 Grissom Pkwy Industrial Rezoning (40 ac) | Land use to Industrial, zoning to M-2 | Proposed |  | Entitlement or lease with no SF stated |
+| 222 Yellow Place Industrial Park Annexation | Annexation with Industrial Park zoning | Proposed |  | Entitlement or lease with no SF stated |
+| Diamondback Industrial Complex | Pending ERP modification (108896-5) | Proposed |  | In the pipeline count, but no SF on record (left blank, not estimated) |
+| Cocoa 11 Truck, Boat, RV and Equipment Storage | Storage yard | Proposed |  | In the pipeline count, but no SF on record (left blank, not estimated) |
+| Adelon Flex Space at Malabar | Flex campus | Proposed |  | In the pipeline count, but no SF on record (left blank, not estimated) |
+| Cranes Creek Commerce | Site | Under Construction |  | In the pipeline count, but no SF on record (left blank, not estimated) |
+| Titan Melbourne Aggregate Distribution Plant | Aggregate yard and plant | Under Construction |  | In the pipeline count, but no SF on record (left blank, not estimated) |
+| EquipmentShare Titusville | Equipment rental yard | Under Construction |  | In the pipeline count, but no SF on record (left blank, not estimated) |
+| Tibbetts Truss Plant | Truss manufacturing plant | Under Construction |  | In the pipeline count, but no SF on record (left blank, not estimated) |
+| Linde Air Separation Plant Expansion (Mims) | Plant expansion (cryogenic cold box) | Approved |  | In the pipeline count, but no SF on record (left blank, not estimated) |
+| Lansing St Outdoor RV Storage | Outdoor storage yard | Approved |  | In the pipeline count, but no SF on record (left blank, not estimated) |
+
 ## Reconciliation with CoStar under construction
 
 - CoStar under construction: 2,195,217 SF.

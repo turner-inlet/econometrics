@@ -89,6 +89,29 @@ const recon = {
   notInCostar: ucParts.filter(x => !ucCostarTracked.includes(x)).map(x => `${x.r.name}: ${x.p.name} (${fmt(x.p.sf)} SF)`),
 };
 
+// Beyond CoStar: every building is tagged by whether CoStar's report lists it. Records are already
+// deduplicated (one per project, CoStar's buildings matched in), so "not in CoStar" adds to CoStar.
+const rawPart = (id, name) => projects.find(p => p.id === id).parts.find(pp => pp.name === name);
+const inCostar = x => ["sf", "stage", "delivery", "start"].some(kk => (rawPart(x.r.id, x.p.name)?.[kk] ?? []).some(c => c.src === "costar-sub"));
+const whyNotCostar = x => x.r.submarket === "Spaceport" ? "Federal / Space Florida land" : !x.p.competitive ? "Owner-user or build-to-suit" : "Spec or flex, not yet in CoStar";
+const recentParts = allParts.filter(x => PIPE.includes(x.p.stage) || x.p.stage === "Delivered");
+const beyond = {
+  byStage: [...PIPE, "Delivered"].map(stg => {
+    const inS = recentParts.filter(x => x.p.stage === stg);
+    const a = inS.filter(inCostar), b = inS.filter(x => !inCostar(x));
+    return { stage: stg, inN: a.length, inSf: sum(a), outN: b.length, outSf: sum(b) };
+  }),
+  notInCostar: recentParts.filter(x => !inCostar(x))
+    .sort((a, b) => STAGES.indexOf(b.p.stage) - STAGES.indexOf(a.p.stage) || (b.p.sf ?? 0) - (a.p.sf ?? 0))
+    .map(x => ({ id: x.r.id, project: x.r.name, building: x.p.name, city: x.r.city, type: x.p.type, stage: x.p.stage, sf: x.p.sf, why: whyNotCostar(x), confidence: x.r.confidence })),
+  notCounted: [
+    ...rows.filter(r => r.excluded).map(r => ({ id: r.id, project: r.name, building: "", stage: r.stage, sf: r.sf, why: "Excluded: " + r.excluded })),
+    ...live.flatMap(r => r.parts.filter(p => p.entitlement).map(p => ({ id: r.id, project: r.name, building: p.name, stage: p.stage, sf: p.sf, why: p.sf ? "Entitlement capacity only (no building plan); not added to SF" : "Entitlement or lease with no SF stated" }))),
+    ...pipeParts.filter(x => x.p.sf == null).map(x => ({ id: x.r.id, project: x.r.name, building: x.p.name, stage: x.p.stage, sf: null, why: "In the pipeline count, but no SF on record (left blank, not estimated)" })),
+  ],
+};
+beyond.pipe = { inSf: sum(pipeParts.filter(inCostar)), outSf: sum(pipeParts.filter(x => !inCostar(x))) };
+
 const biggest = [...live].map(r => ({ r, sf: r.parts.filter(p => PIPE.includes(p.stage) && !p.entitlement).reduce((t, p) => t + (p.sf ?? 0), 0) }))
   .filter(x => x.sf > 0).sort((a, b) => b.sf - a.sf).slice(0, 10);
 
@@ -106,7 +129,7 @@ const commentaryMd = existsSync(join(ROOT, "data/commentary.md")) ? readFileSync
 const costarQ = JSON.parse(readFileSync(join(ROOT, "data/costar-quarterly.json"), "utf8"));
 const noiLeads = existsSync(join(ROOT, "data/noi-leads.json")) ? JSON.parse(readFileSync(join(ROOT, "data/noi-leads.json"), "utf8")) : [];
 const geo = existsSync(join(ROOT, "data/geo.json")) ? JSON.parse(readFileSync(join(ROOT, "data/geo.json"), "utf8")) : null;
-const model = { asOf: AS_OF, geo, fees, feeSources, costarQ, noiLeads, commentaryMd, costarSupply, raw: projects, specs, rows, duplicates, totals, forward, recon, biggest, allConflicts, specRows, leaseComps, saleComps, lags, staleMonths: STALE_MONTHS,
+const model = { asOf: AS_OF, geo, fees, feeSources, costarQ, noiLeads, commentaryMd, costarSupply, raw: projects, specs, rows, duplicates, totals, forward, recon, biggest, allConflicts, specRows, leaseComps, saleComps, lags, beyond, staleMonths: STALE_MONTHS,
   benchmarks, gaps, leads, sources, stages: STAGES, cityOrder, subOrder, byCity, bySub,
   assumptions: { STAGE_PROBABILITY, DEFAULT_MONTHS_TO_DELIVERY, COMPETITIVE_TYPES, HORIZON } };
 
@@ -184,6 +207,10 @@ sheet("Comparables", [
   return { ...r, clearHt: s.clearHt, docks: s.docks, div: s.divisibleTo ?? s.minUnit, askingRent: s.askingRent, salePsf: s.salePsf, specNotes: (s.notesAll ?? []).map(c => c.v).join("; ") };
 }));
 
+sheet("Not in CoStar", [{ h: "ID", k: "id", w: 9 }, { h: "Project", k: "project", w: 40 }, { h: "Building / phase", k: "building", w: 34 }, { h: "City", k: "city", w: 16 },
+  { h: "Type", k: "type", w: 15 }, { h: "Stage", k: "stage", w: 17 }, { h: "SF", k: "sf", w: 11, num: N }, { h: "Why CoStar misses it", k: "why", w: 30 }, { h: "Confidence", k: "confidence", w: 11 }], beyond.notInCostar);
+sheet("Not counted", [{ h: "ID", k: "id", w: 9 }, { h: "Project", k: "project", w: 40 }, { h: "Building / phase", k: "building", w: 34 }, { h: "Stage", k: "stage", w: 17 },
+  { h: "SF", k: "sf", w: 11, num: N }, { h: "Why it is not in the totals", k: "why", w: 90 }], beyond.notCounted);
 sheet("Lease comps", [{ h: "Address", k: "address", w: 46 }, { h: "Type", k: "type", w: 18 }, { h: "SF", k: "sf", num: N }, { h: "Signed", k: "signed" }, { h: "Rent $/SF/yr", k: "rent" }, { h: "Basis", k: "basis" }, { h: "Source", k: "src" }], leaseComps);
 sheet("Sale comps", [{ h: "Address", k: "address", w: 46 }, { h: "Type", k: "type", w: 22 }, { h: "Built", k: "built" }, { h: "SF", k: "sf", num: N }, { h: "Sold", k: "sold" }, { h: "Price", k: "price", num: "$#,##0" }, { h: "$/SF", k: "psf" }, { h: "Cap %", k: "cap" }, { h: "Source", k: "src" }], saleComps);
 sheet("Benchmarks", [{ h: "Metric", k: "metric", w: 30 }, { h: "Value", k: "value", num: "#,##0.##" }, { h: "Unit", k: "unit" }, { h: "Geography", k: "geography", w: 30 }, { h: "Period", k: "period" }, { h: "Source", k: "src", w: 16 }, { h: "Note", k: "note", w: 50 }], benchmarks);
@@ -231,6 +258,14 @@ md.push(``, `## Confidence and recheck list`, ``,
   `| From stage | Assumed months | Observed median | Range | Buildings |`, `| --- | ---: | ---: | --- | ---: |`,
   ...PIPE.map(s => `| ${s} | ${DEFAULT_MONTHS_TO_DELIVERY[s] ?? ""} | ${lags[s]?.median ?? ""} | ${lags[s] ? `${lags[s].min} to ${lags[s].max}` : ""} | ${lags[s]?.n ?? 0} |`), ``,
   `Observed = months from a stage date or construction start to delivery, for buildings recorded as delivered. Too few cases to replace the assumptions yet; add stage and start dates when recording deliveries so this fills in.`);
+md.push(``, `## Beyond CoStar`, ``,
+  `Each building is counted once. Of the ${fmt(totals.pipelineSf)} SF pipeline, ${fmt(beyond.pipe.inSf)} SF is in CoStar's report and ${fmt(beyond.pipe.outSf)} SF is not (adds to CoStar).`, ``,
+  `| Stage | In CoStar (bldgs) | In CoStar SF | Not in CoStar (bldgs) | Not in CoStar SF |`, `| --- | ---: | ---: | ---: | ---: |`,
+  ...beyond.byStage.map(b => `| ${b.stage}${b.stage === "Delivered" ? " (last 36 mo)" : ""} | ${b.inN} | ${fmt(b.inSf)} | ${b.outN} | ${fmt(b.outSf)} |`), ``,
+  `Not in CoStar:`, ``, `| Project | Building | City | Stage | SF | Why CoStar misses it |`, `| --- | --- | --- | --- | ---: | --- |`,
+  ...beyond.notInCostar.map(x => `| ${x.project} | ${x.building} | ${x.city} | ${x.stage} | ${x.sf == null ? "unknown" : fmt(x.sf)} | ${x.why} |`), ``,
+  `Not counted in the totals (kept on the record):`, ``, `| Project | Building | Stage | SF | Why |`, `| --- | --- | --- | ---: | --- |`,
+  ...beyond.notCounted.map(x => `| ${x.project} | ${x.building} | ${x.stage} | ${x.sf == null ? "" : fmt(x.sf)} | ${x.why} |`));
 md.push(``, `## Reconciliation with CoStar under construction`, ``,
   `- CoStar under construction: ${fmt(recon.costarUc)} SF.`,
   `- This tracker, under construction: ${fmt(recon.oursUc)} SF, of which ${fmt(recon.oursUcCostarTracked)} SF are buildings CoStar also lists and ${fmt(recon.oursUcNotInCostar)} SF are owner-user and federal-land buildings CoStar does not track:`,
