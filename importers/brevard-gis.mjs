@@ -16,9 +16,18 @@ export function parcelsByAddress(address) {
   const m = String(address ?? "").match(/^(\d+)\s+(?:(?:N|S|E|W|NE|NW|SE|SW)\s+)?(?:Dr\.?\s+)?([A-Za-z][A-Za-z ]*?)(?:\s+(?:Blvd|Boulevard|Rd|Road|Dr|Drive|St|Street|Ave|Avenue|Pky|Pkwy|Parkway|Way|Ln|Lane|Cir|Circle|Ct|Court|Hwy|Highway|Rte|Route))?\b/i);
   if (!m) return [];
   const [, num, street] = m;
-  const word = street.trim().split(/\s+/)[0].toUpperCase().replace(/'/g, "''");
+  const { word, ok } = streetMatcher(street);
   const j = getJson(PARCELS, { where: `STREET_NUMBER LIKE '${num}%' AND STREET_NAME LIKE '%${word}%'`, outFields: PFIELDS, returnGeometry: "false", f: "json" });
-  return (j.features ?? []).map(f => clean(f.attributes)).filter(a => String(a.STREET_NUMBER).trim() === num);
+  return (j.features ?? []).map(f => clean(f.attributes)).filter(a => String(a.STREET_NUMBER).trim() === num && ok(a.STREET_NAME));
+}
+
+// Query on the longest word of the street name, then require every word to appear in the county's
+// STREET_NAME. (Querying on the first word let "Al Kleinfeldt Way" match "ALACHUA AVE".)
+export function streetMatcher(street) {
+  const words = String(street).trim().toUpperCase().replace(/'/g, "''").split(/\s+/).filter(Boolean);
+  const word = [...words].sort((a, b) => b.length - a.length)[0] ?? "";
+  const ok = name => { const have = String(name ?? "").toUpperCase().split(/\s+/); return words.every(w => have.includes(w)); };
+  return { word, ok };
 }
 
 const pointQuery = (url, lon, lat, outFields) => getJson(url, {
@@ -48,9 +57,9 @@ export function outlines() {
 export function locateAddress(address) {
   const m = String(address ?? "").match(/^(\d+)\s+(?:(?:N|S|E|W|NE|NW|SE|SW)\s+)?(?:Dr\.?\s+)?([A-Za-z][A-Za-z ]*?)(?:\s+(?:Blvd|Rd|Dr|St|Ave|Pky|Pkwy|Way|Ln|Cir|Ct|Hwy|Rte))?\b/i);
   if (!m) return null;
-  const word = m[2].trim().split(/\s+/)[0].toUpperCase().replace(/'/g, "''");
-  const j = getJson(PARCELS, { where: `STREET_NUMBER LIKE '${m[1]}%' AND STREET_NAME LIKE '%${word}%'`, outFields: "PARCEL_ID,ACRES,STREET_NUMBER", returnGeometry: "true", outSR: "4326", f: "json" });
-  const f = (j.features ?? []).find(f => String(f.attributes.STREET_NUMBER).trim() === m[1]);
+  const { word, ok } = streetMatcher(m[2]);
+  const j = getJson(PARCELS, { where: `STREET_NUMBER LIKE '${m[1]}%' AND STREET_NAME LIKE '%${word}%'`, outFields: "PARCEL_ID,ACRES,STREET_NUMBER,STREET_NAME", returnGeometry: "true", outSR: "4326", f: "json" });
+  const f = (j.features ?? []).find(f => String(f.attributes.STREET_NUMBER).trim() === m[1] && ok(f.attributes.STREET_NAME));
   if (!f?.geometry?.rings) return null;
   const pts = f.geometry.rings.flat();
   return { lon: +(pts.reduce((t, p) => t + p[0], 0) / pts.length).toFixed(5), lat: +(pts.reduce((t, p) => t + p[1], 0) / pts.length).toFixed(5), parcel: f.attributes.PARCEL_ID.trim(), acres: f.attributes.ACRES };

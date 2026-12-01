@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { preferred, conflicts, quarterOf } from "../lib/model.mjs";
+import { preferred, conflicts, quarterOf, sourceConfidence } from "../lib/model.mjs";
 import { normAddress, matchRecord, likelyDuplicates } from "../lib/match.mjs";
 import { validate, resolve, pivot } from "../lib/resolve.mjs";
 import { isIndustrial, businessOnly, parseCsv } from "../importers/common.mjs";
@@ -62,4 +62,56 @@ test("importer filters: industrial names and business-only applicants", () => {
   assert.equal(businessOnly("Babcock and Malabar LLC"), "Babcock and Malabar LLC");
   assert.equal(businessOnly("Jane Q Public"), null);
   assert.deepEqual(parseCsv('a,b\n1,"x, y"\n'), [{ a: "1", b: "x, y" }]);
+});
+
+test("now follows asOf: past dates move to the as-of quarter and are flagged overdue", () => {
+  const src = { d: { kind: "developer", asOf: "2026-01-01" } };
+  const p = [{ id: "T-1", name: "T", city: "Melbourne", type: "Spec Warehouse",
+    parts: [{ name: "A", sf: [{ v: 1, src: "d" }], stage: [{ v: "Under Construction", d: "2026-01", src: "d" }], delivery: [{ v: "2027-02", src: "d" }] }] }];
+  const at = asOf => resolve({ projects: p, sources: src, asOf }).rows[0].allParts[0];
+  assert.equal(at("2026-11-30").q, "2027-Q1");
+  assert.equal(at("2026-11-30").qOverdue, false);
+  assert.equal(at("2027-08-31").q, "2027-Q3");
+  assert.equal(at("2027-08-31").qOverdue, true);
+  assert.equal(at("2027-08-31").fwdYear, 2027);
+});
+
+test("superseded claims stay on the record but lose, and do not count as conflicts", () => {
+  const cl = [{ v: 652000, src: "dev", superseded: "old plan" }, { v: 1200000, src: "pr" }];
+  assert.equal(preferred(cl, S).v, 1200000);
+  assert.equal(conflicts(cl).length, 0);
+  assert.equal(preferred([{ v: 5, src: "dev", superseded: "x" }], S).v, 5);
+});
+
+test("confidence: thin sourcing is Low, a read public record is High", () => {
+  const src = { pr: { kind: "press", access: "snippet" }, pr2: { kind: "press", access: "snippet" }, cs: { kind: "costar", access: "upload" }, ag: { kind: "agenda", access: "full" } };
+  assert.equal(sourceConfidence(["pr"], src), "Low");
+  assert.equal(sourceConfidence(["pr", "pr2"], src), "Medium");
+  assert.equal(sourceConfidence(["cs"], src), "Medium");
+  assert.equal(sourceConfidence(["cs", "pr"], src), "High");
+  assert.equal(sourceConfidence(["ag"], src), "High");
+  const { rows } = resolve({ projects, sources, asOf: "2026-11-30" });
+  assert.equal(rows.find(r => r.id === "BRV-104").confidence, "Low");
+  assert.equal(rows.find(r => r.id === "BRV-104").stale, false, "excluded projects are not flagged");
+  assert.equal(rows.find(r => r.id === "BRV-008").stale, true);
+});
+
+test("county address lookup needs every street word, not just the first", async () => {
+  const { streetMatcher } = await import("../importers/brevard-gis.mjs");
+  const al = streetMatcher("Al Kleinfeldt");
+  assert.equal(al.word, "KLEINFELDT");
+  assert.equal(al.ok("ALACHUA"), false);
+  assert.equal(al.ok("AL KLEINFELDT"), true);
+  assert.equal(streetMatcher("US Hwy 1").ok("NICKLAUS"), false);
+  assert.equal(streetMatcher("Grissom").ok("GRISSOM"), true);
+});
+
+test("one register: each project says whether CoStar lists it and why it is not in the totals", () => {
+  const { rows } = resolve({ projects, sources, asOf: "2026-11-30" });
+  const by = id => rows.find(r => r.id === id);
+  assert.equal(by("BRV-041").costar, "Listed");
+  assert.equal(by("BRV-060").costar, "Not listed");
+  assert.match(by("BRV-104").notInTotals, /Press report only/);
+  assert.match(by("BRV-046").notInTotals, /Entitlement/);
+  assert.equal(by("BRV-001").notInTotals, null, "a project with real buildings stays in the totals even with an entitlement phase");
 });
