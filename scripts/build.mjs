@@ -93,7 +93,7 @@ const recon = {
 // deduplicated (one per project, CoStar's buildings matched in), so "not in CoStar" adds to CoStar.
 const rawPart = (id, name) => projects.find(p => p.id === id).parts.find(pp => pp.name === name);
 const inCostar = x => ["sf", "stage", "delivery", "start"].some(kk => (rawPart(x.r.id, x.p.name)?.[kk] ?? []).some(c => c.src === "costar-sub"));
-const whyNotCostar = x => x.r.submarket === "Spaceport" ? "Federal / Space Florida land" : !x.p.competitive ? "Owner-user or build-to-suit" : "For lease, not yet in CoStar";
+const whyNotCostar = x => x.r.submarket === "Spaceport" ? "Federal / Space Florida land" : !x.p.competitive ? "Built for a user" : "For lease, not yet in CoStar";
 const recentParts = allParts.filter(x => PIPE.includes(x.p.stage) || x.p.stage === "Delivered");
 const beyond = {
   byStage: [...PIPE, "Delivered"].map(stg => {
@@ -176,7 +176,7 @@ const N = "#,##0";
   block("By city / jurisdiction (SF and project count by stage)", byCity, cityOrder);
   block("By submarket", bySub, subOrder);
   ws.addRow(["Expected delivery by year (pipeline buildings)"]).font = { bold: true };
-  ws.addRow(["Year", "SF, stated date", "SF, estimated date", "Risk-weighted SF (est.)", "For lease SF (spec / flex)", "Owner / named user SF", "Buildings"]).font = { bold: true };
+  ws.addRow(["Year", "SF, stated date", "SF, estimated date", "Risk-weighted SF (est.)", "For lease SF (spec / flex)", "Built for a user SF", "Buildings"]).font = { bold: true };
   forward.forEach(f => { const r = ws.addRow([f.year, f.statedSf, f.estSf, Math.round(f.riskSf), f.competitiveSf, f.captiveSf, f.buildings]); for (let i = 2; i <= 6; i++) r.getCell(i).numFmt = N; });
   ws.addRow(["Estimated dates and risk weights are Inlet assumptions (data/assumptions.mjs), not sourced figures."]);
   ws.getColumn(1).width = 28; for (let i = 2; i <= 14; i++) ws.getColumn(i).width = 16;
@@ -242,7 +242,7 @@ md.push(`## Totals`, ``,
   `${totals.pipelineProjects} projects in the pipeline; ${totals.pipelineNoSf} pipeline buildings or phases have no SF on record (flagged, not estimated).`, ``);
 md.push(`## By city and stage (SF)`, ``, `| City | ${STAGES.join(" | ")} | Pipeline |`, `| --- | ${STAGES.map(() => "---:").join(" | ")} | ---: |`);
 for (const k of cityOrder) { const c = byCity.get(k); md.push(`| ${k} | ${STAGES.map(s => c[s].sf ? fmt(c[s].sf) : (c[s].n.size ? "n/a" : "")).join(" | ")} | ${fmt(PIPE.reduce((t, s) => t + c[s].sf, 0))} |`); }
-md.push(``, `## Expected deliveries by year`, ``, `| Year | Stated date SF | Estimated date SF | Risk-weighted SF | For lease SF | Owner / named user SF |`, `| --- | ---: | ---: | ---: | ---: | ---: |`);
+md.push(``, `## Expected deliveries by year`, ``, `| Year | Stated date SF | Estimated date SF | Risk-weighted SF | For lease SF | Built for a user SF |`, `| --- | ---: | ---: | ---: | ---: | ---: |`);
 forward.forEach(f => md.push(`| ${f.year} | ${fmt(f.statedSf)} | ${fmt(f.estSf)} | ${fmt(f.riskSf)} | ${fmt(f.competitiveSf)} | ${fmt(f.captiveSf)} |`));
 md.push(``, `## Biggest pipeline projects`, ``, `| Project | City | Pipeline SF | Stage mix |`, `| --- | --- | ---: | --- |`);
 biggest.forEach(x => md.push(`| ${x.r.name} | ${x.r.city} | ${fmt(x.sf)} | ${x.r.stageMix} |`));
