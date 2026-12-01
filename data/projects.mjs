@@ -26,7 +26,7 @@ export const projects = [
     parcels: ["23-35-04-00-7", "23-35-03-BB-*-225"], city: "Titusville", cityBasis: "Space Coast Regional Airport (TICO Airport Authority) land",
     type: "Spec Warehouse",
     acres: [c(450, "hines-scip", { note: "whole park" })],
-    totalSf: [c(1000000, "ns13-scip", { note: "workspace at completion" }), c(2000000, "costar-news-scip", { note: "up to" })],
+    totalSf: [c(1000000, "ns13-scip", { note: "workspace at completion" }), c(2000000, "costar-news-scip", { note: "up to", measure: "capacity" })],
     parts: [
       { name: "Phase I, Bldg 1", address: "1325 Perimeter Rd", sf: [c(212240, "costar-sub")], stage: [st("Under Construction", "2026-10", "costar-sub"), st("Under Construction", "2026-09-17", "hines-scip")], start: [c("2026-10", "costar-sub")], delivery: [c("2027-06", "costar-sub"), c("2027-07", "hines-scip")] },
       { name: "Phase I, Bldg 2", address: "1315 Perimeter Rd", sf: [c(206700, "costar-sub")], stage: [st("Under Construction", "2026-10", "costar-sub")], start: [c("2026-10", "costar-sub")], delivery: [c("2027-06", "costar-sub"), c("2027-07", "hines-scip")] },
@@ -60,7 +60,7 @@ export const projects = [
     type: "Spec Warehouse",
     acres: [c(10, "inlight-lcc")],
     parts: [
-      { name: "Building 1", sf: [c(137000, "inlight-lcc"), c(137000, "lbr-q3"), c(175000, "costar-sub")], stage: [st("Under Construction", "2026-07-09", "inlight-lcc"), st("Under Construction", "2026-07", "costar-sub")], start: [c("2026-07", "costar-sub")], delivery: [c("2027-Q2", "inlight-lcc"), c("2027-07", "costar-sub")] },
+      { name: "Building 1", sf: [c(137000, "inlight-lcc"), c(137000, "lbr-q3"), c(175000, "costar-sub", { reconciled: "CoStar's record; the developer and LBR both say 137,000, and CoStar's under-construction total reconciles once this is corrected" })], stage: [st("Under Construction", "2026-07-09", "inlight-lcc"), st("Under Construction", "2026-07", "costar-sub")], start: [c("2026-07", "costar-sub")], delivery: [c("2027-Q2", "inlight-lcc"), c("2027-07", "costar-sub")] },
     ],
     notes: "Matched on address: CoStar's unnamed 175,000 SF building at 84 Golden Knights Blvd is this project. Developer and LBR say 137,000 SF; preferred value is the developer's.",
   },
@@ -119,7 +119,7 @@ export const projects = [
     address: "Grissom Pkwy at Al Kleinfeldt Way", addresses: ["3925 Al Kleinfeldt Way", "3951 Grissom Pky", "3950 Grissom Pky", "3901 Grissom Pky", "3902 Grissom Pky"],
     city: "Cocoa", type: "Spec Warehouse",
     acres: [c(46.5, "yahoo-scbp")],
-    totalSf: [c(728188, "costar-sub", { note: "sum of 5 proposed buildings" }), c(720000, "yahoo-scbp", { note: "about" }), c(593076, "jll-scbp", { note: "leasing brochure: 129,928 / 165,510 / 220,482 / 38,578 / 38,578 SF; differs from CoStar's 728,188", superseded: "April 2026 brochure; Florida Today (10/2026, about 720,000) and CoStar (11/2026, 728,188) are newer and agree with each other" })],
+    totalSf: [c(728188, "costar-sub", { note: "sum of 5 proposed buildings" }), c(720000, "yahoo-scbp", { note: "about" }), c(593076, "jll-scbp", { note: "leasing brochure: 129,928 / 165,510 / 220,482 / 38,578 / 38,578 SF; differs from CoStar's 728,188", superseded: "marketing snapshot (PDF created 3/18/2026); CoStar's building-level records of 11/30/2026 (728,188) are newer and from an equal or better source, and Florida Today (10/2026, about 720,000) agrees with them" })],
     parts: [
       { name: "Bldg 3", address: "3925 Al Kleinfeldt Way", sf: [c(265800, "costar-sub")], stage: [st("Proposed", "2026-11-30", "costar-sub")], start: [c("2027-01", "costar-sub")], delivery: [c("2028-03", "costar-sub")] },
       { name: "Bldg 2", address: "3951 Grissom Pky", sf: [c(197160, "costar-sub")], stage: [st("Proposed", "2026-11-30", "costar-sub")], start: [c("2027-01", "costar-sub")], delivery: [c("2028-03", "costar-sub")] },
@@ -139,7 +139,7 @@ export const projects = [
   },
   {
     id: "BRV-022", name: "Diamondback Industrial Complex", aliases: ["DBI", "Diamondback Firearms"],
-    developer: [c("Diamondback Firearms", "costar-sub"), c("BTGM, LLC (ERP applicant)", "sjrwmd-erp")],
+    developer: [c("Diamondback Firearms", "costar-sub"), c("BTGM, LLC (ERP applicant)", "sjrwmd-erp", { role: "permit applicant" })],
     address: "3445 Grissom Pky", city: "Cocoa", type: "Manufacturing",
     acres: [c(29.25, "sjrwmd-erp")],
     parts: [
@@ -174,7 +174,7 @@ export const projects = [
     developer: [c("Brevard Construction Co", "costar-sub")],
     address: "Dr. Joe Lee Smith Dr", addresses: ["200 Dr. Joe Lee Smith Dr", "300 Dr. Joe Lee Smith Dr", "400 Dr. Joe Lee Smith Dr", "500 Dr. Joe Lee Smith Dr", "600 Dr. Joe Lee Smith Dr", "700 Dr. Joe Lee Smith Dr", "800 Dr. Joe Lee Smith Dr"],
     city: "Rockledge", type: "Flex",
-    totalSf: [c(125388, "costar-sub", { note: "CoStar park record" }), c(93632, "costar-sub", { note: "sum of CoStar's separate Bldg 2-8 records (7 x 13,376)" })],
+    totalSf: [c(125388, "costar-sub", { note: "CoStar park record" }), c(93632, "costar-sub", { note: "sum of CoStar's separate Bldg 2-8 records (7 x 13,376)", reconciled: "CoStar lists the park and its Buildings 2-8 separately (a double count); counted once at the park figure" })],
     parts: [{ name: "Park (8 small-bay condo buildings)", sf: [c(125388, "costar-sub")], stage: [st("Under Construction", "2025-04-16", "fdep-noi", { note: "construction NOI FLR10XP16, 5+ ac" }), st("Under Construction", "2025-07", "costar-sub"), st("Under Construction", "2026-10", "listing-eyster")], start: [c("2025-07", "costar-sub")], delivery: [c("2027-01", "costar-sub"), c("2027-01", "listing-eyster")] }],
     notes: "DOUBLE COUNT IN COSTAR: CoStar lists the 125,388 SF park and also Buildings 2-8 (13,376 SF each, 93,632 SF) as separate under-construction records. Counted once here, at the park figure.",
   },
@@ -287,7 +287,7 @@ export const projects = [
   },
   {
     id: "BRV-061", name: "West Melbourne Business Center", aliases: ["U.S. 192 Business Center", "205 Coastal Ln"],
-    developer: [c("West Melbourne Business Center, LLC", "sjrwmd-erp"), c("GPK Property Management / Avid Asset Management", "costar-sub")],
+    developer: [c("West Melbourne Business Center, LLC", "sjrwmd-erp", { role: "permit applicant" }), c("GPK Property Management / Avid Asset Management", "costar-sub")],
     address: "205 Coastal Ln", city: "West Melbourne", type: "Flex",
     acres: [c(16.45, "sjrwmd-erp"), c(16.44, "wm-boa-2025-10-23")],
     parts: [
@@ -469,7 +469,7 @@ export const projects = [
   {
     id: "BRV-051", name: "EquipmentShare Titusville",
     developer: [c("EquipmentShare", "fdep-noi")], address: "Titusville", addresses: ["Golden Knights Blvd at Tico Rd"], parcels: ["23 3502-01-*-90", "23-35-02-01-*-77"], city: "Titusville", cityBasis: "county GIS",
-    type: "IOS", acres: [c(3.25, "brevard-gis", { note: "parcel at the NOI point" }), c(9.18, "tv-cc-2025-10-28", { note: "annexed site, parcels 23-35-02-01-*-90 and -77" })],
+    type: "IOS", acres: [c(3.25, "brevard-gis", { note: "parcel at the NOI point", measure: "one parcel" }), c(9.18, "tv-cc-2025-10-28", { note: "annexed site, parcels 23-35-02-01-*-90 and -77" })],
     totalSf: [c(399880, "tv-cc-2025-10-28", { note: "buildout potential of the 9.18 ac annexation (capacity, not a plan)" })],
     parts: [{ name: "Equipment rental yard", sf: [], stage: [st("Approved", "2025-10-28", "tv-cc-2025-10-28", { note: "SSA 6-2025 annexation and M-2 (Ords 32-34-2025)" }), st("Under Construction", "2026-05-30", "fdep-noi", { note: "construction NOI FLR10YM88, 5+ ac" })], delivery: [] }],
     notes: "MERGED: the 9.18 ac Golden Knights Blvd annexation (south of Golden Knights, east of Tico Rd) is this site; the applicant was courting a construction-equipment tenant. Equipment yard with a small shop (typical); SF unknown. Captive.",

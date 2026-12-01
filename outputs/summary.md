@@ -118,15 +118,8 @@ Hand-written read of the 11/30/2026 build, refreshed 12/1/2026. Figures exclude 
 - **Versus the broker numbers:** the tracker's CoStar-listed buildings reconcile to CoStar's 2,195,217 SF under construction once two items are removed: Eyster Commons is double listed in CoStar (+93,632 SF), and Launch Commerce Center is 137k per the developer and LBR (CoStar 175k). 13,376 SF of CoStar's total is not itemized in the report. Owner-built plants (Lockheed's 225k in Titusville, L3Harris in Palm Bay) and federal-land factories (SpaceX Gigabay 815k, Blue Origin Project Horizon 830k, now under construction, and All Points 526k) sit outside CoStar's count, as do Panorama and Cranes Creek so far.
 - **Biggest open questions:** whether Melbourne approves Panorama and Digital Light; Amazon Zeppelin's building SF in the submitted site plan and its start date; who the Project Sky and Autobahn users are at MLB; who 'Project Horseshoe' is (a Space Florida-financed space company looking at Innovation Park Phases 1 and 2); jurisdiction and SF for Adelon Flex Space (31 ac near Babcock and Malabar Rd); and the last 24 months of SJRWMD ERP issuances, which the public map layer does not carry.
 
-## Conflicts between sources (10)
+## Conflicts between sources (3)
 
-- Space Coast Innovation Park: Full build-out SF: 1000000 (ns13-scip) vs 2000000 (costar-news-scip)
-- Launch Commerce Center, Building 1: Building SF: 137000 (inlight-lcc) vs 175000 (costar-sub)
-- Launch Commerce Center, Building 1: Building SF: 137000 (lbr-q3) vs 175000 (costar-sub)
-- Diamondback Industrial Complex: Developer: Diamondback Firearms (costar-sub) vs BTGM, LLC (ERP applicant) (sjrwmd-erp)
-- Eyster Commons Industrial Park: Full build-out SF: 125388 (costar-sub) vs 93632 (costar-sub)
 - TruLogics Distribution Center: Developer: Trusot Development (costar-sub) vs Smith Development (lbr-q3)
 - TruLogics Distribution Center: Developer: Trusot Development (costar-news-trusot) vs Smith Development (lbr-q3)
 - Digital Light Drive Warehouse: Developer: Charter School Properties Inc. (owner of record) (costar-sub) vs Twenty Rockets Asset Trust (owner / applicant) (mel-pz-2026-11-19)
-- West Melbourne Business Center: Developer: West Melbourne Business Center, LLC (sjrwmd-erp) vs GPK Property Management / Avid Asset Management (costar-sub)
-- EquipmentShare Titusville: Acres: 3.25 (brevard-gis) vs 9.18 (tv-cc-2025-10-28)

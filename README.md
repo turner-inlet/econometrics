@@ -30,6 +30,17 @@ data/erp-leads.json (importer output)   --+                                outpu
 - **Superseded claims.** When a newer record shows an older figure no longer applies (a redesign, a
   replaced plan), mark that claim `superseded: "<reason>"` instead of deleting it. It stays on the
   record, struck through, and never wins or counts as a conflict.
+  Supersede only when the newer source is at least as primary (public record > developer >
+  CoStar / broker > press > listing) or says the plan changed. Being newer is not enough on its own.
+  Broker packages and listings are marketing snapshots and go stale: check their date (a PDF's
+  creation date counts) against newer CoStar or public records.
+- **Keeping conflicts real.** A conflict is two sources stating the same thing differently. So:
+  tag names with a `role` (e.g. `"permit applicant"`, `"owner of record"`) and figures with a
+  `measure` (e.g. `"capacity"`, `"one parcel"`) when they are not the same thing; claims with
+  different tags are never compared. When a difference is understood (a CoStar double listing, a
+  known CoStar error), add `reconciled: "<reason>"` to the outlier: it stays on the record and in
+  the drawer as an explained difference, but is not an open conflict. Open conflicts are the to-do
+  list: aim to resolve each one at the next refresh.
 - **Confidence and recheck list.** Each project gets High / Medium / Low from the sources behind its
   SF and stage (a read public record or two sources with one read = High; one read source or two
   summaries = Medium; one search summary = Low). An undelivered project with no source newer than 12

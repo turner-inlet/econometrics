@@ -118,3 +118,10 @@ test("one register: each project says whether CoStar lists it and why it is not 
   assert.match(by("BRV-046").notInTotals, /Entitlement/);
   assert.equal(by("BRV-001").notInTotals, null, "a project with real buildings stays in the totals even with an entitlement phase");
 });
+
+test("conflicts: only like with like (role, measure); reconciled claims are explained, not open", () => {
+  assert.equal(conflicts([{ v: "Diamondback Firearms", src: "a" }, { v: "BTGM, LLC", src: "b", role: "permit applicant" }]).length, 0);
+  assert.equal(conflicts([{ v: 1000000, src: "a" }, { v: 2000000, src: "b", measure: "capacity" }]).length, 0);
+  assert.equal(conflicts([{ v: 137000, src: "a" }, { v: 175000, src: "b", reconciled: "explained" }]).length, 0);
+  assert.equal(conflicts([{ v: 137000, src: "a", role: "x" }, { v: 175000, src: "b", role: "x" }]).length, 1);
+});
