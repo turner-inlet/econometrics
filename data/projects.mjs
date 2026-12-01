@@ -33,7 +33,7 @@ export const projects = [
       { name: "Phase I, Bldg 3", address: "1305 Perimeter Rd", sf: [c(220100, "costar-sub")], stage: [st("Under Construction", "2026-10", "costar-sub")], start: [c("2026-10", "costar-sub")], delivery: [c("2027-06", "costar-sub"), c("2027-07", "hines-scip")] },
       { name: "Phase II, Bldg 4", address: "7980 Grissom Pky", sf: [c(217560, "costar-sub")], stage: [st("Proposed", "2026-09-17", "hines-scip"), st("Proposed", "2026-11-30", "costar-sub")], start: [c("2027-01", "costar-sub"), c("2027-Q2", "hines-scip")], delivery: [c("2028-12", "costar-sub"), c("2028-Q3", "hines-scip")] },
       { name: "Phase II, Bldg 5", address: "7980 Grissom Pky", sf: [c(248160, "costar-sub")], stage: [st("Proposed", "2026-09-17", "hines-scip"), st("Proposed", "2026-11-30", "costar-sub")], start: [c("2027-01", "costar-sub"), c("2027-Q2", "hines-scip")], delivery: [c("2028-04", "costar-sub"), c("2028-Q3", "hines-scip")] },
-      { name: "Phase III PID (master plan capacity)", entitlement: true, sf: [c(3542146, "ttv-scip3-preview", { note: "gross floor area cap in the pre-vote preview" }), c(3542146, "tv-cc-2026-10-13", { note: "max 0.23 FAR; 205.53 industrial ac; 148.06 ac conservation easement" })], stage: [st("Approved", "2026-10-13", "ttv-scip3"), st("Proposed", "2026-10-13", "tv-cc-2026-10-13", { note: "adoption hearing; outcome not posted on the city site" })], delivery: [] },
+      { name: "Phase III PID (master plan capacity)", entitlement: true, sf: [c(3542146, "ttv-scip3-preview", { note: "gross floor area cap in the pre-vote preview" }), c(3542146, "tv-cc-2026-10-13", { note: "max 0.23 FAR; 205.53 industrial ac; 148.06 ac conservation easement" })], stage: [st("Approved", "2026-10-13", "ttv-scip3"), st("Proposed", "2026-10-13", "tv-cc-2026-10-13", { note: "adoption hearing" }), st("Approved", "2026-10-15", "tv-soa-2026-10-15", { note: "Ords 33/34-2026 approved; 35-2026 (PID) approved with four staff conditions and the conservation easement" })], delivery: [] },
     ],
     notes: "Phase I sum 639,040 SF (CoStar) vs 'more than 639,000' (Hines) and ~640,000 (OBJ): consistent. Phase II sum 465,720 SF matches Hines 'nearly 466,000'. CoStar lists Phase II at 7980 Grissom Pky, the same address Talk of Titusville gives for Blue Origin's Titusville site (BRV-008); checked 11/2026: separate sites. 7980 Grissom Pky is the 67.33 ac former Eckler's parcel (23 3510-01-1) that Blue Origin's CUP covers, with less than 10% coverage at full build-out; Phase II (466k SF on ~50 ac, between Challenger Rd and Grissom Pky) cannot fit there, so the listings borrowed the nearest street address. Phase III: Ordinances 33/34/35-2026, 353.55 ac, industrial area ~206 ac. Brevard BCC heard the Enterprise Park easement vacation (7.46 ac, east of Grissom, south of Perimeter Rd) for the park on 11/10/2026.",
     distinctFrom: ["BRV-008"],
@@ -98,7 +98,7 @@ export const projects = [
     type: "Aerospace",
     acres: [c(67.33, "ttv-bo-tix")],
     parts: [
-      { name: "Phase II building", sf: [c(50000, "ttv-bo-tix")], stage: [st("Approved", "2025-09-26", "ttv-bo-tix", { note: "P&Z preliminary approval" }), st("Approved", "2025-09-23", "tv-cc-2025-09-23", { note: "CUP 8-2025 approved by council" })], delivery: [] },
+      { name: "Phase II building", sf: [c(50000, "ttv-bo-tix")], stage: [st("Approved", "2025-09-26", "ttv-bo-tix", { note: "P&Z preliminary approval" }), st("Approved", "2025-09-23", "tv-cc-2025-09-23", { note: "CUP 8-2025 approved by council" }), st("Approved", "2026-08-27", "hjkc-bo-tix", { note: "existing building in use, 'slated for future expansion'; no construction start reported" })], delivery: [] },
       { name: "Phase III building", sf: [c(142000, "ttv-bo-tix"), c(142000, "tv-cc-2025-09-23")], stage: [st("Approved", "2025-09-23", "tv-cc-2025-09-23")], delivery: [] },
     ],
     notes: "Phase I is light manufacturing in the existing 180,000 SF former Eckler's building (not new supply). 100 employees. Construction status of Phases II and III not confirmed.",
@@ -119,7 +119,7 @@ export const projects = [
     address: "Grissom Pkwy at Al Kleinfeldt Way", addresses: ["3925 Al Kleinfeldt Way", "3951 Grissom Pky", "3950 Grissom Pky", "3901 Grissom Pky", "3902 Grissom Pky"],
     city: "Cocoa", type: "Spec Warehouse",
     acres: [c(46.5, "yahoo-scbp")],
-    totalSf: [c(728188, "costar-sub", { note: "sum of 5 proposed buildings" }), c(720000, "yahoo-scbp", { note: "about" })],
+    totalSf: [c(728188, "costar-sub", { note: "sum of 5 proposed buildings" }), c(720000, "yahoo-scbp", { note: "about" }), c(593076, "jll-scbp", { note: "leasing brochure: 129,928 / 165,510 / 220,482 / 38,578 / 38,578 SF; differs from CoStar's 728,188" })],
     parts: [
       { name: "Bldg 3", address: "3925 Al Kleinfeldt Way", sf: [c(265800, "costar-sub")], stage: [st("Proposed", "2026-11-30", "costar-sub")], start: [c("2027-01", "costar-sub")], delivery: [c("2028-03", "costar-sub")] },
       { name: "Bldg 2", address: "3951 Grissom Pky", sf: [c(197160, "costar-sub")], stage: [st("Proposed", "2026-11-30", "costar-sub")], start: [c("2027-01", "costar-sub")], delivery: [c("2028-03", "costar-sub")] },
@@ -127,7 +127,7 @@ export const projects = [
       { name: "Bldg 4", address: "3901 Grissom Pky", sf: [c(57590, "costar-sub")], stage: [st("Proposed", "2026-11-30", "costar-sub")], start: [c("2027-01", "costar-sub")], delivery: [c("2028-03", "costar-sub")] },
       { name: "Bldg 5", address: "3902 Grissom Pky", sf: [c(57590, "costar-sub")], stage: [st("Proposed", "2026-11-30", "costar-sub")], start: [c("2027-01", "costar-sub")], delivery: [c("2028-03", "costar-sub")] },
     ],
-    notes: "Matched: CoStar's five unnamed proposed buildings on Grissom Pky / Al Kleinfeldt Way sum to 728,188 SF, the exact total listings give for Smith Development's Space Coast Business Park. Groundbreaking planned Q1 2027; first buildings from Q4 2027 per Oct 2026 report. Cocoa Ordinances 01/02-2026 (45.26 ac annexation) passed first reading 4/14/2026; final adoption not confirmed. Not mapped: 3925 Al Kleinfeldt Way is not in county parcel data yet (an earlier pin landed on a house lot on Alachua Ave, Titusville). Checked 11/2026 against 3955 Grissom Pky (BRV-027): a neighbour with a different developer and a delivered 10k SF building, not part of this park.",
+    notes: "Matched: CoStar's five unnamed proposed buildings on Grissom Pky / Al Kleinfeldt Way sum to 728,188 SF, the exact total listings give for Smith Development's Space Coast Business Park. Groundbreaking planned Q1 2027; first buildings from Q4 2027 per Oct 2026 report. Cocoa Ordinance 01-2026 (45.26 ac annexation, east of Grissom Pkwy north of Oxbow Cir) went to council 4/28/2026 (cocoa-nf-2026-04); a meeting summary reports the annexation, Industrial land use and M-2 zoning adopted unanimously. That is zoning, not a site plan, so the buildings stay Proposed. Not mapped: 3925 Al Kleinfeldt Way is not in county parcel data yet (an earlier pin landed on a house lot on Alachua Ave, Titusville). Checked 11/2026 against 3955 Grissom Pky (BRV-027): a neighbour with a different developer and a delivered 10k SF building, not part of this park.",
     distinctFrom: ["BRV-001", "BRV-021", "BRV-027"],
   },
   {
@@ -281,7 +281,7 @@ export const projects = [
     type: "Build-to-Suit",
     acres: [c(117, "scd-zeppelin", { note: "city records" })],
     totalSf: [c(2261088, "wm-projlist-2026-10", { note: "city project list: industrial warehouse SF for the Gateway master plan, plus 55,250 SF commercial" })],
-    parts: [{ name: "Fulfillment building", sf: [c(652000, "scd-zeppelin", { superseded: "pre-amendment plan; the 12/16/2025 amended master plan widened the footprint (wm-cc-2025-12-16)" }), c(1200000, "wfit-zeppelin", { note: "about, 60 ft tall" }), c(1200000, "ft-zeppelin-2026-05", { note: "per search summary; 82.4 ac Amazon site, 739 car / 401 truck spaces" })], stage: [st("Proposed", "2025-05-14", "scd-zeppelin"), st("Approved", "2025-12-17", "cp-zeppelin", { note: "amended master plan, 6-1" }), st("Approved", "2026-08-12", "wm-pz-2026-08-12", { note: "site plan submitted" })], delivery: [] }],
+    parts: [{ name: "Fulfillment building", sf: [c(652000, "scd-zeppelin", { superseded: "pre-amendment plan; the 12/16/2025 amended master plan widened the footprint (wm-cc-2025-12-16)" }), c(1200000, "wfit-zeppelin", { note: "about, 60 ft tall" }), c(1200000, "ft-zeppelin-2026-05", { note: "per search summary; 82.4 ac Amazon site, 739 car / 401 truck spaces" }), c(1200000, "s321-zeppelin", { note: "'1.2-million-square-foot first-mile distribution center'" })], stage: [st("Proposed", "2025-05-14", "scd-zeppelin"), st("Approved", "2025-12-17", "cp-zeppelin", { note: "amended master plan, 6-1" }), st("Approved", "2026-08-12", "wm-pz-2026-08-12", { note: "site plan submitted" })], delivery: [] }],
     notes: "About 1,000 jobs. SF conflict: 652k (2025) vs ~1.2M (May 2026 coverage of the expanded footprint). The 652k figure predates the 12/16/2025 amended master plan: per the council minutes (wm-cc-2025-12-16) Amazon lowered the roof (55 ft at its highest), dropped the multi-height design for a typical single-level warehouse and widened the footprint; Acquest keeps ~14 ac / ~55,000 SF of commercial on US 192. The minutes give no building SF; the 652k claims are marked superseded and the ~1.2M press figure is shown until the submitted site plan (8/2026) confirms SF. No construction start found. Captive (Amazon-occupied), but the largest single South Brevard project; it competes for labor, trucks and land near John Rodes / I-95.",
   },
   {
@@ -360,8 +360,8 @@ export const projects = [
     id: "BRV-100", name: "Blue Origin Project Horizon",
     developer: [c("Blue Origin (Space Florida co-applicant)", "spacefl-horizon")], address: "Exploration Park / Rocket Park, Merritt Island", city: "Federal / Space Florida", area: "Spaceport",
     type: "Aerospace",
-    parts: [{ name: "Upper-stage factory", sf: [c(800000, "jmco-horizon"), c(830000, "spacefl-horizon")], stage: [st("Permitted", "2026-03-26", "jmco-horizon", { note: "SJRWMD permit reported in trade press" })], delivery: [] }],
-    notes: "$600M, 500 jobs; 31 ac south of 8082 Space Commerce Way (Exploration Park). Space Florida approved up to $24.2M SIP (6/2/2026). Construction start not confirmed; an FDEP 5+ ac construction NOI for 'blue origin, llc' was issued 7/30/2026 (site not confirmed as Horizon).",
+    parts: [{ name: "Upper-stage factory", sf: [c(800000, "jmco-horizon"), c(830000, "spacefl-horizon"), c(800000, "ttv-horizon")], stage: [st("Proposed", "2026-02-24", "ttv-horizon", { note: "permits filed with SJRWMD" }), st("Permitted", "2026-03-26", "jmco-horizon", { note: "SJRWMD permit reported in trade press" }), st("Under Construction", "2026-03-06", "ns13-horizon", { note: "stormwater site work under way on the southern part of the campus" }), st("Under Construction", "2026-09", "nsf-cape-2026-09", { note: "building at foundation stage, footprint visible (search summary only)" })], delivery: [] }],
+    notes: "$600M, 500 jobs; 31 ac south of 8082 Space Commerce Way (Exploration Park). Space Florida approved up to $24.2M SIP (6/2/2026). No groundbreaking announced, but site work began 3/2026 and the building was at foundation stage by 9/2026. An FDEP 5+ ac construction NOI for 'blue origin, llc' was issued 7/30/2026 (site not confirmed as Horizon).",
     distinctFrom: ["BRV-101"],
   },
   {
@@ -375,17 +375,17 @@ export const projects = [
     developer: [c("All Points Logistics", "allpoints-pr")], address: "KSC, south of the VAB near Schwartz Rd", city: "Federal / Space Florida", area: "Spaceport",
     type: "Aerospace", acres: [c(64, "allpoints-pr")],
     parts: [
-      { name: "Spaceport Logistics Center", type: "Spec Warehouse", sf: [c(266000, "allpoints-pr")], stage: [st("Approved", "2026-04-15", "allpoints-pr", { note: "NASA enhanced use lease signed" })], delivery: [c("2027-12", "allpoints-pr")] },
-      { name: "Spacecraft Processing Center", sf: [c(275000, "allpoints-pr")], stage: [st("Approved", "2026-04-15", "allpoints-pr")], delivery: [] },
+      { name: "Spaceport Logistics Center", type: "Spec Warehouse", sf: [c(266000, "allpoints-pr"), c(266000, "allpoints-2026-04")], stage: [st("Approved", "2026-04-15", "allpoints-pr", { note: "NASA enhanced use lease signed" }), st("Approved", "2026-04-16", "allpoints-2026-04")], delivery: [c("2027-12", "allpoints-pr"), c("end of 2027", "allpoints-2026-04")] },
+      { name: "Spacecraft Processing Center", sf: [c(275000, "allpoints-pr"), c(275000, "allpoints-2026-04")], stage: [st("Approved", "2026-04-15", "allpoints-pr"), st("Approved", "2026-04-16", "allpoints-2026-04")], delivery: [] },
     ],
-    notes: "Multi-user, privately financed; the logistics center is the closest thing to spec space on federal land.",
+    notes: "Multi-user, privately financed; the logistics center is the closest thing to spec space on federal land. All Points (4/2026) planned to begin construction in 2026; a Nov 2026 Expeditors release still describes both as planned and gives the processing center as 260,000 SF (not added: no stable link).",
   },
   {
     id: "BRV-103", name: "SpaceX Gigabay (Florida)",
     developer: [c("SpaceX", "se-gigabay")], address: "KSC, Roberts Rd area", city: "Federal / Space Florida", area: "Spaceport",
     type: "Aerospace",
-    parts: [{ name: "Gigabay", sf: [c(815000, "se-gigabay")], stage: [st("Under Construction", "2025-01-31", "se-gigabay"), st("Under Construction", "2026-05-09", "ft-gigabay-2026-05", { note: "still rising; 380 ft tall" })], delivery: [c("2026-08", "se-gigabay", { note: "FAA documents" }), c("end of 2026", "se-gigabay"), c("2026-08", "ft-gigabay-2026-05", { note: "construction expected to last until August 2026" })] }],
-    notes: "No 2026 source confirms completion; latest report found (5/9/2026) has it still under construction. A Florida Tech professor quoted in May 2026 called a 2026 Florida Starship debut increasingly uncertain.",
+    parts: [{ name: "Gigabay", sf: [c(815000, "se-gigabay"), c(815000, "tmw-gigabay", { note: "'more than 815,000 square feet of workspace across multiple levels'" })], stage: [st("Under Construction", "2025-01-31", "se-gigabay"), st("Under Construction", "2026-05-09", "ft-gigabay-2026-05", { note: "still rising; 380 ft tall" }), st("Under Construction", "2026-11-28", "tmw-gigabay", { note: "exterior nearly complete, interior fit-out under way" })], delivery: [c("2026-08", "se-gigabay", { note: "FAA documents" }), c("end of 2026", "se-gigabay"), c("end of 2026", "sec-spacex-s1a", { note: "'by late 2026'" }), c("2026-12", "tmw-gigabay", { note: "the page's own estimate" }), c("2026-08", "ft-gigabay-2026-05", { note: "construction expected to last until August 2026" })] }],
+    notes: "No source confirms completion as of 12/1/2026. SpaceX's June 2026 S-1/A targets late 2026; a contractor project page (11/2026) has the exterior nearly complete and interior fit-out under way. A Florida Tech professor quoted in May 2026 called a 2026 Florida Starship debut increasingly uncertain.",
     distinctFrom: ["BRV-104"],
   },
   {
@@ -399,8 +399,8 @@ export const projects = [
     id: "BRV-105", name: "Amazon Leo (Kuiper) Support Facility",
     developer: [c("Amazon", "amazon-kuiper")], address: "Launch and Landing Facility, KSC", city: "Federal / Space Florida", area: "Spaceport",
     type: "Aerospace",
-    parts: [{ name: "Secondary support facility", sf: [c(42000, "amazon-kuiper")], stage: [st("Under Construction", "2024-08", "amazon-kuiper"), st("Under Construction", "2025-02-06", "fdep-noi", { note: "construction NOI 'Project Kuiper SPOC', 5+ ac" })], delivery: [c("2025-Q1", "amazon-kuiper")] }],
-    notes: "Planned early 2025 delivery not confirmed.",
+    parts: [{ name: "Secondary support facility", sf: [c(42000, "amazon-kuiper")], stage: [st("Under Construction", "2024-08", "amazon-kuiper"), st("Under Construction", "2025-02-06", "fdep-noi", { note: "construction NOI 'Project Kuiper SPOC', 5+ ac" }), st("Under Construction", "2025-07-24", "amazon-kuiper-2025-07"), st("Delivered", "2026-01-30", "fcc-leo-2026-01", { note: "FCC filing says Amazon 'has also added' the site; finished between 7/2025 and 1/2026, exact date not stated" })], delivery: [c("2025-Q1", "amazon-kuiper")] }],
+    notes: "Built: under construction 7/2025 (Amazon); described as added by Amazon's 1/30/2026 FCC filing. The delivered date is the filing date, an upper bound.",
   },
   {
     id: "BRV-106", name: "Relativity Space Terran R Expansion (KSC tract)",
@@ -416,14 +416,21 @@ export const projects = [
     parts: [{ name: "Campus", entitlement: true, sf: [], stage: [st("Approved", "2025-05-28", "spacefl-ic-2025-03", { note: "board authorized 30-year lease; tenant builds; no SF disclosed" })], delivery: [] }],
   },
 
+  {
+    id: "BRV-108", name: "CesiumAstro Melbourne Facility",
+    developer: [c("CesiumAstro", "edc-cesium")], address: "Melbourne (site not disclosed)", city: "Melbourne",
+    type: "Aerospace", excluded: "Announced only: no site, SF or filing yet, and not stated whether the building is new or leased. Add to the totals when a site plan or lease appears.",
+    parts: [{ name: "Engineering and manufacturing facility", sf: [], stage: [st("Proposed", "2026-10-15", "edc-cesium", { note: "announced by the EDC: $25M, 100 jobs" })], delivery: [] }],
+  },
+
   // ---------------------------------------------------------------- Found through FDEP construction NOIs (placed with county GIS)
   {
     id: "BRV-049", name: "Cranes Creek Commerce",
-    developer: [], address: "600 John Rodes Blvd", parcels: ["27 3623-00-516"], city: "Melbourne", cityBasis: "county GIS city limits at the NOI location",
-    type: "Spec Warehouse", typeBasis: "name only; use not confirmed",
-    acres: [c(7.36, "brevard-gis", { note: "parcel; DOR 4000 vacant industrial land" })],
-    parts: [{ name: "Site", sf: [], stage: [st("Under Construction", "2026-11-09", "fdep-noi", { note: "construction NOI FLR10YW29, 5+ ac disturbed" })], delivery: [] }],
-    notes: "On the John Rodes Blvd corridor; not in CoStar's list or the press yet. NOI means site work is permitted to begin; building SF and user unknown. Check Melbourne site plan records.",
+    developer: [c("EastGroup Properties", "eastgroup-q3-2026"), c("EastGroup Properties", "scc-2026-09")], address: "600 John Rodes Blvd", parcels: ["27 3623-00-516"], city: "Melbourne", cityBasis: "county GIS city limits at the NOI location",
+    type: "Spec Warehouse", typeBasis: "EastGroup develops multi-tenant shallow-bay industrial; building plan not seen",
+    acres: [c(7.36, "brevard-gis", { note: "parcel; DOR 4000 vacant industrial land" }), c(7.5, "eastgroup-q3-2026"), c(7.36, "scc-2026-09")],
+    parts: [{ name: "Building", sf: [c(69000, "eastgroup-q3-2026", { note: "'expected to accommodate the future development of a 69,000 square foot building'" })], stage: [st("Under Construction", "2026-11-09", "fdep-noi", { note: "construction NOI FLR10YW29, 5+ ac disturbed" })], delivery: [] }],
+    notes: "MATCHED: EastGroup's 'Crane Creek Commerce Center Land' (7.5 ac, Melbourne, bought 9/2026) is this NOI site; a local CRE blog places EastGroup's purchase at 7.36 ac, 600 N John Rodes Blvd (same parcel and acreage). EastGroup lists no construction start; the NOI shows site work permitted. Not in CoStar's list.",
   },
   {
     id: "BRV-050", name: "Titan Melbourne Aggregate Distribution Plant",
@@ -445,7 +452,7 @@ export const projects = [
     developer: [c("Tibbetts", "fdep-noi")], address: "2780 Kirby Cir", parcels: ["28 3714-77-2"], city: "Palm Bay", cityBasis: "county GIS",
     type: "Manufacturing", acres: [c(9.48, "brevard-gis", { note: "parcel" })],
     parts: [{ name: "Truss manufacturing plant", sf: [], stage: [st("Under Construction", "2025-01-30", "fdep-noi", { note: "construction NOI FLR10XJ89, 5+ ac" })], delivery: [] }],
-    notes: "NOI from Jan 2025; may be complete. Owner-user manufacturing; SF unknown.",
+    notes: "NOI from Jan 2025; job postings in 2025 suggest the plant is operating. The company lists the truss plant at 2820 Kirby Cir (record uses the NOI parcel at 2780); check whether they are the same site. Owner-user manufacturing; SF unknown.",
   },
 
   // ---------------------------------------------------------------- Found through planning board agendas (read from packets / minutes)
