@@ -93,7 +93,10 @@ test("confidence: thin sourcing is Low, a read public record is High", () => {
   const { rows } = resolve({ projects, sources, asOf: "2026-11-30" });
   assert.equal(rows.find(r => r.id === "BRV-104").confidence, "Low");
   assert.equal(rows.find(r => r.id === "BRV-104").stale, false, "excluded projects are not flagged");
-  assert.equal(rows.find(r => r.id === "BRV-008").stale, true);
+  const quiet = { id: "T-2", name: "Q", city: "Melbourne", type: "Flex", parts: [{ name: "A", sf: [{ v: 1, src: "old" }], stage: [{ v: "Approved", d: "2025-01", src: "old" }], delivery: [] }] };
+  const qs = { old: { kind: "press", asOf: "2025-01-15", access: "snippet" } };
+  assert.equal(resolve({ projects: [quiet], sources: qs, asOf: "2026-11-30" }).rows[0].stale, true, "no source in 12 months");
+  assert.equal(resolve({ projects: [quiet], sources: qs, asOf: "2025-06-30" }).rows[0].stale, false);
 });
 
 test("county address lookup needs every street word, not just the first", async () => {
