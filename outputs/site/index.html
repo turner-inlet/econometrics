@@ -32,7 +32,7 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .top-inner{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
 .eyebrow{font-size:.63rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--hdr-accent);margin:0}
 h1{font-size:1.4rem;font-weight:600;letter-spacing:-.005em;color:var(--hdr-ink);margin:0}
-.asof{margin-left:auto;font-size:.72rem;color:var(--hdr-accent);letter-spacing:.05em;text-align:right}
+.asof{margin-left:auto;font-size:.75rem;color:var(--hdr-soft);text-align:right}
 .hsub{flex-basis:100%;color:var(--hdr-soft);font-size:.82rem;margin:6px 0 0;max-width:80ch}
 .wrap{padding-block:0 50px}
 h2{font-size:.78rem;font-weight:700;margin:0 0 8px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-ink)}
@@ -109,9 +109,8 @@ summary{cursor:pointer;font-size:.78rem;font-weight:700;text-transform:uppercase
 @media (prefers-reduced-motion:no-preference){.drawer{animation:in .18s ease-out}@keyframes in{from{transform:translateX(30px);opacity:.6}}}
 </style>
 <header class="top"><div class="top-inner">
-  <div><p class="eyebrow">Inlet | Industrial supply</p><h1>Brevard Industrial Pipeline</h1></div>
-  <div class="asof">As of <span id="asof"></span><br>CoStar and LBR data licensed to Inlet: internal use</div>
-  <p class="hsub">Every known industrial project in Brevard County, by quarter, city and stage. One record per project; every number keeps its sources.</p>
+  <h1>Brevard Industrial Pipeline</h1>
+  <div class="asof" title="Includes CoStar and LBR data licensed to Inlet">As of <span id="asof"></span> · Internal use</div>
 </div></header>
 <div class="wrap">
 <div class="tiles" id="tiles"></div>
