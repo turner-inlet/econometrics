@@ -72,6 +72,13 @@ As of 2026-11-30. Generated from `data/gaps.mjs`.
 - What happened: Submarket and Capital reports, 11/30/2026. Quarterly chart values read from the chart image (approximate). The construction list is a PDF summary without clear heights or parcels.
 - Next step: Export CoStar's property list (Industrial, Brevard, status Proposed / Under Construction / delivered since 1/2024) as Excel with clear height, docks, parcel, coordinates and quarterly figures; drop it in inputs/.
 
+## Delivered history (last 36 months) vs CoStar
+
+- Status: partial
+- Host: upload
+- What happened: Checked 12/1/2026 against CoStar's quarterly net deliveries (read from the chart, approximate). 2026 matches within a few thousand SF a quarter. Missing: everything delivered 12/2023 to 12/2024 (CoStar about 130k SF: 2023-Q4 14k, 2024-Q3 97k, 2024-Q4 20k), about 73k SF of CoStar's 319k in 2025-Q1, and about 7k in 2025-Q4. The CoStar construction pages list only recent deliveries, so the tracker's delivered count understates the window by roughly 210k SF. Listing sites tag pipeline buildings as 2024 builds, so they are not a usable source for this. One lead to verify: 2161 Franklin Dr NE, Palm Bay, 12,250 SF, listed as built 2024.
+- Next step: In the CoStar property list export, include Industrial, Brevard, built or delivered since 12/2023, with RBA, delivery date, parcel and developer; the importer will match them. If that export is not available, ask CoStar or NAI Realvest for the 2024 delivered list.
+
 ## Broker reports (Colliers, CBRE, Cushman & Wakefield)
 
 - Status: manual

@@ -401,7 +401,7 @@ export const projects = [
     id: "BRV-105", name: "Amazon Leo (Kuiper) Support Facility",
     developer: [c("Amazon", "amazon-kuiper")], address: "Launch and Landing Facility, KSC", city: "Federal / Space Florida", area: "Spaceport",
     type: "Aerospace",
-    parts: [{ name: "Secondary support facility", sf: [c(42000, "amazon-kuiper")], stage: [st("Under Construction", "2024-08", "amazon-kuiper"), st("Under Construction", "2025-02-06", "fdep-noi", { note: "construction NOI 'Project Kuiper SPOC', 5+ ac" }), st("Under Construction", "2025-07-24", "amazon-kuiper-2025-07"), st("Delivered", "2026-01-30", "fcc-leo-2026-01", { note: "FCC filing says Amazon 'has also added' the site; finished between 7/2025 and 1/2026, exact date not stated" })], delivery: [c("2025-Q1", "amazon-kuiper")] }],
+    parts: [{ name: "Secondary support facility", sf: [c(42000, "amazon-kuiper")], stage: [st("Under Construction", "2024-08", "amazon-kuiper"), st("Under Construction", "2025-02-06", "fdep-noi", { note: "construction NOI 'Project Kuiper SPOC', 5+ ac" }), st("Under Construction", "2025-07-24", "amazon-kuiper-2025-07"), st("Delivered", "2026-01-30", "fcc-leo-2026-01", { note: "FCC filing says Amazon 'has also added' the site; finished between 7/2025 and 1/2026, exact date not stated" })], delivery: [c("2025-Q1", "amazon-kuiper", { superseded: "planned date; Amazon reported the site still under construction 7/24/2025 and the FCC filing of 1/30/2026 reports it added" })] }],
     notes: "Built: under construction 7/2025 (Amazon); described as added by Amazon's 1/30/2026 FCC filing. The delivered date is the filing date, an upper bound.",
   },
   {
