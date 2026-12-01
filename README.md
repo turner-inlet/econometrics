@@ -36,7 +36,7 @@ data/erp-leads.json (importer output)   --+                                outpu
   months is flagged "gone quiet". `outputs/summary.md` lists both as the recheck list for the next refresh.
 - **Lags are tested.** The build measures stage-to-delivery months on delivered buildings and shows
   them next to the assumed lags. Record stage and start dates when logging a delivery so this fills in.
-- **Estimates are labeled.** Stage probabilities and default delivery lags live in
+- **Estimates are labeled.** Default delivery lags live in
   `data/assumptions.mjs` and are Inlet's, not sourced. Anything derived from them says "est.".
 - **Never hand-edit `outputs/`.** Edit `data/`, run the build.
 
