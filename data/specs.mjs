@@ -6,6 +6,7 @@
 const c = (v, src, x = {}) => ({ v, src, ...x });
 
 export const specs = {
+  "BRV-111": { clearHt: [c(22, "listing-2161-franklin", { note: "listings say 22 to 24 ft" })], minUnit: [c(1750, "listing-2161-franklin")], askingRent: [c(15, "listing-2161-franklin", { note: "NNN, about $3.50 opex" })], loading: [c("7 grade-level doors (12 x 14 ft)", "listing-2161-franklin")] },
   "BRV-003": { clearHt: [c(32, "inlight-lcc")], divisibleTo: [c(25000, "inlight-lcc", { note: "listings say 25,000 or 30,000" })], notes: [c("Single building on 10 ac; M-2 zoning", "inlight-lcc")] },
   "BRV-041": { clearHt: [c(36, "trulogics-flyer")], notes: [c("Phase II offered as build-to-suit up to 350k SF", "trulogics-flyer")] },
   "BRV-040": { clearHt: [c(32, "harbour-brochure", { note: "brochure; building not stated" })], docks: [c(56, "harbour-brochure", { note: "brochure; building not stated" })], officeSf: [c(3000, "gs-coastal", { note: "Bldg 1: 151,000 warehouse + 3,000 office (C&W listing)" })] },

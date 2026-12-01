@@ -90,7 +90,7 @@ export const projects = [
     parts: [
       { name: "Warehouse", sf: [c(112372, "ttv-amazon-tix-2")], stage: [st("Proposed", "2026-03-23", "ttv-amazon-tix", { note: "plans filed with the water district" })], delivery: [] },
     ],
-    notes: "Horizon Dr, Titusville; land bought for $6.1M Dec 2025. No site-plan approval or building permit found yet.",
+    notes: "Horizon Dr, Titusville; land bought for $6.1M Dec 2025. Plans (112,372 SF on 24 of 45 ac) filed with SJRWMD per Talk of Titusville, read in full 12/1/2026; the article says a formal site plan is still to come and Amazon has not confirmed the use (the name and location point to Amazon Leo, not a delivery station). Not in the SJRWMD map-layer pull. No site-plan approval or building permit found yet.",
   },
   {
     id: "BRV-008", name: "Blue Origin Titusville Manufacturing Facility",
@@ -119,7 +119,7 @@ export const projects = [
     address: "Grissom Pkwy at Al Kleinfeldt Way", addresses: ["3925 Al Kleinfeldt Way", "3951 Grissom Pky", "3950 Grissom Pky", "3901 Grissom Pky", "3902 Grissom Pky"],
     city: "Cocoa", type: "Spec Warehouse",
     acres: [c(46.5, "yahoo-scbp")],
-    totalSf: [c(728188, "costar-sub", { note: "sum of 5 proposed buildings" }), c(720000, "yahoo-scbp", { note: "about" }), c(593076, "jll-scbp", { note: "leasing brochure: 129,928 / 165,510 / 220,482 / 38,578 / 38,578 SF; differs from CoStar's 728,188" })],
+    totalSf: [c(728188, "costar-sub", { note: "sum of 5 proposed buildings" }), c(720000, "yahoo-scbp", { note: "about" }), c(593076, "jll-scbp", { note: "leasing brochure: 129,928 / 165,510 / 220,482 / 38,578 / 38,578 SF; differs from CoStar's 728,188", superseded: "April 2026 brochure; Florida Today (10/2026, about 720,000) and CoStar (11/2026, 728,188) are newer and agree with each other" })],
     parts: [
       { name: "Bldg 3", address: "3925 Al Kleinfeldt Way", sf: [c(265800, "costar-sub")], stage: [st("Proposed", "2026-11-30", "costar-sub")], start: [c("2027-01", "costar-sub")], delivery: [c("2028-03", "costar-sub")] },
       { name: "Bldg 2", address: "3951 Grissom Pky", sf: [c(197160, "costar-sub")], stage: [st("Proposed", "2026-11-30", "costar-sub")], start: [c("2027-01", "costar-sub")], delivery: [c("2028-03", "costar-sub")] },
@@ -341,6 +341,13 @@ export const projects = [
     distinctFrom: ["BRV-082"],
   },
   {
+    id: "BRV-111", name: "2161 Franklin Dr NE (SEI Industrial Park)", aliases: ["SEI Industrial", "2165 Franklin Dr NE"],
+    developer: [], address: "2161 Franklin Dr NE", addresses: ["2165 Franklin Dr NE"], city: "Palm Bay", type: "Flex", typeBasis: "multi-tenant warehouse leased in 1,750 SF units",
+    acres: [c(1.61, "listing-2161-franklin")],
+    parts: [{ name: "Building", sf: [c(12250, "listing-2161-franklin")], stage: [st("Delivered", "2024", "listing-2161-franklin", { note: "listings say completed 2024; month not stated" })], delivery: [c("2024", "listing-2161-franklin")] }],
+    notes: "Found 12/1/2026 while checking CoStar's 2024 deliveries, which the tracker was missing. Listing sites only (some show it as 2165 Franklin Dr NE); not checked against BCPAO or CoStar. Port Malabar Industrial Park area.",
+  },
+  {
     id: "BRV-086", name: "Emerald Lakes Phase II Logistics Entitlement",
     developer: [c("DRP Solaris FL 2, LLC (Lennar entity)", "pb-emerald")], address: "St. Johns Heritage Pkwy at I-95", city: "Palm Bay",
     type: "Spec Warehouse", acres: [c(829.27, "pb-emerald", { note: "whole Phase II, mixed use" })],
@@ -361,7 +368,7 @@ export const projects = [
     id: "BRV-100", name: "Blue Origin Project Horizon",
     developer: [c("Blue Origin (Space Florida co-applicant)", "spacefl-horizon")], address: "Exploration Park / Rocket Park, Merritt Island", city: "Federal / Space Florida", area: "Spaceport",
     type: "Aerospace",
-    parts: [{ name: "Upper-stage factory", sf: [c(800000, "jmco-horizon"), c(830000, "spacefl-horizon"), c(800000, "ttv-horizon")], stage: [st("Proposed", "2026-02-24", "ttv-horizon", { note: "permits filed with SJRWMD" }), st("Permitted", "2026-03-26", "jmco-horizon", { note: "SJRWMD permit reported in trade press" }), st("Under Construction", "2026-03-06", "ns13-horizon", { note: "stormwater site work under way on the southern part of the campus" }), st("Under Construction", "2026-09", "nsf-cape-2026-09", { note: "building at foundation stage, footprint visible (search summary only)" })], delivery: [] }],
+    parts: [{ name: "Upper-stage factory", sf: [c(800000, "jmco-horizon", { superseded: "round figure from the early 2026 permit filings; Space Florida's 5/20/2026 announcement states 830,000" }), c(830000, "spacefl-horizon"), c(800000, "ttv-horizon", { superseded: "round figure from the early 2026 permit filings; Space Florida's 5/20/2026 announcement states 830,000" })], stage: [st("Proposed", "2026-02-24", "ttv-horizon", { note: "permits filed with SJRWMD" }), st("Permitted", "2026-03-26", "jmco-horizon", { note: "SJRWMD permit reported in trade press" }), st("Under Construction", "2026-03-06", "ns13-horizon", { note: "stormwater site work under way on the southern part of the campus" }), st("Under Construction", "2026-09", "nsf-cape-2026-09", { note: "building at foundation stage, footprint visible (search summary only)" })], delivery: [] }],
     notes: "$600M, 500 jobs; 31 ac south of 8082 Space Commerce Way (Exploration Park). Space Florida approved up to $24.2M SIP (6/2/2026). No groundbreaking announced, but site work began 3/2026 and the building was at foundation stage by 9/2026. An FDEP 5+ ac construction NOI for 'blue origin, llc' was issued 7/30/2026 (site not confirmed as Horizon).",
     distinctFrom: ["BRV-101"],
   },
@@ -369,7 +376,7 @@ export const projects = [
     id: "BRV-101", name: "Blue Origin Payload Processing Facility",
     developer: [c("Blue Origin", "ns13-bo-ppf")], address: "Cape Canaveral Space Force Station, Space Launch Complex 18", city: "Federal / Space Florida", area: "Spaceport",
     type: "Aerospace",
-    parts: [{ name: "Facility", sf: [c(120000, "ns13-bo-ppf"), c(125000, "spacefl-bod-2026-09", { note: "140 ft tall; $2.5M SIP" }), c(120000, "wftv-ppf-2026-09")], stage: [st("Under Construction", "2026-08-31", "ns13-bo-ppf"), st("Under Construction", "2026-08-31", "ns13-ppf-2026-08", { note: "groundbreaking" })], delivery: [c("2027-12", "ns13-bo-ppf"), c("early 2028", "ns13-bo-ppf", { note: "WFTV" }), c("2027-12", "ns13-ppf-2026-08", { note: "'expected to be completed by December 2027'" }), c("early 2028", "wftv-ppf-2026-09", { note: "'expects the new facility to open in early 2028'" })] }],
+    parts: [{ name: "Facility", sf: [c(120000, "ns13-bo-ppf", { superseded: "groundbreaking press figure; the Space Florida board packet of 9/10/2026 states 125,000" }), c(125000, "spacefl-bod-2026-09", { note: "140 ft tall; $2.5M SIP" }), c(120000, "wftv-ppf-2026-09", { superseded: "groundbreaking press figure; the Space Florida board packet of 9/10/2026 states 125,000" })], stage: [st("Under Construction", "2026-08-31", "ns13-bo-ppf"), st("Under Construction", "2026-08-31", "ns13-ppf-2026-08", { note: "groundbreaking" })], delivery: [c("2027-12", "ns13-bo-ppf"), c("early 2028", "ns13-bo-ppf", { note: "WFTV" }), c("2027-12", "ns13-ppf-2026-08", { note: "'expected to be completed by December 2027'" }), c("early 2028", "wftv-ppf-2026-09", { note: "'expects the new facility to open in early 2028'" })] }],
     notes: "At Space Launch Complex 18 (Spectrum News 13 and Aviation Week); WFTV's 'Launch Complex 36' is Blue Origin's New Glenn pad. Cost reported as $80M and $160M. Space Florida's materials describe a 125,000 SF, 140 ft building; press says 120,000 SF.",
   },
   {
@@ -378,7 +385,7 @@ export const projects = [
     type: "Aerospace", acres: [c(64, "allpoints-pr")],
     parts: [
       { name: "Spaceport Logistics Center", type: "Spec Warehouse", sf: [c(266000, "allpoints-pr"), c(266000, "allpoints-2026-04"), c(266000, "expeditors-2026-11")], stage: [st("Approved", "2026-04-15", "allpoints-pr", { note: "NASA enhanced use lease signed" }), st("Approved", "2026-04-16", "allpoints-2026-04"), st("Approved", "2026-11-18", "expeditors-2026-11", { note: "still described as planned" })], delivery: [c("2027-12", "allpoints-pr"), c("end of 2027", "allpoints-2026-04"), c("end of 2027", "expeditors-2026-11")] },
-      { name: "Spacecraft Processing Center", sf: [c(275000, "allpoints-pr"), c(275000, "allpoints-2026-04"), c(260000, "expeditors-2026-11", { note: "'adjacent 260,000-square-foot Spacecraft Processing Center'" })], stage: [st("Approved", "2026-04-15", "allpoints-pr"), st("Approved", "2026-04-16", "allpoints-2026-04"), st("Approved", "2026-11-18", "expeditors-2026-11")], delivery: [] },
+      { name: "Spacecraft Processing Center", sf: [c(275000, "allpoints-pr", { superseded: "April 2026 figure; the Expeditors / All Points release of 11/18/2026 gives 260,000" }), c(275000, "allpoints-2026-04", { superseded: "April 2026 figure; the Expeditors / All Points release of 11/18/2026 gives 260,000" }), c(260000, "expeditors-2026-11", { note: "'adjacent 260,000-square-foot Spacecraft Processing Center'" })], stage: [st("Approved", "2026-04-15", "allpoints-pr"), st("Approved", "2026-04-16", "allpoints-2026-04"), st("Approved", "2026-11-18", "expeditors-2026-11")], delivery: [] },
     ],
     notes: "Multi-user, privately financed; the logistics center is the closest thing to spec space on federal land. All Points (4/2026) planned to begin construction in 2026; Expeditors' 11/18/2026 release (partner in the logistics center) still describes both as planned, on 65 ac, and gives the processing center as 260,000 SF.",
   },
@@ -401,7 +408,7 @@ export const projects = [
     id: "BRV-105", name: "Amazon Leo (Kuiper) Support Facility",
     developer: [c("Amazon", "amazon-kuiper")], address: "Launch and Landing Facility, KSC", city: "Federal / Space Florida", area: "Spaceport",
     type: "Aerospace",
-    parts: [{ name: "Secondary support facility", sf: [c(42000, "amazon-kuiper")], stage: [st("Under Construction", "2024-08", "amazon-kuiper"), st("Under Construction", "2025-02-06", "fdep-noi", { note: "construction NOI 'Project Kuiper SPOC', 5+ ac" }), st("Under Construction", "2025-07-24", "amazon-kuiper-2025-07"), st("Delivered", "2026-01-30", "fcc-leo-2026-01", { note: "FCC filing says Amazon 'has also added' the site; finished between 7/2025 and 1/2026, exact date not stated" })], delivery: [c("2025-Q1", "amazon-kuiper", { superseded: "planned date; Amazon reported the site still under construction 7/24/2025 and the FCC filing of 1/30/2026 reports it added" })] }],
+    parts: [{ name: "Secondary support facility", sf: [c(42000, "amazon-kuiper"), c(42000, "fcc-leo-2026-01", { note: "'a 42,000 square-foot secondary support site'" })], stage: [st("Under Construction", "2024-08", "amazon-kuiper"), st("Under Construction", "2025-02-06", "fdep-noi", { note: "construction NOI 'Project Kuiper SPOC', 5+ ac" }), st("Under Construction", "2025-07-24", "amazon-kuiper-2025-07"), st("Delivered", "2026-01-30", "fcc-leo-2026-01", { note: "FCC filing says Amazon 'has also added' the site; finished between 7/2025 and 1/2026, exact date not stated" })], delivery: [c("2025-Q1", "amazon-kuiper", { superseded: "planned date; Amazon reported the site still under construction 7/24/2025 and the FCC filing of 1/30/2026 reports it added" })] }],
     notes: "Built: under construction 7/2025 (Amazon); described as added by Amazon's 1/30/2026 FCC filing. The delivered date is the filing date, an upper bound.",
   },
   {

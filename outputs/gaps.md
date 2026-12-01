@@ -76,7 +76,7 @@ As of 2026-11-30. Generated from `data/gaps.mjs`.
 
 - Status: partial
 - Host: upload
-- What happened: Checked 12/1/2026 against CoStar's quarterly net deliveries (read from the chart, approximate). 2026 matches within a few thousand SF a quarter. Missing: everything delivered 12/2023 to 12/2024 (CoStar about 130k SF: 2023-Q4 14k, 2024-Q3 97k, 2024-Q4 20k), about 73k SF of CoStar's 319k in 2025-Q1, and about 7k in 2025-Q4. The CoStar construction pages list only recent deliveries, so the tracker's delivered count understates the window by roughly 210k SF. Listing sites tag pipeline buildings as 2024 builds, so they are not a usable source for this. One lead to verify: 2161 Franklin Dr NE, Palm Bay, 12,250 SF, listed as built 2024.
+- What happened: Checked 12/1/2026 against CoStar's quarterly net deliveries (read from the chart, approximate). 2026 matches within a few thousand SF a quarter. Missing: everything delivered 12/2023 to 12/2024 (CoStar about 130k SF: 2023-Q4 14k, 2024-Q3 97k, 2024-Q4 20k), about 73k SF of CoStar's 319k in 2025-Q1, and about 7k in 2025-Q4. The CoStar construction pages list only recent deliveries, so the tracker's delivered count understates the window by roughly 210k SF. Listing sites tag pipeline buildings as 2024 builds, so they are not a usable source for this. Added from listings on 12/1/2026: 2161 Franklin Dr NE, Palm Bay (12,250 SF, completed 2024, month unknown; Low confidence).
 - Next step: In the CoStar property list export, include Industrial, Brevard, built or delivered since 12/2023, with RBA, delivery date, parcel and developer; the importer will match them. If that export is not available, ask CoStar or NAI Realvest for the 2024 delivered list.
 
 ## Broker reports (Colliers, CBRE, Cushman & Wakefield)
