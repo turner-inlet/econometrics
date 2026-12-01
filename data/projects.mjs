@@ -35,7 +35,7 @@ export const projects = [
       { name: "Phase II, Bldg 5", address: "7980 Grissom Pky", sf: [c(248160, "costar-sub")], stage: [st("Proposed", "2026-09-17", "hines-scip"), st("Proposed", "2026-11-30", "costar-sub")], start: [c("2027-01", "costar-sub"), c("2027-Q2", "hines-scip")], delivery: [c("2028-04", "costar-sub"), c("2028-Q3", "hines-scip")] },
       { name: "Phase III PID (master plan capacity)", entitlement: true, sf: [c(3542146, "ttv-scip3-preview", { note: "gross floor area cap in the pre-vote preview" }), c(3542146, "tv-cc-2026-10-13", { note: "max 0.23 FAR; 205.53 industrial ac; 148.06 ac conservation easement" })], stage: [st("Approved", "2026-10-13", "ttv-scip3"), st("Proposed", "2026-10-13", "tv-cc-2026-10-13", { note: "adoption hearing" }), st("Approved", "2026-10-15", "tv-soa-2026-10-15", { note: "Ords 33/34-2026 approved; 35-2026 (PID) approved with four staff conditions and the conservation easement" })], delivery: [] },
     ],
-    notes: "Phase I sum 639,040 SF (CoStar) vs 'more than 639,000' (Hines) and ~640,000 (OBJ): consistent. Phase II sum 465,720 SF matches Hines 'nearly 466,000'. CoStar lists Phase II at 7980 Grissom Pky, the same address Talk of Titusville gives for Blue Origin's Titusville site (BRV-008); checked 11/2026: separate sites. 7980 Grissom Pky is the 67.33 ac former Eckler's parcel (23 3510-01-1) that Blue Origin's CUP covers, with less than 10% coverage at full build-out; Phase II (466k SF on ~50 ac, between Challenger Rd and Grissom Pky) cannot fit there, so the listings borrowed the nearest street address. Phase III: Ordinances 33/34/35-2026, 353.55 ac, industrial area ~206 ac. Brevard BCC heard the Enterprise Park easement vacation (7.46 ac, east of Grissom, south of Perimeter Rd) for the park on 11/10/2026.",
+    notes: "Phase I sum 639,040 SF (CoStar) vs 'more than 639,000' (Hines) and ~640,000 (OBJ): consistent. Phase II sum 465,720 SF matches Hines 'nearly 466,000'. CoStar lists Phase II at 7980 Grissom Pky, the same address Talk of Titusville gives for Blue Origin's Titusville site (BRV-008); checked 11/2026: separate sites. 7980 Grissom Pky is the 67.33 ac former Eckler's parcel (23 3510-01-1) that Blue Origin's CUP covers, with less than 10% coverage at full build-out; Phase II (466k SF on ~50 ac, between Challenger Rd and Grissom Pky) cannot fit there, so the listings borrowed the nearest street address. Phase III: Ordinances 33/34/35-2026, 353.55 ac, industrial area ~206 ac. Demand: Space Florida's 'Project Horseshoe' (undisclosed, venture-backed space infrastructure company; up to $200M of bond-financed facilities plus $30M equipment) is evaluating Phases 1 and 2 (ft-horseshoe, 9/16/2026); still unnamed in Space Florida's 11/23/2026 packet. Brevard BCC heard the Enterprise Park easement vacation (7.46 ac, east of Grissom, south of Perimeter Rd) for the park on 11/10/2026.",
     distinctFrom: ["BRV-008"],
   },
   {
@@ -78,7 +78,7 @@ export const projects = [
     developer: [c("Lockheed Martin", "lmt-d5")], address: "Lockheed Martin Titusville campus", city: "Titusville",
     type: "Aerospace",
     parts: [
-      { name: "Production facility", sf: [c(225000, "lmt-d5")], stage: [st("Under Construction", "2025-01-31", "lmt-d5")], delivery: [c("2027", "lmt-d5")] },
+      { name: "Production facility", sf: [c(225000, "lmt-d5"), c(225000, "defnews-2026-09")], stage: [st("Under Construction", "2025-01-31", "lmt-d5"), st("Under Construction", "2026-09-19", "defnews-2026-09", { note: "'projected to become operational in 2027'" })], delivery: [c("2027", "lmt-d5"), c("2027", "defnews-2026-09")] },
     ],
     notes: "Owner-user defense manufacturing; about 300 jobs. Captive, not leasable supply.",
   },
@@ -344,7 +344,7 @@ export const projects = [
     developer: [c("DRP Solaris FL 2, LLC (Lennar entity)", "pb-emerald")], address: "St. Johns Heritage Pkwy at I-95", city: "Palm Bay",
     type: "Spec Warehouse", acres: [c(829.27, "pb-emerald", { note: "whole Phase II, mixed use" })],
     parts: [{ name: "Logistics uses (no SF stated)", entitlement: true, sf: [], stage: [st("Approved", "2026-09-03", "pb-emerald", { note: "FD25-00002; confirm logistics language passed" })], delivery: [] }],
-    notes: "Entitlement for warehousing, IOS and truck terminals near I-95 / Heritage Pkwy. Not counted in SF.",
+    notes: "Entitlement for warehousing, IOS and truck terminals near I-95 / Heritage Pkwy (Emerald Lakes West, west of I-95). Not counted in SF. Checked 12/2026: 'Emerald Lakes East Phase I' (FD26-00001, Excess Land Investment LLC, ~251 ac east of I-95; P&Z 10/7/2026, council 10/15/2026) is separate land in the same PUD and mostly commercial, office, research and hotel (1,106,700 SF nonresidential, 652 units); no warehouse share stated, so it is not tracked (pb-pz-2026-10-07, palmbayer-2026-10-07).",
   },
   {
     id: "BRV-087", name: "Adelon Flex Space at Malabar",
@@ -366,19 +366,20 @@ export const projects = [
   },
   {
     id: "BRV-101", name: "Blue Origin Payload Processing Facility",
-    developer: [c("Blue Origin", "ns13-bo-ppf")], address: "Cape Canaveral Space Force Station (LC-18 or LC-36)", city: "Federal / Space Florida", area: "Spaceport",
+    developer: [c("Blue Origin", "ns13-bo-ppf")], address: "Cape Canaveral Space Force Station, Space Launch Complex 18", city: "Federal / Space Florida", area: "Spaceport",
     type: "Aerospace",
-    parts: [{ name: "Facility", sf: [c(120000, "ns13-bo-ppf"), c(125000, "spacefl-bod-2026-09", { note: "140 ft tall; $2.5M SIP" })], stage: [st("Under Construction", "2026-08-31", "ns13-bo-ppf")], delivery: [c("2027-12", "ns13-bo-ppf"), c("early 2028", "ns13-bo-ppf", { note: "WFTV" })] }],
+    parts: [{ name: "Facility", sf: [c(120000, "ns13-bo-ppf"), c(125000, "spacefl-bod-2026-09", { note: "140 ft tall; $2.5M SIP" }), c(120000, "wftv-ppf-2026-09")], stage: [st("Under Construction", "2026-08-31", "ns13-bo-ppf"), st("Under Construction", "2026-08-31", "ns13-ppf-2026-08", { note: "groundbreaking" })], delivery: [c("2027-12", "ns13-bo-ppf"), c("early 2028", "ns13-bo-ppf", { note: "WFTV" }), c("2027-12", "ns13-ppf-2026-08", { note: "'expected to be completed by December 2027'" }), c("early 2028", "wftv-ppf-2026-09", { note: "'expects the new facility to open in early 2028'" })] }],
+    notes: "At Space Launch Complex 18 (Spectrum News 13 and Aviation Week); WFTV's 'Launch Complex 36' is Blue Origin's New Glenn pad. Cost reported as $80M and $160M. Space Florida's materials describe a 125,000 SF, 140 ft building; press says 120,000 SF.",
   },
   {
     id: "BRV-102", name: "All Points Spaceport Logistics and Spacecraft Processing Centers",
     developer: [c("All Points Logistics", "allpoints-pr")], address: "KSC, south of the VAB near Schwartz Rd", city: "Federal / Space Florida", area: "Spaceport",
     type: "Aerospace", acres: [c(64, "allpoints-pr")],
     parts: [
-      { name: "Spaceport Logistics Center", type: "Spec Warehouse", sf: [c(266000, "allpoints-pr"), c(266000, "allpoints-2026-04")], stage: [st("Approved", "2026-04-15", "allpoints-pr", { note: "NASA enhanced use lease signed" }), st("Approved", "2026-04-16", "allpoints-2026-04")], delivery: [c("2027-12", "allpoints-pr"), c("end of 2027", "allpoints-2026-04")] },
-      { name: "Spacecraft Processing Center", sf: [c(275000, "allpoints-pr"), c(275000, "allpoints-2026-04")], stage: [st("Approved", "2026-04-15", "allpoints-pr"), st("Approved", "2026-04-16", "allpoints-2026-04")], delivery: [] },
+      { name: "Spaceport Logistics Center", type: "Spec Warehouse", sf: [c(266000, "allpoints-pr"), c(266000, "allpoints-2026-04"), c(266000, "expeditors-2026-11")], stage: [st("Approved", "2026-04-15", "allpoints-pr", { note: "NASA enhanced use lease signed" }), st("Approved", "2026-04-16", "allpoints-2026-04"), st("Approved", "2026-11-18", "expeditors-2026-11", { note: "still described as planned" })], delivery: [c("2027-12", "allpoints-pr"), c("end of 2027", "allpoints-2026-04"), c("end of 2027", "expeditors-2026-11")] },
+      { name: "Spacecraft Processing Center", sf: [c(275000, "allpoints-pr"), c(275000, "allpoints-2026-04"), c(260000, "expeditors-2026-11", { note: "'adjacent 260,000-square-foot Spacecraft Processing Center'" })], stage: [st("Approved", "2026-04-15", "allpoints-pr"), st("Approved", "2026-04-16", "allpoints-2026-04"), st("Approved", "2026-11-18", "expeditors-2026-11")], delivery: [] },
     ],
-    notes: "Multi-user, privately financed; the logistics center is the closest thing to spec space on federal land. All Points (4/2026) planned to begin construction in 2026; a Nov 2026 Expeditors release still describes both as planned and gives the processing center as 260,000 SF (not added: no stable link).",
+    notes: "Multi-user, privately financed; the logistics center is the closest thing to spec space on federal land. All Points (4/2026) planned to begin construction in 2026; Expeditors' 11/18/2026 release (partner in the logistics center) still describes both as planned, on 65 ac, and gives the processing center as 260,000 SF.",
   },
   {
     id: "BRV-103", name: "SpaceX Gigabay (Florida)",
@@ -492,7 +493,7 @@ export const projects = [
     id: "BRV-032", name: "Linde Air Separation Plant Expansion (Mims)",
     developer: [c("Linde Inc.", "bc-legistar-linde")], address: "Hammock Rd, 150 ft north of Wiley Ave, Mims", parcels: ["21-35-09-00-511"],
     city: "Unincorporated Brevard", area: "North", type: "Manufacturing", acres: [c(10.46, "bc-legistar-linde", { note: "of a 26 ac site" })],
-    parts: [{ name: "Plant expansion (cryogenic cold box)", sf: [], stage: [st("Approved", "2025-07-17", "bc-legistar-linde", { note: "25Z00017 CUP approved by BCC; wetland determination 10/28/2025" })], delivery: [] }],
+    parts: [{ name: "Plant expansion (cryogenic cold box)", sf: [], stage: [st("Approved", "2025-07-17", "bc-legistar-linde", { note: "25Z00017 CUP approved by BCC; wetland determination 10/28/2025" })], delivery: [c("2027-Q1", "linde-2025-07", { note: "'expected to start up in the first quarter of 2027'" })] }],
     notes: "Industrial gases for launch (support letters from SpaceX, Nucor, CMC). Process plant; little building SF. Captive.",
   },
   {
