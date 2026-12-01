@@ -89,24 +89,14 @@ const recon = {
 
 // Beyond CoStar: every building is tagged by whether CoStar's report lists it. Records are already
 // deduplicated (one per project, CoStar's buildings matched in), so "not in CoStar" adds to CoStar.
-const rawPart = (id, name) => projects.find(p => p.id === id).parts.find(pp => pp.name === name);
-const inCostar = x => ["sf", "stage", "delivery", "start"].some(kk => (rawPart(x.r.id, x.p.name)?.[kk] ?? []).some(c => c.src === "costar-sub"));
-const whyNotCostar = x => x.r.submarket === "Spaceport" ? "Federal / Space Florida land" : !x.p.competitive ? "Built for a user" : "For lease, not yet in CoStar";
+const inCostar = x => x.p.inCostar;
 const recentParts = allParts.filter(x => PIPE.includes(x.p.stage) || x.p.stage === "Delivered");
 const beyond = {
   byStage: [...PIPE, "Delivered"].map(stg => {
     const inS = recentParts.filter(x => x.p.stage === stg);
     const a = inS.filter(inCostar), b = inS.filter(x => !inCostar(x));
     return { stage: stg, inN: a.length, inSf: sum(a), outN: b.length, outSf: sum(b) };
-  }),
-  notInCostar: recentParts.filter(x => !inCostar(x))
-    .sort((a, b) => STAGES.indexOf(b.p.stage) - STAGES.indexOf(a.p.stage) || (b.p.sf ?? 0) - (a.p.sf ?? 0))
-    .map(x => ({ id: x.r.id, project: x.r.name, building: x.p.name, city: x.r.city, type: x.p.type, stage: x.p.stage, sf: x.p.sf, why: whyNotCostar(x), confidence: x.r.confidence })),
-  notCounted: [
-    ...rows.filter(r => r.excluded).map(r => ({ id: r.id, project: r.name, building: "", stage: r.stage, sf: r.sf, why: "Excluded: " + r.excluded })),
-    ...live.flatMap(r => r.parts.filter(p => p.entitlement).map(p => ({ id: r.id, project: r.name, building: p.name, stage: p.stage, sf: p.sf, why: p.sf ? "Entitlement capacity only (no building plan); not added to SF" : "Entitlement or lease with no SF stated" }))),
-    ...pipeParts.filter(x => x.p.sf == null).map(x => ({ id: x.r.id, project: x.r.name, building: x.p.name, stage: x.p.stage, sf: null, why: "In the pipeline count, but no SF on record (left blank, not estimated)" })),
-  ],
+  })
 };
 beyond.pipe = { inSf: sum(pipeParts.filter(inCostar)), outSf: sum(pipeParts.filter(x => !inCostar(x))) };
 
@@ -136,9 +126,9 @@ mkdirSync(join(OUT, "site"), { recursive: true });
 // ---------------------------------------------------------------- CSV
 const csvCell = v => { const s = v == null ? "" : Array.isArray(v) ? v.join("; ") : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 const toCsv = (head, data) => [head.join(","), ...data.map(r => head.map(h => csvCell(r[h])).join(","))].join("\n") + "\n";
-const projCols = ["id", "name", "developer", "address", "parcels", "city", "submarket", "acres", "sf", "type", "stage", "stageDate", "stageMix", "delivery", "confidence", "lastEvidence", "stale", "sources", "notes", "excluded"];
+const projCols = ["id", "name", "developer", "address", "parcels", "city", "submarket", "acres", "sf", "type", "stage", "stageDate", "stageMix", "delivery", "costar", "notInTotals", "confidence", "lastEvidence", "stale", "sources", "notes", "excluded"];
 writeFileSync(join(OUT, "projects.csv"), toCsv(projCols, rows.map(r => ({ ...r, sf: r.sf, sources: r.sources }))));
-const bldgCols = ["id", "project", "building", "address", "city", "submarket", "type", "competitive", "stage", "stageDate", "sf", "sfSrc", "delivery", "deliverySrc", "fwdYear", "fwdYearEst", "entitlement"];
+const bldgCols = ["id", "project", "building", "address", "city", "submarket", "type", "competitive", "inCostar", "stage", "stageDate", "sf", "sfSrc", "delivery", "deliverySrc", "fwdYear", "fwdYearEst", "entitlement"];
 writeFileSync(join(OUT, "buildings.csv"), toCsv(bldgCols, rows.filter(r => !r.excluded).flatMap(r => r.parts.map(p => ({ id: r.id, project: r.name, building: p.name, city: r.city, submarket: r.submarket, ...p })))));
 
 // ---------------------------------------------------------------- XLSX
@@ -185,12 +175,12 @@ sheet("Projects", [
   { h: "Parcel ID(s)", k: "parcels", w: 16 }, { h: "City", k: "city", w: 16 }, { h: "Submarket", k: "submarket", w: 11 }, { h: "Acres", k: "acres", w: 8 },
   { h: "Building SF (sum of parts)", k: "sf", w: 14, num: N }, { h: "SF complete?", k: "sfComplete", w: 8 }, { h: "Type", k: "type", w: 15 },
   { h: "Stage (most advanced)", k: "stage", w: 17 }, { h: "Stage date", k: "stageDate", w: 11 }, { h: "Stage mix", k: "stageMix", w: 34 },
-  { h: "Expected delivery", k: "delivery", w: 22 }, { h: "Confidence", k: "confidence", w: 11 }, { h: "Newest evidence", k: "lastEvidence", w: 11 }, { h: "Gone quiet?", k: "stale", w: 9 }, { h: "Conflicts", k: "nConf", w: 9 }, { h: "Sources", k: "srcs", w: 40 }, { h: "Notes", k: "notes", w: 80 }, { h: "Excluded", k: "excluded", w: 24 },
+  { h: "Expected delivery", k: "delivery", w: 22 }, { h: "In CoStar", k: "costar", w: 12 }, { h: "Not in totals because", k: "notInTotals", w: 40 }, { h: "Confidence", k: "confidence", w: 11 }, { h: "Newest evidence", k: "lastEvidence", w: 11 }, { h: "Gone quiet?", k: "stale", w: 9 }, { h: "Conflicts", k: "nConf", w: 9 }, { h: "Sources", k: "srcs", w: 40 }, { h: "Notes", k: "notes", w: 80 }, { h: "Excluded", k: "excluded", w: 24 },
 ], rows.map(r => ({ ...r, parcels: r.parcels.join("; "), nConf: r.conflicts.length || null, srcs: r.sources.join("; ") })));
 
 sheet("Buildings", [
   { h: "ID", k: "id", w: 9 }, { h: "Project", k: "project", w: 34 }, { h: "Building / phase", k: "name", w: 36 }, { h: "City", k: "city", w: 15 },
-  { h: "Type", k: "type", w: 15 }, { h: "For lease?", k: "competitive", w: 11 }, { h: "Stage", k: "stage", w: 17 }, { h: "Stage date", k: "stageDate", w: 11 },
+  { h: "Type", k: "type", w: 15 }, { h: "For lease?", k: "competitive", w: 11 }, { h: "In CoStar?", k: "inCostar", w: 10 }, { h: "Stage", k: "stage", w: 17 }, { h: "Stage date", k: "stageDate", w: 11 },
   { h: "Stage source", k: "stageSrc", w: 16 }, { h: "SF", k: "sf", w: 11, num: N }, { h: "SF source", k: "sfSrc", w: 16 }, { h: "Delivery", k: "delivery", w: 12 },
   { h: "Delivery source", k: "deliverySrc", w: 16 }, { h: "Forward year", k: "fwdYear", w: 10 }, { h: "Year estimated?", k: "fwdYearEst", w: 10 },
   { h: "Entitlement only", k: "entitlement", w: 10 },
@@ -205,10 +195,6 @@ sheet("Comparables", [
   return { ...r, clearHt: s.clearHt, docks: s.docks, div: s.divisibleTo ?? s.minUnit, askingRent: s.askingRent, salePsf: s.salePsf, specNotes: (s.notesAll ?? []).map(c => c.v).join("; ") };
 }));
 
-sheet("Not in CoStar", [{ h: "ID", k: "id", w: 9 }, { h: "Project", k: "project", w: 40 }, { h: "Building / phase", k: "building", w: 34 }, { h: "City", k: "city", w: 16 },
-  { h: "Type", k: "type", w: 15 }, { h: "Stage", k: "stage", w: 17 }, { h: "SF", k: "sf", w: 11, num: N }, { h: "Why CoStar misses it", k: "why", w: 30 }, { h: "Confidence", k: "confidence", w: 11 }], beyond.notInCostar);
-sheet("Not counted", [{ h: "ID", k: "id", w: 9 }, { h: "Project", k: "project", w: 40 }, { h: "Building / phase", k: "building", w: 34 }, { h: "Stage", k: "stage", w: 17 },
-  { h: "SF", k: "sf", w: 11, num: N }, { h: "Why it is not in the totals", k: "why", w: 90 }], beyond.notCounted);
 sheet("Lease comps", [{ h: "Address", k: "address", w: 46 }, { h: "Type", k: "type", w: 18 }, { h: "SF", k: "sf", num: N }, { h: "Signed", k: "signed" }, { h: "Rent $/SF/yr", k: "rent" }, { h: "Basis", k: "basis" }, { h: "Source", k: "src" }], leaseComps);
 sheet("Sale comps", [{ h: "Address", k: "address", w: 46 }, { h: "Type", k: "type", w: 22 }, { h: "Built", k: "built" }, { h: "SF", k: "sf", num: N }, { h: "Sold", k: "sold" }, { h: "Price", k: "price", num: "$#,##0" }, { h: "$/SF", k: "psf" }, { h: "Cap %", k: "cap" }, { h: "Source", k: "src" }], saleComps);
 sheet("Benchmarks", [{ h: "Metric", k: "metric", w: 30 }, { h: "Value", k: "value", num: "#,##0.##" }, { h: "Unit", k: "unit" }, { h: "Geography", k: "geography", w: 30 }, { h: "Period", k: "period" }, { h: "Source", k: "src", w: 16 }, { h: "Note", k: "note", w: 50 }], benchmarks);
@@ -259,10 +245,7 @@ md.push(``, `## Beyond CoStar`, ``,
   `Each building is counted once. Of the ${fmt(totals.pipelineSf)} SF pipeline, ${fmt(beyond.pipe.inSf)} SF is in CoStar's report and ${fmt(beyond.pipe.outSf)} SF is not (adds to CoStar).`, ``,
   `| Stage | In CoStar (bldgs) | In CoStar SF | Not in CoStar (bldgs) | Not in CoStar SF |`, `| --- | ---: | ---: | ---: | ---: |`,
   ...beyond.byStage.map(b => `| ${b.stage}${b.stage === "Delivered" ? " (last 36 mo)" : ""} | ${b.inN} | ${fmt(b.inSf)} | ${b.outN} | ${fmt(b.outSf)} |`), ``,
-  `Not in CoStar:`, ``, `| Project | Building | City | Stage | SF | Why CoStar misses it |`, `| --- | --- | --- | --- | ---: | --- |`,
-  ...beyond.notInCostar.map(x => `| ${x.project} | ${x.building} | ${x.city} | ${x.stage} | ${x.sf == null ? "unknown" : fmt(x.sf)} | ${x.why} |`), ``,
-  `Not counted in the totals (kept on the record):`, ``, `| Project | Building | Stage | SF | Why |`, `| --- | --- | --- | ---: | --- |`,
-  ...beyond.notCounted.map(x => `| ${x.project} | ${x.building} | ${x.stage} | ${x.sf == null ? "" : fmt(x.sf)} | ${x.why} |`));
+  `The register (Projects and Buildings sheets) marks each project In CoStar / Not listed and gives the reason for anything not in the totals.`);
 md.push(``, `## Reconciliation with CoStar under construction`, ``,
   `- CoStar under construction: ${fmt(recon.costarUc)} SF.`,
   `- This tracker, under construction: ${fmt(recon.oursUc)} SF, of which ${fmt(recon.oursUcCostarTracked)} SF are buildings CoStar also lists and ${fmt(recon.oursUcNotInCostar)} SF are owner-user and federal-land buildings CoStar does not track:`,

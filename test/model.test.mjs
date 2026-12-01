@@ -105,3 +105,13 @@ test("county address lookup needs every street word, not just the first", async 
   assert.equal(streetMatcher("US Hwy 1").ok("NICKLAUS"), false);
   assert.equal(streetMatcher("Grissom").ok("GRISSOM"), true);
 });
+
+test("one register: each project says whether CoStar lists it and why it is not in the totals", () => {
+  const { rows } = resolve({ projects, sources, asOf: "2026-11-30" });
+  const by = id => rows.find(r => r.id === id);
+  assert.equal(by("BRV-041").costar, "Listed");
+  assert.equal(by("BRV-060").costar, "Not listed");
+  assert.match(by("BRV-104").notInTotals, /Press report only/);
+  assert.match(by("BRV-046").notInTotals, /Entitlement/);
+  assert.equal(by("BRV-001").notInTotals, null, "a project with real buildings stays in the totals even with an entitlement phase");
+});

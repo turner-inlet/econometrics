@@ -1,78 +1,78 @@
-id,project,building,address,city,submarket,type,competitive,stage,stageDate,sf,sfSrc,delivery,deliverySrc,fwdYear,fwdYearEst,entitlement
-BRV-001,Space Coast Innovation Park,"Phase I, Bldg 1",1325 Perimeter Rd,Titusville,North,Spec Warehouse,true,Under Construction,2026-10,212240,costar-sub,2027-07,hines-scip,2027,false,false
-BRV-001,Space Coast Innovation Park,"Phase I, Bldg 2",1315 Perimeter Rd,Titusville,North,Spec Warehouse,true,Under Construction,2026-10,206700,costar-sub,2027-07,hines-scip,2027,false,false
-BRV-001,Space Coast Innovation Park,"Phase I, Bldg 3",1305 Perimeter Rd,Titusville,North,Spec Warehouse,true,Under Construction,2026-10,220100,costar-sub,2027-07,hines-scip,2027,false,false
-BRV-001,Space Coast Innovation Park,"Phase II, Bldg 4",7980 Grissom Pky,Titusville,North,Spec Warehouse,true,Proposed,2026-11-30,217560,costar-sub,2028-Q3,hines-scip,2028,false,false
-BRV-001,Space Coast Innovation Park,"Phase II, Bldg 5",7980 Grissom Pky,Titusville,North,Spec Warehouse,true,Proposed,2026-11-30,248160,costar-sub,2028-Q3,hines-scip,2028,false,false
-BRV-001,Space Coast Innovation Park,Phase III PID (master plan capacity),,Titusville,North,Spec Warehouse,true,Approved,2026-10-13,3542146,tv-cc-2026-10-13,,,2029,true,true
-BRV-002,NASA Causeway Logistics Center,Building A,,Titusville,North,Spec Warehouse,true,Under Construction,2026-09,215460,costar-sub,2027-04,costar-sub,2027,false,false
-BRV-002,NASA Causeway Logistics Center,Building B,,Titusville,North,Spec Warehouse,true,Under Construction,2026-06,91520,costar-sub,2027-04,costar-sub,2027,false,false
-BRV-003,Launch Commerce Center,Building 1,,Titusville,North,Spec Warehouse,true,Under Construction,2026-07-09,137000,inlight-lcc,2027-Q2,inlight-lcc,2027,false,false
-BRV-004,NAP Commerce Park (Shepard Dr),Building,,Titusville,North,Spec Warehouse,true,Delivered,2026-04,101908,costar-sub,2026-04,costar-sub,,false,false
-BRV-005,Lockheed Martin D5LE2 Production Facility,Production facility,,Titusville,North,Aerospace,false,Under Construction,2025-01-31,225000,lmt-d5,2027,lmt-d5,2027,false,false
-BRV-006,Amazon Project Satellite (Titusville),Warehouse,,Titusville,North,Build-to-Suit,false,Proposed,2026-03-23,112372,ttv-amazon-tix-2,,,2029,true,false
-BRV-008,Blue Origin Titusville Manufacturing Facility,Phase II building,,Titusville,North,Aerospace,false,Approved,2025-09-26,50000,ttv-bo-tix,,,2028,true,false
-BRV-008,Blue Origin Titusville Manufacturing Facility,Phase III building,,Titusville,North,Aerospace,false,Approved,2025-09-23,142000,tv-cc-2025-09-23,,,2028,true,false
-BRV-009,6280 Riverfront Center Blvd (51k SF),Building,,Titusville,North,Spec Warehouse,true,Delivered,2026-11,51010,costar-sub,2026-11,costar-sub,,false,false
-BRV-020,Space Coast Business Park,Bldg 3,3925 Al Kleinfeldt Way,Cocoa,Central,Spec Warehouse,true,Proposed,2026-11-30,265800,costar-sub,2028-03,costar-sub,2028,false,false
-BRV-020,Space Coast Business Park,Bldg 2,3951 Grissom Pky,Cocoa,Central,Spec Warehouse,true,Proposed,2026-11-30,197160,costar-sub,2028-03,costar-sub,2028,false,false
-BRV-020,Space Coast Business Park,Bldg 1,3950 Grissom Pky,Cocoa,Central,Spec Warehouse,true,Proposed,2026-11-30,150048,costar-sub,2028-03,costar-sub,2028,false,false
-BRV-020,Space Coast Business Park,Bldg 4,3901 Grissom Pky,Cocoa,Central,Spec Warehouse,true,Proposed,2026-11-30,57590,costar-sub,2028-03,costar-sub,2028,false,false
-BRV-020,Space Coast Business Park,Bldg 5,3902 Grissom Pky,Cocoa,Central,Spec Warehouse,true,Proposed,2026-11-30,57590,costar-sub,2028-03,costar-sub,2028,false,false
-BRV-021,Grissom Pkwy 48k Warehouse (Sims Crane),Building,,Cocoa,Central,Build-to-Suit,false,Proposed,2026-11-30,48100,costar-sub,2027-12,costar-sub,2027,false,false
-BRV-022,Diamondback Industrial Complex,DBI building,,Cocoa,Central,Manufacturing,false,Delivered,2025-01,180000,costar-sub,2025-01,costar-sub,,false,false
-BRV-022,Diamondback Industrial Complex,Pending ERP modification (108896-5),,Cocoa,Central,Manufacturing,false,Proposed,2026-11-30,,,,,2030,true,false
-BRV-023,Oxbow Circle Industrial (Grissom Ridge),3092 Oxbow Cir,,Cocoa,Central,Flex,true,Delivered,2026-06,38000,costar-sub,2026-06,costar-sub,,false,false
-BRV-023,Oxbow Circle Industrial (Grissom Ridge),3081 Oxbow Cir (Grissom Ridge Commerce Park),,Cocoa,Central,Flex,true,Delivered,2025-07,20952,costar-sub,2025-07,costar-sub,,false,false
-BRV-023,Oxbow Circle Industrial (Grissom Ridge),3051 Oxbow Cir,,Cocoa,Central,Flex,true,Delivered,2025-07,21000,costar-sub,2025-07,costar-sub,,false,false
-BRV-024,Ideal Business Center,Campus (1 two-story bldg + 15 detached units),,Cocoa,Central,Flex,true,Under Construction,2023-01,45520,costar-sub,2027-01,costar-sub,2027,false,false
-BRV-025,Eyster Commons Industrial Park,Park (8 small-bay condo buildings),,Rockledge,Central,Flex,true,Under Construction,2026-10,125388,costar-sub,2027-01,costar-sub,2027,false,false
-BRV-026,1006 Viera Blvd Flex,Building,,Rockledge,Central,Flex,true,Delivered,2026-09,13778,costar-sub,2026-09,costar-sub,,false,false
-BRV-027,Grissom Pky Small Industrial (3955 and 3250),3955 Grissom Pky,,Cocoa,Central,Flex,true,Delivered,2026-08,10000,costar-sub,2026-08,costar-sub,,false,false
-BRV-027,Grissom Pky Small Industrial (3955 and 3250),3250 Grissom Pky (Air Products),,Cocoa,Central,Build-to-Suit,false,Proposed,2026-11-30,10000,costar-sub,2028-09,costar-sub,2028,false,false
-BRV-028,"Cocoa 11 Truck, Boat, RV and Equipment Storage",Storage yard,,Cocoa,Central,IOS,false,Proposed,2026-11-30,,,,,2030,true,false
-BRV-040,Harbour Logistics Center,"Bldg 1 (Coastal Mechanical Services HQ, pre-leased)",,Melbourne,South,Build-to-Suit,false,Under Construction,2026-08,154000,costar-sub,2027-04,costar-sub,2027,false,false
-BRV-040,Harbour Logistics Center,Bldg 2 (Extant Aerospace manufacturing),,Melbourne,South,Aerospace,false,Under Construction,2026-08,376000,costar-sub,2027-04,costar-sub,2027,false,false
-BRV-041,TruLogics Distribution Center,Bldg 1,,Melbourne,South,Spec Warehouse,true,Under Construction,2026-06,194480,costar-sub,2027-Q1,trulogics-flyer,2027,false,false
-BRV-041,TruLogics Distribution Center,Bldg 2,,Melbourne,South,Spec Warehouse,true,Proposed,2026-11-30,194480,costar-sub,2028-02,costar-sub,2028,false,false
-BRV-041,TruLogics Distribution Center,Bldg 3,,Melbourne,South,Spec Warehouse,true,Proposed,2026-11-30,194480,costar-sub,2028-02,costar-sub,2028,false,false
-BRV-042,Digital Light Crossings (Build-to-Suit),BTS building,,Melbourne,South,Build-to-Suit,false,Proposed,2026-11-30,150000,costar-sub,2028-03,costar-sub,2028,false,false
-BRV-043,Dassault Falcon Jet MRO Facility,MRO hangar and shops,,Melbourne,South,Aerospace,false,Delivered,2025-10-14,200000,avweek-dassault,2025-10,dassault-pr,,false,false
-BRV-046,Project Sky (MLB ground lease),Ground lease,,Melbourne,South,Aerospace,false,Approved,2026-09-23,,,,,2029,true,true
-BRV-047,Project Autobahn (MLB),Lease options,,Melbourne,South,Aerospace,false,Proposed,2026-02,,,,,2029,true,true
-BRV-048,"Melbourne Small Industrial (Atlantis Rd, Sonny Dale Dr, Aurora Rd)",676 Atlantis Rd,,Melbourne,South,Flex,true,Delivered,2026-07,14000,costar-sub,2026-07,costar-sub,,false,false
-BRV-048,"Melbourne Small Industrial (Atlantis Rd, Sonny Dale Dr, Aurora Rd)",672 Atlantis Rd,,Melbourne,South,Flex,true,Delivered,2025-01,16000,costar-sub,2025-01,costar-sub,,false,false
-BRV-048,"Melbourne Small Industrial (Atlantis Rd, Sonny Dale Dr, Aurora Rd)",6940 Sonny Dale Dr,,Melbourne,South,Flex,true,Delivered,2026-03,6000,costar-sub,2026-03,costar-sub,,false,false
-BRV-048,"Melbourne Small Industrial (Atlantis Rd, Sonny Dale Dr, Aurora Rd)",2324 Aurora Rd,,Melbourne,South,Flex,true,Proposed,2026-11-30,20000,costar-sub,2027-11,costar-sub,2027,false,false
-BRV-060,Amazon Project Zeppelin,Fulfillment building,,West Melbourne,South,Build-to-Suit,false,Approved,2026-08-12,1200000,wfit-zeppelin,,,2029,true,false
-BRV-061,West Melbourne Business Center,Building 1,,West Melbourne,South,Flex,true,Delivered,2026-03,33024,costar-sub,2026-03,costar-sub,,false,false
-BRV-061,West Melbourne Business Center,Building 2,,West Melbourne,South,Flex,true,Delivered,2026-01,23424,costar-sub,2026-01,costar-sub,,false,false
-BRV-061,West Melbourne Business Center,Buildings 3 and 4,,West Melbourne,South,Flex,true,Approved,2025-10-23,51720,wm-projlist-2026-10,,,2028,true,false
-BRV-080,L3Harris Satellite Integration and Test Facility (Building 31),Building 31,,Palm Bay,South,Aerospace,false,Delivered,2025-08-21,94000,l3h-2025-08,2025-08,l3h-2025-08,,false,false
-BRV-081,L3Harris Advanced Microelectronics Facility,Cleanroom facility,,Palm Bay,South,Aerospace,false,Under Construction,2026-09,98000,l3h-2024-12,,,2027,true,false
-BRV-082,2400 Palm Bay Rd NE (L3Harris),Building,,Palm Bay,South,Aerospace,false,Delivered,2025-03,50000,costar-sub,2025-03,costar-sub,,false,false
-BRV-083,Foundation Commerce Center,Phase I,,Palm Bay,South,Flex,true,Under Construction,2026-10,43001,costar-sub,2027-03,costar-sub,2027,false,false
-BRV-083,Foundation Commerce Center,"Phase II (BTS 50,000 to 250,000 SF)",,Palm Bay,South,Flex,true,Proposed,2026-10-01,,,,,2030,true,true
-BRV-084,Palm Bay Flex Business Park,16 flex condo units,,Palm Bay,South,Flex,true,Under Construction,2026-04,28800,costar-sub,2027-01,costar-sub,2027,false,false
-BRV-085,1922 Palm Bay Rd NE,Building,,Palm Bay,South,Flex,true,Delivered,2026-10,10000,costar-sub,2026-10,costar-sub,,false,false
-BRV-086,Emerald Lakes Phase II Logistics Entitlement,Logistics uses (no SF stated),,Palm Bay,South,Spec Warehouse,true,Approved,2026-09-03,,,,,2029,true,true
-BRV-087,Adelon Flex Space at Malabar,Flex campus,,Palm Bay,South,Flex,true,Proposed,2026-11-30,,,,,2030,true,false
-BRV-100,Blue Origin Project Horizon,Upper-stage factory,,Federal / Space Florida,Spaceport,Aerospace,false,Permitted,2026-03-26,830000,spacefl-horizon,,,2027,true,false
-BRV-101,Blue Origin Payload Processing Facility,Facility,,Federal / Space Florida,Spaceport,Aerospace,false,Under Construction,2026-08-31,125000,spacefl-bod-2026-09,2027-12,ns13-bo-ppf,2027,false,false
-BRV-102,All Points Spaceport Logistics and Spacecraft Processing Centers,Spaceport Logistics Center,,Federal / Space Florida,Spaceport,Spec Warehouse,true,Approved,2026-04-15,266000,allpoints-pr,2027-12,allpoints-pr,2027,false,false
-BRV-102,All Points Spaceport Logistics and Spacecraft Processing Centers,Spacecraft Processing Center,,Federal / Space Florida,Spaceport,Aerospace,false,Approved,2026-04-15,275000,allpoints-pr,,,2028,true,false
-BRV-103,SpaceX Gigabay (Florida),Gigabay,,Federal / Space Florida,Spaceport,Aerospace,false,Under Construction,2026-05-09,815000,se-gigabay,2026-08,ft-gigabay-2026-05,2026,false,false
-BRV-105,Amazon Leo (Kuiper) Support Facility,Secondary support facility,,Federal / Space Florida,Spaceport,Aerospace,false,Under Construction,2025-02-06,42000,amazon-kuiper,2025-Q1,amazon-kuiper,2026,false,false
-BRV-106,Relativity Space Terran R Expansion (KSC tract),"Manufacturing, payload processing and test",,Federal / Space Florida,Spaceport,Aerospace,false,Proposed,2026-07-21,,,,,2030,true,true
-BRV-107,Project Beep (Exploration Park),Campus,,Federal / Space Florida,Spaceport,Aerospace,false,Approved,2025-05-28,,,,,2027,true,true
-BRV-049,Cranes Creek Commerce,Site,,Melbourne,South,Spec Warehouse,true,Under Construction,2026-11-09,,,,,2027,true,false
-BRV-050,Titan Melbourne Aggregate Distribution Plant,Aggregate yard and plant,,Melbourne,South,IOS,false,Under Construction,2026-02-07,,,,,2027,true,false
-BRV-051,EquipmentShare Titusville,Equipment rental yard,,Titusville,North,IOS,false,Under Construction,2026-05-30,,,,,2027,true,false
-BRV-088,Tibbetts Truss Plant,Truss manufacturing plant,,Palm Bay,South,Manufacturing,false,Under Construction,2025-01-30,,,,,2026,true,false
-BRV-062,Heritage Gateway (BJ Lane),Warehouse / distribution building,,West Melbourne,South,Spec Warehouse,true,Proposed,2026-10-20,245700,wm-cc-2026-12-01,,,2030,true,false
-BRV-063,9075 Ellis Rd Warehouse and Freight Yard,Warehouse / storage buildings and freight parking,,West Melbourne,South,IOS,false,Approved,2025-06-03,44800,wm-projlist-2026-10,,,2027,true,false
-BRV-030,Cirrus Properties Flex Warehouse,Flex warehouse,,Unincorporated Brevard,Central,Flex,true,Proposed,2026-09-14,18000,bc-legistar-cirrus,,,2030,true,false
-BRV-031,3600 Grissom Pkwy Industrial Rezoning (40 ac),"Land use to Industrial, zoning to M-2",,Cocoa,Central,Spec Warehouse,true,Proposed,2026-07-01,,,,,2030,true,true
-BRV-032,Linde Air Separation Plant Expansion (Mims),Plant expansion (cryogenic cold box),,Unincorporated Brevard,North,Manufacturing,false,Approved,2025-07-17,,,,,2028,true,false
-BRV-033,222 Yellow Place Industrial Park Annexation,Annexation with Industrial Park zoning,,Rockledge,Central,Flex,true,Proposed,2026-07-07,,,,,2030,true,true
-BRV-052,Lansing St Outdoor RV Storage,Outdoor storage yard,,Melbourne,South,IOS,false,Approved,2026-01-13,,,,,2028,true,false
+id,project,building,address,city,submarket,type,competitive,inCostar,stage,stageDate,sf,sfSrc,delivery,deliverySrc,fwdYear,fwdYearEst,entitlement
+BRV-001,Space Coast Innovation Park,"Phase I, Bldg 1",1325 Perimeter Rd,Titusville,North,Spec Warehouse,true,true,Under Construction,2026-10,212240,costar-sub,2027-07,hines-scip,2027,false,false
+BRV-001,Space Coast Innovation Park,"Phase I, Bldg 2",1315 Perimeter Rd,Titusville,North,Spec Warehouse,true,true,Under Construction,2026-10,206700,costar-sub,2027-07,hines-scip,2027,false,false
+BRV-001,Space Coast Innovation Park,"Phase I, Bldg 3",1305 Perimeter Rd,Titusville,North,Spec Warehouse,true,true,Under Construction,2026-10,220100,costar-sub,2027-07,hines-scip,2027,false,false
+BRV-001,Space Coast Innovation Park,"Phase II, Bldg 4",7980 Grissom Pky,Titusville,North,Spec Warehouse,true,true,Proposed,2026-11-30,217560,costar-sub,2028-Q3,hines-scip,2028,false,false
+BRV-001,Space Coast Innovation Park,"Phase II, Bldg 5",7980 Grissom Pky,Titusville,North,Spec Warehouse,true,true,Proposed,2026-11-30,248160,costar-sub,2028-Q3,hines-scip,2028,false,false
+BRV-001,Space Coast Innovation Park,Phase III PID (master plan capacity),,Titusville,North,Spec Warehouse,true,false,Approved,2026-10-13,3542146,tv-cc-2026-10-13,,,2029,true,true
+BRV-002,NASA Causeway Logistics Center,Building A,,Titusville,North,Spec Warehouse,true,true,Under Construction,2026-09,215460,costar-sub,2027-04,costar-sub,2027,false,false
+BRV-002,NASA Causeway Logistics Center,Building B,,Titusville,North,Spec Warehouse,true,true,Under Construction,2026-06,91520,costar-sub,2027-04,costar-sub,2027,false,false
+BRV-003,Launch Commerce Center,Building 1,,Titusville,North,Spec Warehouse,true,true,Under Construction,2026-07-09,137000,inlight-lcc,2027-Q2,inlight-lcc,2027,false,false
+BRV-004,NAP Commerce Park (Shepard Dr),Building,,Titusville,North,Spec Warehouse,true,true,Delivered,2026-04,101908,costar-sub,2026-04,costar-sub,,false,false
+BRV-005,Lockheed Martin D5LE2 Production Facility,Production facility,,Titusville,North,Aerospace,false,false,Under Construction,2025-01-31,225000,lmt-d5,2027,lmt-d5,2027,false,false
+BRV-006,Amazon Project Satellite (Titusville),Warehouse,,Titusville,North,Build-to-Suit,false,false,Proposed,2026-03-23,112372,ttv-amazon-tix-2,,,2029,true,false
+BRV-008,Blue Origin Titusville Manufacturing Facility,Phase II building,,Titusville,North,Aerospace,false,false,Approved,2025-09-26,50000,ttv-bo-tix,,,2028,true,false
+BRV-008,Blue Origin Titusville Manufacturing Facility,Phase III building,,Titusville,North,Aerospace,false,false,Approved,2025-09-23,142000,tv-cc-2025-09-23,,,2028,true,false
+BRV-009,6280 Riverfront Center Blvd (51k SF),Building,,Titusville,North,Spec Warehouse,true,true,Delivered,2026-11,51010,costar-sub,2026-11,costar-sub,,false,false
+BRV-020,Space Coast Business Park,Bldg 3,3925 Al Kleinfeldt Way,Cocoa,Central,Spec Warehouse,true,true,Proposed,2026-11-30,265800,costar-sub,2028-03,costar-sub,2028,false,false
+BRV-020,Space Coast Business Park,Bldg 2,3951 Grissom Pky,Cocoa,Central,Spec Warehouse,true,true,Proposed,2026-11-30,197160,costar-sub,2028-03,costar-sub,2028,false,false
+BRV-020,Space Coast Business Park,Bldg 1,3950 Grissom Pky,Cocoa,Central,Spec Warehouse,true,true,Proposed,2026-11-30,150048,costar-sub,2028-03,costar-sub,2028,false,false
+BRV-020,Space Coast Business Park,Bldg 4,3901 Grissom Pky,Cocoa,Central,Spec Warehouse,true,true,Proposed,2026-11-30,57590,costar-sub,2028-03,costar-sub,2028,false,false
+BRV-020,Space Coast Business Park,Bldg 5,3902 Grissom Pky,Cocoa,Central,Spec Warehouse,true,true,Proposed,2026-11-30,57590,costar-sub,2028-03,costar-sub,2028,false,false
+BRV-021,Grissom Pkwy 48k Warehouse (Sims Crane),Building,,Cocoa,Central,Build-to-Suit,false,true,Proposed,2026-11-30,48100,costar-sub,2027-12,costar-sub,2027,false,false
+BRV-022,Diamondback Industrial Complex,DBI building,,Cocoa,Central,Manufacturing,false,true,Delivered,2025-01,180000,costar-sub,2025-01,costar-sub,,false,false
+BRV-022,Diamondback Industrial Complex,Pending ERP modification (108896-5),,Cocoa,Central,Manufacturing,false,false,Proposed,2026-11-30,,,,,2030,true,false
+BRV-023,Oxbow Circle Industrial (Grissom Ridge),3092 Oxbow Cir,,Cocoa,Central,Flex,true,true,Delivered,2026-06,38000,costar-sub,2026-06,costar-sub,,false,false
+BRV-023,Oxbow Circle Industrial (Grissom Ridge),3081 Oxbow Cir (Grissom Ridge Commerce Park),,Cocoa,Central,Flex,true,true,Delivered,2025-07,20952,costar-sub,2025-07,costar-sub,,false,false
+BRV-023,Oxbow Circle Industrial (Grissom Ridge),3051 Oxbow Cir,,Cocoa,Central,Flex,true,true,Delivered,2025-07,21000,costar-sub,2025-07,costar-sub,,false,false
+BRV-024,Ideal Business Center,Campus (1 two-story bldg + 15 detached units),,Cocoa,Central,Flex,true,true,Under Construction,2023-01,45520,costar-sub,2027-01,costar-sub,2027,false,false
+BRV-025,Eyster Commons Industrial Park,Park (8 small-bay condo buildings),,Rockledge,Central,Flex,true,true,Under Construction,2026-10,125388,costar-sub,2027-01,costar-sub,2027,false,false
+BRV-026,1006 Viera Blvd Flex,Building,,Rockledge,Central,Flex,true,true,Delivered,2026-09,13778,costar-sub,2026-09,costar-sub,,false,false
+BRV-027,Grissom Pky Small Industrial (3955 and 3250),3955 Grissom Pky,,Cocoa,Central,Flex,true,true,Delivered,2026-08,10000,costar-sub,2026-08,costar-sub,,false,false
+BRV-027,Grissom Pky Small Industrial (3955 and 3250),3250 Grissom Pky (Air Products),,Cocoa,Central,Build-to-Suit,false,true,Proposed,2026-11-30,10000,costar-sub,2028-09,costar-sub,2028,false,false
+BRV-028,"Cocoa 11 Truck, Boat, RV and Equipment Storage",Storage yard,,Cocoa,Central,IOS,false,false,Proposed,2026-11-30,,,,,2030,true,false
+BRV-040,Harbour Logistics Center,"Bldg 1 (Coastal Mechanical Services HQ, pre-leased)",,Melbourne,South,Build-to-Suit,false,true,Under Construction,2026-08,154000,costar-sub,2027-04,costar-sub,2027,false,false
+BRV-040,Harbour Logistics Center,Bldg 2 (Extant Aerospace manufacturing),,Melbourne,South,Aerospace,false,true,Under Construction,2026-08,376000,costar-sub,2027-04,costar-sub,2027,false,false
+BRV-041,TruLogics Distribution Center,Bldg 1,,Melbourne,South,Spec Warehouse,true,true,Under Construction,2026-06,194480,costar-sub,2027-Q1,trulogics-flyer,2027,false,false
+BRV-041,TruLogics Distribution Center,Bldg 2,,Melbourne,South,Spec Warehouse,true,true,Proposed,2026-11-30,194480,costar-sub,2028-02,costar-sub,2028,false,false
+BRV-041,TruLogics Distribution Center,Bldg 3,,Melbourne,South,Spec Warehouse,true,true,Proposed,2026-11-30,194480,costar-sub,2028-02,costar-sub,2028,false,false
+BRV-042,Digital Light Crossings (Build-to-Suit),BTS building,,Melbourne,South,Build-to-Suit,false,true,Proposed,2026-11-30,150000,costar-sub,2028-03,costar-sub,2028,false,false
+BRV-043,Dassault Falcon Jet MRO Facility,MRO hangar and shops,,Melbourne,South,Aerospace,false,false,Delivered,2025-10-14,200000,avweek-dassault,2025-10,dassault-pr,,false,false
+BRV-046,Project Sky (MLB ground lease),Ground lease,,Melbourne,South,Aerospace,false,false,Approved,2026-09-23,,,,,2029,true,true
+BRV-047,Project Autobahn (MLB),Lease options,,Melbourne,South,Aerospace,false,false,Proposed,2026-02,,,,,2029,true,true
+BRV-048,"Melbourne Small Industrial (Atlantis Rd, Sonny Dale Dr, Aurora Rd)",676 Atlantis Rd,,Melbourne,South,Flex,true,true,Delivered,2026-07,14000,costar-sub,2026-07,costar-sub,,false,false
+BRV-048,"Melbourne Small Industrial (Atlantis Rd, Sonny Dale Dr, Aurora Rd)",672 Atlantis Rd,,Melbourne,South,Flex,true,true,Delivered,2025-01,16000,costar-sub,2025-01,costar-sub,,false,false
+BRV-048,"Melbourne Small Industrial (Atlantis Rd, Sonny Dale Dr, Aurora Rd)",6940 Sonny Dale Dr,,Melbourne,South,Flex,true,true,Delivered,2026-03,6000,costar-sub,2026-03,costar-sub,,false,false
+BRV-048,"Melbourne Small Industrial (Atlantis Rd, Sonny Dale Dr, Aurora Rd)",2324 Aurora Rd,,Melbourne,South,Flex,true,true,Proposed,2026-11-30,20000,costar-sub,2027-11,costar-sub,2027,false,false
+BRV-060,Amazon Project Zeppelin,Fulfillment building,,West Melbourne,South,Build-to-Suit,false,false,Approved,2026-08-12,1200000,wfit-zeppelin,,,2029,true,false
+BRV-061,West Melbourne Business Center,Building 1,,West Melbourne,South,Flex,true,true,Delivered,2026-03,33024,costar-sub,2026-03,costar-sub,,false,false
+BRV-061,West Melbourne Business Center,Building 2,,West Melbourne,South,Flex,true,true,Delivered,2026-01,23424,costar-sub,2026-01,costar-sub,,false,false
+BRV-061,West Melbourne Business Center,Buildings 3 and 4,,West Melbourne,South,Flex,true,false,Approved,2025-10-23,51720,wm-projlist-2026-10,,,2028,true,false
+BRV-080,L3Harris Satellite Integration and Test Facility (Building 31),Building 31,,Palm Bay,South,Aerospace,false,false,Delivered,2025-08-21,94000,l3h-2025-08,2025-08,l3h-2025-08,,false,false
+BRV-081,L3Harris Advanced Microelectronics Facility,Cleanroom facility,,Palm Bay,South,Aerospace,false,false,Under Construction,2026-09,98000,l3h-2024-12,,,2027,true,false
+BRV-082,2400 Palm Bay Rd NE (L3Harris),Building,,Palm Bay,South,Aerospace,false,true,Delivered,2025-03,50000,costar-sub,2025-03,costar-sub,,false,false
+BRV-083,Foundation Commerce Center,Phase I,,Palm Bay,South,Flex,true,true,Under Construction,2026-10,43001,costar-sub,2027-03,costar-sub,2027,false,false
+BRV-083,Foundation Commerce Center,"Phase II (BTS 50,000 to 250,000 SF)",,Palm Bay,South,Flex,true,false,Proposed,2026-10-01,,,,,2030,true,true
+BRV-084,Palm Bay Flex Business Park,16 flex condo units,,Palm Bay,South,Flex,true,true,Under Construction,2026-04,28800,costar-sub,2027-01,costar-sub,2027,false,false
+BRV-085,1922 Palm Bay Rd NE,Building,,Palm Bay,South,Flex,true,true,Delivered,2026-10,10000,costar-sub,2026-10,costar-sub,,false,false
+BRV-086,Emerald Lakes Phase II Logistics Entitlement,Logistics uses (no SF stated),,Palm Bay,South,Spec Warehouse,true,false,Approved,2026-09-03,,,,,2029,true,true
+BRV-087,Adelon Flex Space at Malabar,Flex campus,,Palm Bay,South,Flex,true,false,Proposed,2026-11-30,,,,,2030,true,false
+BRV-100,Blue Origin Project Horizon,Upper-stage factory,,Federal / Space Florida,Spaceport,Aerospace,false,false,Permitted,2026-03-26,830000,spacefl-horizon,,,2027,true,false
+BRV-101,Blue Origin Payload Processing Facility,Facility,,Federal / Space Florida,Spaceport,Aerospace,false,false,Under Construction,2026-08-31,125000,spacefl-bod-2026-09,2027-12,ns13-bo-ppf,2027,false,false
+BRV-102,All Points Spaceport Logistics and Spacecraft Processing Centers,Spaceport Logistics Center,,Federal / Space Florida,Spaceport,Spec Warehouse,true,false,Approved,2026-04-15,266000,allpoints-pr,2027-12,allpoints-pr,2027,false,false
+BRV-102,All Points Spaceport Logistics and Spacecraft Processing Centers,Spacecraft Processing Center,,Federal / Space Florida,Spaceport,Aerospace,false,false,Approved,2026-04-15,275000,allpoints-pr,,,2028,true,false
+BRV-103,SpaceX Gigabay (Florida),Gigabay,,Federal / Space Florida,Spaceport,Aerospace,false,false,Under Construction,2026-05-09,815000,se-gigabay,2026-08,ft-gigabay-2026-05,2026,false,false
+BRV-105,Amazon Leo (Kuiper) Support Facility,Secondary support facility,,Federal / Space Florida,Spaceport,Aerospace,false,false,Under Construction,2025-02-06,42000,amazon-kuiper,2025-Q1,amazon-kuiper,2026,false,false
+BRV-106,Relativity Space Terran R Expansion (KSC tract),"Manufacturing, payload processing and test",,Federal / Space Florida,Spaceport,Aerospace,false,false,Proposed,2026-07-21,,,,,2030,true,true
+BRV-107,Project Beep (Exploration Park),Campus,,Federal / Space Florida,Spaceport,Aerospace,false,false,Approved,2025-05-28,,,,,2027,true,true
+BRV-049,Cranes Creek Commerce,Site,,Melbourne,South,Spec Warehouse,true,false,Under Construction,2026-11-09,,,,,2027,true,false
+BRV-050,Titan Melbourne Aggregate Distribution Plant,Aggregate yard and plant,,Melbourne,South,IOS,false,false,Under Construction,2026-02-07,,,,,2027,true,false
+BRV-051,EquipmentShare Titusville,Equipment rental yard,,Titusville,North,IOS,false,false,Under Construction,2026-05-30,,,,,2027,true,false
+BRV-088,Tibbetts Truss Plant,Truss manufacturing plant,,Palm Bay,South,Manufacturing,false,false,Under Construction,2025-01-30,,,,,2026,true,false
+BRV-062,Heritage Gateway (BJ Lane),Warehouse / distribution building,,West Melbourne,South,Spec Warehouse,true,false,Proposed,2026-10-20,245700,wm-cc-2026-12-01,,,2030,true,false
+BRV-063,9075 Ellis Rd Warehouse and Freight Yard,Warehouse / storage buildings and freight parking,,West Melbourne,South,IOS,false,false,Approved,2025-06-03,44800,wm-projlist-2026-10,,,2027,true,false
+BRV-030,Cirrus Properties Flex Warehouse,Flex warehouse,,Unincorporated Brevard,Central,Flex,true,false,Proposed,2026-09-14,18000,bc-legistar-cirrus,,,2030,true,false
+BRV-031,3600 Grissom Pkwy Industrial Rezoning (40 ac),"Land use to Industrial, zoning to M-2",,Cocoa,Central,Spec Warehouse,true,false,Proposed,2026-07-01,,,,,2030,true,true
+BRV-032,Linde Air Separation Plant Expansion (Mims),Plant expansion (cryogenic cold box),,Unincorporated Brevard,North,Manufacturing,false,false,Approved,2025-07-17,,,,,2028,true,false
+BRV-033,222 Yellow Place Industrial Park Annexation,Annexation with Industrial Park zoning,,Rockledge,Central,Flex,true,false,Proposed,2026-07-07,,,,,2030,true,true
+BRV-052,Lansing St Outdoor RV Storage,Outdoor storage yard,,Melbourne,South,IOS,false,false,Approved,2026-01-13,,,,,2028,true,false
