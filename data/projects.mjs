@@ -105,10 +105,10 @@ export const projects = [
     distinctFrom: ["BRV-001"],
   },
   {
-    id: "BRV-009", name: "6280 Riverfront Center Blvd (51k SF)",
-    developer: [c("Draper", "costar-sub")], address: "6280 Riverfront Center Blvd", city: "Titusville", cityBasis: "same street as BRV-002",
-    type: "Spec Warehouse",
-    parts: [{ name: "Building", sf: [c(51010, "costar-sub")], stage: [st("Delivered", "2026-11", "costar-sub")], start: [c("2024-07", "costar-sub")], delivery: [c("2026-11", "costar-sub")] }],
+    id: "BRV-009", name: "Draper Titusville Test Facility", aliases: ["6280 Riverfront Center Blvd (51k SF)"],
+    developer: [c("Draper", "costar-sub"), c("Draper", "scc-draper")], address: "6280 Riverfront Center Blvd", city: "Titusville", cityBasis: "same street as BRV-002",
+    type: "Build-to-Suit", typeBasis: "Draper's own missile-guidance test facility",
+    parts: [{ name: "Building", sf: [c(51010, "costar-sub"), c(51010, "scc-draper")], stage: [st("Delivered", "2026-11", "costar-sub"), st("Delivered", "2026-11-17", "scc-draper", { note: "opened" })], start: [c("2024-07", "costar-sub")], delivery: [c("2026-11", "costar-sub")] }],
     distinctFrom: ["BRV-002"],
   },
 
@@ -229,11 +229,12 @@ export const projects = [
     notes: "Matched: LBR's 'Melbourne Distribution Center, Smith Development, 194k SF, delivery Q1 2027' is the same building as CoStar's Trusot Bldg 1 on Opportunity Dr (same SF, same timing). Developer conflict flagged. $22.3M construction loan (Grupo Trusot). First spec industrial on the Space Coast in a decade per CoStar News.",
   },
   {
-    id: "BRV-042", name: "Digital Light Crossings (Build-to-Suit)",
-    developer: [c("Charter School Properties Inc. (owner of record)", "costar-sub")], address: "Digital Light Dr", city: "Melbourne",
-    type: "Build-to-Suit",
-    parts: [{ name: "BTS building", sf: [c(150000, "costar-sub"), c(150000, "listing-digital", { note: "up to" })], stage: [st("Proposed", "2026-11-30", "costar-sub")], start: [c("2027-07", "costar-sub")], delivery: [c("2028-03", "costar-sub")] }],
-    notes: "Owner name suggests a school landlord; listings market an industrial BTS up to 150k SF with site plan in process. Verify use.",
+    id: "BRV-042", name: "Digital Light Drive Warehouse", aliases: ["Digital Light Crossings (Build-to-Suit)"],
+    developer: [c("Charter School Properties Inc. (owner of record)", "costar-sub"), c("Twenty Rockets Asset Trust (owner / applicant)", "mel-pz-2026-11-19")], address: "Digital Light Dr (north side)", city: "Melbourne",
+    type: "Spec Warehouse", typeBasis: "PLAN2026-0009 is two warehouse buildings with no named user",
+    acres: [c(14.23, "mel-pz-2026-11-19")],
+    parts: [{ name: "Two warehouse buildings", sf: [c(150000, "costar-sub", { superseded: "listing figure for a build-to-suit; replaced by the 11/2026 site plan PLAN2026-0009" }), c(150000, "listing-digital", { note: "up to", superseded: "listing figure; replaced by PLAN2026-0009" }), c(209952, "mel-pz-2026-11-19", { note: "two single-story buildings of 104,976 SF each" })], stage: [st("Proposed", "2026-11-30", "costar-sub"), st("Proposed", "2026-11-19", "mel-pz-2026-11-19", { note: "site plan PLAN2026-0009 heard by P&Z, staff recommend approval with conditions; vote not yet posted" })], start: [c("2027-07", "costar-sub")], delivery: [c("2028-03", "costar-sub")] }],
+    notes: "Site history (staff report): a 2020 site plan for 117,025 SF (Digital Light Drive Crossings) stalled after clearing and expired; a 2024 plan for a 55,555 SF HVAC assembly plant plus boat/RV storage was withdrawn. The 11/2026 plan is two 104,976 SF warehouses on 14.23 ac zoned M-1.",
   },
   {
     id: "BRV-043", name: "Dassault Falcon Jet MRO Facility",
@@ -422,6 +423,24 @@ export const projects = [
     developer: [c("CesiumAstro", "edc-cesium")], address: "Melbourne (site not disclosed)", city: "Melbourne",
     type: "Aerospace", excluded: "Announced only: no site, SF or filing yet, and not stated whether the building is new or leased. Add to the totals when a site plan or lease appears.",
     parts: [{ name: "Engineering and manufacturing facility", sf: [], stage: [st("Proposed", "2026-10-15", "edc-cesium", { note: "announced by the EDC: $25M, 100 jobs" })], delivery: [] }],
+  },
+
+  {
+    id: "BRV-109", name: "Panorama Melbourne Industrial Park",
+    developer: [c("ETC SPE, LLC (owner)", "mel-pz-2026-11-19")], address: "W Eau Gallie Blvd, south side, between N John Rodes Blvd and Sarno Rd", city: "Melbourne",
+    type: "Spec Warehouse", typeBasis: "four industrial buildings with no named user",
+    acres: [c(34.81, "mel-pz-2026-11-19"), c(34.81, "scc-panorama")],
+    parts: [{ name: "Four industrial buildings", sf: [c(450920, "mel-pz-2026-11-19", { note: "four single-story buildings" }), c(450920, "scc-panorama")], stage: [st("Proposed", "2026-11-19", "mel-pz-2026-11-19", { note: "rezoning MAP2026-0012 (4.62 ac C-P to M-1) and site plan PLAN2026-0010 heard by P&Z; staff recommend approval; vote not yet posted" })], delivery: [] }],
+    notes: "Tax accounts 2703355 and 2703375. Directly north of Harbour Logistics Center (BRV-040), which the staff report lists as the property to the south, so a separate site. Not in CoStar. Found through the Melbourne P&Z packet.",
+    distinctFrom: ["BRV-040"],
+  },
+  {
+    id: "BRV-110", name: "Relativity Space Project Forge Phase 1",
+    developer: [c("Relativity Space", "spacefl-bod-2026-09")], address: "Cape Canaveral Space Force Station and KSC", city: "Federal / Space Florida", area: "Spaceport",
+    type: "Aerospace", excluded: "Funding agreements only: no SF or site plan. Add to the totals when a building size or permit appears.",
+    parts: [{ name: "Payload processing facility (CCSFS) and upper-stage test facility (KSC)", sf: [], stage: [st("Approved", "2026-09-10", "spacefl-bod-2026-09", { note: "FDOT / Space Florida agreements up to $26M approved, including LC-16 improvements" })], delivery: [] }],
+    notes: "Appears separate from the Terran R tract at the former shuttle landing facility (BRV-106); confirm when site plans appear.",
+    distinctFrom: ["BRV-106"],
   },
 
   // ---------------------------------------------------------------- Found through FDEP construction NOIs (placed with county GIS)

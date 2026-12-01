@@ -13,7 +13,7 @@ BRV-005,Lockheed Martin D5LE2 Production Facility,Production facility,,Titusvill
 BRV-006,Amazon Project Satellite (Titusville),Warehouse,,Titusville,North,Build-to-Suit,false,false,Proposed,2026-03-23,112372,ttv-amazon-tix-2,,,2029,true,false
 BRV-008,Blue Origin Titusville Manufacturing Facility,Phase II building,,Titusville,North,Aerospace,false,false,Approved,2026-08-27,50000,ttv-bo-tix,,,2029,true,false
 BRV-008,Blue Origin Titusville Manufacturing Facility,Phase III building,,Titusville,North,Aerospace,false,false,Approved,2025-09-23,142000,tv-cc-2025-09-23,,,2028,true,false
-BRV-009,6280 Riverfront Center Blvd (51k SF),Building,,Titusville,North,Spec Warehouse,true,true,Delivered,2026-11,51010,costar-sub,2026-11,costar-sub,,false,false
+BRV-009,Draper Titusville Test Facility,Building,,Titusville,North,Build-to-Suit,false,true,Delivered,2026-11-17,51010,costar-sub,2026-11,costar-sub,,false,false
 BRV-020,Space Coast Business Park,Bldg 3,3925 Al Kleinfeldt Way,Cocoa,Central,Spec Warehouse,true,true,Proposed,2026-11-30,265800,costar-sub,2028-03,costar-sub,2028,false,false
 BRV-020,Space Coast Business Park,Bldg 2,3951 Grissom Pky,Cocoa,Central,Spec Warehouse,true,true,Proposed,2026-11-30,197160,costar-sub,2028-03,costar-sub,2028,false,false
 BRV-020,Space Coast Business Park,Bldg 1,3950 Grissom Pky,Cocoa,Central,Spec Warehouse,true,true,Proposed,2026-11-30,150048,costar-sub,2028-03,costar-sub,2028,false,false
@@ -36,7 +36,7 @@ BRV-040,Harbour Logistics Center,Bldg 2 (Extant Aerospace manufacturing),,Melbou
 BRV-041,TruLogics Distribution Center,Bldg 1,,Melbourne,South,Spec Warehouse,true,true,Under Construction,2026-06,194480,costar-sub,2027-Q1,trulogics-flyer,2027,false,false
 BRV-041,TruLogics Distribution Center,Bldg 2,,Melbourne,South,Spec Warehouse,true,true,Proposed,2026-11-30,194480,costar-sub,2028-02,costar-sub,2028,false,false
 BRV-041,TruLogics Distribution Center,Bldg 3,,Melbourne,South,Spec Warehouse,true,true,Proposed,2026-11-30,194480,costar-sub,2028-02,costar-sub,2028,false,false
-BRV-042,Digital Light Crossings (Build-to-Suit),BTS building,,Melbourne,South,Build-to-Suit,false,true,Proposed,2026-11-30,150000,costar-sub,2028-03,costar-sub,2028,false,false
+BRV-042,Digital Light Drive Warehouse,Two warehouse buildings,,Melbourne,South,Spec Warehouse,true,true,Proposed,2026-11-30,209952,mel-pz-2026-11-19,2028-03,costar-sub,2028,false,false
 BRV-043,Dassault Falcon Jet MRO Facility,MRO hangar and shops,,Melbourne,South,Aerospace,false,false,Delivered,2025-10-14,200000,avweek-dassault,2025-10,dassault-pr,,false,false
 BRV-046,Project Sky (MLB ground lease),Ground lease,,Melbourne,South,Aerospace,false,false,Approved,2026-09-23,,,,,2029,true,true
 BRV-047,Project Autobahn (MLB),Lease options,,Melbourne,South,Aerospace,false,false,Proposed,2026-02,,,,,2029,true,true
@@ -65,6 +65,7 @@ BRV-103,SpaceX Gigabay (Florida),Gigabay,,Federal / Space Florida,Spaceport,Aero
 BRV-105,Amazon Leo (Kuiper) Support Facility,Secondary support facility,,Federal / Space Florida,Spaceport,Aerospace,false,false,Delivered,2026-01-30,42000,amazon-kuiper,2025-Q1,amazon-kuiper,,false,false
 BRV-106,Relativity Space Terran R Expansion (KSC tract),"Manufacturing, payload processing and test",,Federal / Space Florida,Spaceport,Aerospace,false,false,Proposed,2026-07-21,,,,,2030,true,true
 BRV-107,Project Beep (Exploration Park),Campus,,Federal / Space Florida,Spaceport,Aerospace,false,false,Approved,2025-05-28,,,,,2027,true,true
+BRV-109,Panorama Melbourne Industrial Park,Four industrial buildings,,Melbourne,South,Spec Warehouse,true,false,Proposed,2026-11-19,450920,mel-pz-2026-11-19,,,2030,true,false
 BRV-049,Cranes Creek Commerce,Building,,Melbourne,South,Spec Warehouse,true,false,Under Construction,2026-11-09,69000,eastgroup-q3-2026,,,2027,true,false
 BRV-050,Titan Melbourne Aggregate Distribution Plant,Aggregate yard and plant,,Melbourne,South,IOS,false,false,Under Construction,2026-02-07,,,,,2027,true,false
 BRV-051,EquipmentShare Titusville,Equipment rental yard,,Titusville,North,IOS,false,false,Under Construction,2026-05-30,,,,,2027,true,false
