@@ -494,6 +494,13 @@ export const projects = [
     distinctFrom: ["BRV-004", "BRV-115", "BRV-116"],
   },
   {
+    id: "BRV-118", name: "Sandman Outdoor Storage (US 1)",
+    developer: [c("Sandman Outdoor Storage", "bc-legistar-26z00021")], address: "West side of US Highway 1, about 264 ft south of McCullough Rd", city: "Unincorporated Brevard",
+    type: "IOS", typeBasis: "outdoor RV and boat storage", acres: [c(1.48, "bc-legistar-26z00021")],
+    parts: [{ name: "Outdoor storage yard", sf: [], stage: [st("Approved", "2026-08-06", "bc-legistar-26z00021", { note: "rezoning BU-1 to BU-2 approved by the BOCC; no concept plan" })], delivery: [] }],
+    notes: "Found 12/2/2026 through the agenda importer. A small yard like Lansing St RV storage (BRV-052); adds no building SF.",
+  },
+  {
     id: "BRV-112", name: "Titan Titusville Aggregate Yard",
     developer: [c("Titan", "fdep-cgd"), c("Florida East Coast Railway LLC", "brevard-gis", { role: "owner of record", note: "county GIS parcel layer, 12/2/2026; rail-served site, so likely leased to the operator; building value $0 on the 1/1/2026 roll" })], address: "7600 US Highway 1", parcels: ["23 3512-04-1-50"], city: "Titusville", cityBasis: "county GIS",
     type: "IOS", acres: [c(14.34, "brevard-gis", { note: "parcel; vacant industrial land" })],
