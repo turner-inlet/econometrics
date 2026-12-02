@@ -84,7 +84,7 @@ export const projects = [
   },
   {
     id: "BRV-006", name: "Amazon Project Satellite (Titusville)",
-    developer: [c("Amazon", "ttv-amazon-tix")], address: "Horizon Dr", addresses: ["6695 Washington Ave"], parcels: ["23 3501-25-I"], city: "Titusville",
+    developer: [c("Amazon", "ttv-amazon-tix"), c("Amazon.com Services LLC", "brevard-gis", { role: "owner of record", note: "county GIS parcel layer, 12/2/2026; building value $0 on the 1/1/2026 roll" })], address: "Horizon Dr", addresses: ["6695 Washington Ave"], parcels: ["23 3501-25-I"], city: "Titusville",
     type: "Build-to-Suit",
     acres: [c(24, "ttv-amazon-tix-2", { note: "warehouse portion of the 45 ac Horizon Dr site" }), c(24.66, "brevard-gis", { note: "parcel 23 3501-25-I (vacant industrial land) under the 'Project Satellite' dewatering permit" })],
     parts: [
@@ -495,7 +495,7 @@ export const projects = [
   },
   {
     id: "BRV-112", name: "Titan Titusville Aggregate Yard",
-    developer: [c("Titan", "fdep-cgd")], address: "7600 US Highway 1", parcels: ["23 3512-04-1-50"], city: "Titusville", cityBasis: "county GIS",
+    developer: [c("Titan", "fdep-cgd"), c("Florida East Coast Railway LLC", "brevard-gis", { role: "owner of record", note: "county GIS parcel layer, 12/2/2026; rail-served site, so likely leased to the operator; building value $0 on the 1/1/2026 roll" })], address: "7600 US Highway 1", parcels: ["23 3512-04-1-50"], city: "Titusville", cityBasis: "county GIS",
     type: "IOS", acres: [c(14.34, "brevard-gis", { note: "parcel; vacant industrial land" })],
     parts: [{ name: "Aggregate yard", sf: [], stage: [st("Under Construction", "2026-08-23", "fdep-cgd", { note: "dewatering permit FLR20JN41 'TITAN - TITUSVILLE', 1-5 ac" })], delivery: [] }],
     notes: "Found 12/2/2026 in FDEP dewatering permits. Same operator as the Melbourne aggregate plant (BRV-050); use and size not stated. Heavy industrial yard; adds little or no building SF. Captive.",
@@ -503,7 +503,7 @@ export const projects = [
   },
   {
     id: "BRV-113", name: "Smyrna Ready Mix Cocoa Plant",
-    developer: [c("Smyrna Ready Mix", "fdep-cgd")], address: "3520 Grissom Pkwy", parcels: ["24 3512-00-510"], city: "Cocoa", cityBasis: "county GIS",
+    developer: [c("Smyrna Ready Mix", "fdep-cgd"), c("Hollingshead Land LLC", "brevard-gis", { role: "owner of record", note: "county GIS parcel layer, 12/2/2026; building value $0 on the 1/1/2026 roll" })], address: "3520 Grissom Pkwy", parcels: ["24 3512-00-510"], city: "Cocoa", cityBasis: "county GIS",
     type: "IOS", typeBasis: "concrete batch plant", acres: [c(10.47, "brevard-gis", { note: "parcel; vacant industrial land at the permit" })],
     parts: [{ name: "Concrete plant", sf: [], stage: [st("Under Construction", "2025-03-30", "fdep-cgd", { note: "dewatering permit FLR20IC01 'Smyrna Ready Mix Facility', 5+ ac" })], delivery: [] }],
     notes: "Found 12/2/2026 in FDEP dewatering permits; may be finished by now (check). Process plant; little building SF. Captive. Checked against the other Grissom Pkwy records: a different parcel from 3600 Grissom (BRV-031), Diamondback (3445) and Sims Crane.",
@@ -511,7 +511,7 @@ export const projects = [
   },
   {
     id: "BRV-114", name: "Sunbelt Rentals Melbourne Yard",
-    developer: [c("Sunbelt Rentals", "fdep-cgd")], address: "4320 Dow Rd", parcels: ["27 3626-00-255"], city: "Melbourne", cityBasis: "county GIS",
+    developer: [c("Sunbelt Rentals", "fdep-cgd"), c("Agree SB LLC", "brevard-gis", { role: "owner of record", note: "county GIS parcel layer, 12/2/2026; a net-lease ownership entity, consistent with a build-to-suit leased to Sunbelt; building value $0 on the 1/1/2026 roll" })], address: "4320 Dow Rd", parcels: ["27 3626-00-255"], city: "Melbourne", cityBasis: "county GIS",
     type: "IOS", typeBasis: "equipment rental yard", acres: [c(5.26, "brevard-gis", { note: "parcel; vacant industrial land at the permit" })],
     parts: [{ name: "Equipment rental yard", sf: [], stage: [st("Under Construction", "2025-03-07", "fdep-cgd", { note: "dewatering permit FLR20HZ94 'Sunbelt Rentals', 5+ ac" })], delivery: [] }],
     notes: "Found 12/2/2026 in FDEP dewatering permits; may be open by now (check). Yard with a small shop; captive.",
