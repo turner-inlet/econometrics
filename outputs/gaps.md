@@ -14,7 +14,7 @@ As of 2026-11-30. Generated from `data/gaps.mjs`.
 - Status: partial
 - Host: ca.dep.state.fl.us/arcgis (open)
 - What happened: Active Construction Generic Permit NOIs pulled and placed with county GIS. The public layer returns only about 200 Brevard records and misses known sites (Harbour, TruLogics, Innovation Park), so it is a partial feed. Found Cranes Creek Commerce, EquipmentShare Titusville, Titan Melbourne aggregate plant, Tibbetts Truss Plant.
-- Next step: Request the full Brevard CGP NOI list since 12/1/2024 from FDEP Central District (Chapter 119), or export it from FDEP's ezDocs / NPDES search.
+- Next step: Run node scripts/import.mjs fdep-noi each refresh: it now includes construction dewatering permits (CGD), which carry many sites the NOI layer misses (12/2/2026: Amazon Project Satellite, Launch Commerce Center, Lockheed D5LE2, Foundation Commerce Center, Linde, plus new Titan Titusville, Smyrna Ready Mix and Sunbelt Rentals yards), places each on its county parcel and matches it to projects. For completeness, still request the full Brevard CGP NOI list since 12/1/2024 from FDEP Central District (Chapter 119).
 
 ## BCPAO parcel data (via Brevard County GIS)
 
@@ -49,7 +49,7 @@ As of 2026-11-30. Generated from `data/gaps.mjs`.
 - Status: used
 - Host: westmelbourne.gov, cityofrockledge.org (CivicPlus); titusvillefl / cocoafl / melbournefl / cocoabeachfl .api.civicclerk.com; webapi.legistar.com/v1/brevardfl (all open)
 - What happened: June 2025 to Nov 2026 scanned from packets and minutes. Added Heritage Gateway (245,700 SF, West Melbourne, council 12/1/2026), West Melbourne Business Center Bldgs 3-4, 9075 Ellis Rd, Cirrus flex, Cocoa 3600 Grissom 40 ac, Linde, Rockledge Yellow Place, Melbourne Lansing St. Palm Bay agendas could not be read directly; Melbourne before Oct 2025 not covered.
-- Next step: Next: an agenda importer on the Legistar and CivicClerk APIs (keyword search for rezoning to industrial, site plans, CUPs). Palm Bay: ask the City Clerk for the 2025-2026 P&Z and council packets.
+- Next step: Run node scripts/import.mjs agendas (Titusville, Cocoa, Melbourne and Cocoa Beach on CivicClerk, including plain-text agendas and minutes outcomes; the county on Legistar) each refresh and work staging/agendas-<date>.md. Not covered by an API: West Melbourne and Rockledge (CivicPlus; read packets by hand) and Palm Bay (ask the City Clerk for the 2025-2026 P&Z and council packets).
 
 ## Melbourne Airport Authority
 
@@ -71,6 +71,13 @@ As of 2026-11-30. Generated from `data/gaps.mjs`.
 - Host: upload
 - What happened: Submarket and Capital reports, 11/30/2026. Quarterly chart values read from the chart image (approximate). The construction list is a PDF summary without clear heights or parcels.
 - Next step: Export CoStar's property list (Industrial, Brevard, status Proposed / Under Construction / delivered since 1/2024) as Excel with clear height, docks, parcel, coordinates and quarterly figures; drop it in inputs/.
+
+## Delivered history (last 36 months) vs CoStar
+
+- Status: partial
+- Host: upload
+- What happened: Checked 12/1/2026 against CoStar's quarterly net deliveries (read from the chart, approximate). 2026 matches within a few thousand SF a quarter. Missing: everything delivered 12/2023 to 12/2024 (CoStar about 130k SF: 2023-Q4 14k, 2024-Q3 97k, 2024-Q4 20k), about 73k SF of CoStar's 319k in 2025-Q1, and about 7k in 2025-Q4. The CoStar construction pages list only recent deliveries, so the tracker's delivered count understates the window by roughly 210k SF. Listing sites tag pipeline buildings as 2024 builds, so they are not a usable source for this. Added from listings on 12/1/2026: 2161 Franklin Dr NE, Palm Bay (12,250 SF, completed 2024, month unknown; Low confidence).
+- Next step: In the CoStar property list export, include Industrial, Brevard, built or delivered since 12/2023, with RBA, delivery date, parcel and developer; the importer will match them. If that export is not available, ask CoStar or NAI Realvest for the 2024 delivered list.
 
 ## Broker reports (Colliers, CBRE, Cushman & Wakefield)
 

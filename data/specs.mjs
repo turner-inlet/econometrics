@@ -6,6 +6,8 @@
 const c = (v, src, x = {}) => ({ v, src, ...x });
 
 export const specs = {
+  "BRV-020": { clearHt: [c(32, "jll-scbp", { note: "3/2026 brochure design: 32 ft (Bldgs 100, 200), 36 ft (300), 24 ft (400, 500); CoStar's current buildings differ in size, so check" })], docks: [c(145, "jll-scbp", { note: "3/2026 brochure: 31 + 57 + 57 dock doors; small bays have 14 drive-ins each" })], divisibleTo: [c(7000, "jll-scbp", { note: "3/2026 brochure: 28k / 17k / 35k / 7k / 7k by building" })], notes: [c("3/2026 JLL brochure design: 593,076 SF in five buildings (129,928 / 165,510 / 220,482 / 38,578 / 38,578), rear load, ESFR, 3-phase; 185 ft shared truck courts; 65 trailer stalls at Bldg 300. Marketing snapshot, superseded on total SF by CoStar 11/2026.", "jll-scbp")] },
+  "BRV-111": { clearHt: [c(22, "listing-2161-franklin", { note: "listings say 22 to 24 ft" })], minUnit: [c(1750, "listing-2161-franklin")], askingRent: [c(15, "listing-2161-franklin", { note: "NNN, about $3.50 opex" })], loading: [c("7 grade-level doors (12 x 14 ft)", "listing-2161-franklin")] },
   "BRV-003": { clearHt: [c(32, "inlight-lcc")], divisibleTo: [c(25000, "inlight-lcc", { note: "listings say 25,000 or 30,000" })], notes: [c("Single building on 10 ac; M-2 zoning", "inlight-lcc")] },
   "BRV-041": { clearHt: [c(36, "trulogics-flyer")], notes: [c("Phase II offered as build-to-suit up to 350k SF", "trulogics-flyer")] },
   "BRV-040": { clearHt: [c(32, "harbour-brochure", { note: "brochure; building not stated" })], docks: [c(56, "harbour-brochure", { note: "brochure; building not stated" })], officeSf: [c(3000, "gs-coastal", { note: "Bldg 1: 151,000 warehouse + 3,000 office (C&W listing)" })] },
