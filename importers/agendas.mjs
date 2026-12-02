@@ -77,10 +77,17 @@ function outcomeIn(minutes, item) {
 
 function civicClerk({ tenant, city }, since, until) {
   const base = `https://${tenant}.api.civicclerk.com/v1`;
-  const ev = getJson(`${base}/Events`, {
+  // The API pages at 15 events: follow @odata.nextLink to the end.
+  const ev = [];
+  let page = getJson(`${base}/Events`, {
     $filter: `startDateTime ge ${since}T00:00:00Z and startDateTime le ${until}T23:59:59Z and agendaId gt 0`,
     $orderby: "startDateTime desc", $top: "500",
-  }).value ?? [];
+  });
+  for (let n = 0; n < 100; n++) {
+    ev.push(...(page.value ?? []));
+    if (!page["@odata.nextLink"]) break;
+    page = getJson(page["@odata.nextLink"]);
+  }
   const out = [];
   for (const e of ev) {
     if (/cancel/i.test(e.eventName) || !/planning|zoning|council|commission|board of adjust|local planning/i.test(e.eventName)) continue;
