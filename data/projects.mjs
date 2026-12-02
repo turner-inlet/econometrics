@@ -576,7 +576,7 @@ export const projects = [
     id: "BRV-033", name: "222 Yellow Place Industrial Park Annexation",
     developer: [c("HAP Florida I, LLC", "rock-cc-2026")], address: "222 Yellow Place", parcels: ["25-36-23-00-572"], city: "Rockledge",
     type: "Flex", typeBasis: "IP zoning, no use stated", acres: [c(3.61, "rock-cc-2026")],
-    parts: [{ name: "Annexation with Industrial Park zoning", entitlement: true, sf: [], stage: [st("Proposed", "2026-07-07", "rock-cc-2026", { note: "Ords 1958-1960-2026; 2nd reading 10/21/2026, outcome not confirmed" })], delivery: [] }],
+    parts: [{ name: "Annexation with Industrial Park zoning", entitlement: true, sf: [], stage: [st("Proposed", "2026-07-07", "rock-cc-2026", { note: "Ords 1958-1960-2026; 2nd reading 10/21/2026, outcome not confirmed" }), st("Proposed", "2026-10-21", "rock-cc-2026-10-21", { note: "annexation (Ord. 1958-2026) adopted 7-0; the land-use and Industrial Park zoning ordinances (1959, 1960) were not on the 10/21 or 11/4 agendas" })], delivery: [] }],
   },
   {
     id: "BRV-052", name: "Lansing St Outdoor RV Storage",
