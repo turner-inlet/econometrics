@@ -495,10 +495,10 @@ export const projects = [
   },
   {
     id: "BRV-118", name: "Sandman Outdoor Storage (US 1)",
-    developer: [c("Sandman Outdoor Storage", "bc-legistar-26z00021")], address: "West side of US Highway 1, about 264 ft south of McCullough Rd", city: "Unincorporated Brevard",
+    developer: [c("Sandman Outdoor Storage", "bc-legistar-26z00021")], address: "West side of US Highway 1, about 264 ft south of McCullough Rd", city: "Unincorporated Brevard", area: "North",
     type: "IOS", typeBasis: "outdoor RV and boat storage", acres: [c(1.48, "bc-legistar-26z00021")],
     parts: [{ name: "Outdoor storage yard", sf: [], stage: [st("Approved", "2026-08-06", "bc-legistar-26z00021", { note: "rezoning BU-1 to BU-2 approved by the BOCC; no concept plan" })], delivery: [] }],
-    notes: "Found 12/2/2026 through the agenda importer. A small yard like Lansing St RV storage (BRV-052); adds no building SF.",
+    notes: "Found 12/2/2026 through the agenda importer. North submarket: County Commission District 1, per the staff comments. A small yard like Lansing St RV storage (BRV-052); adds no building SF.",
   },
   {
     id: "BRV-112", name: "Titan Titusville Aggregate Yard",
