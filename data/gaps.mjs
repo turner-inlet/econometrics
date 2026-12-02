@@ -25,7 +25,7 @@ export const gaps = [
     ask: "Chapter 119 requests to each Building Department for the same F / S new-construction list; ask each Planning Department for the 2025 to 2026 site plan and rezoning log." },
   { source: "Planning board and council agendas", status: "used", host: "westmelbourne.gov, cityofrockledge.org (CivicPlus); titusvillefl / cocoafl / melbournefl / cocoabeachfl .api.civicclerk.com; webapi.legistar.com/v1/brevardfl (all open)",
     detail: "June 2025 to Nov 2026 scanned from packets and minutes. Added Heritage Gateway (245,700 SF, West Melbourne, council 12/1/2026), West Melbourne Business Center Bldgs 3-4, 9075 Ellis Rd, Cirrus flex, Cocoa 3600 Grissom 40 ac, Linde, Rockledge Yellow Place, Melbourne Lansing St. Palm Bay agendas could not be read directly; Melbourne before Oct 2025 not covered.",
-    ask: "Next: an agenda importer on the Legistar and CivicClerk APIs (keyword search for rezoning to industrial, site plans, CUPs). Palm Bay: ask the City Clerk for the 2025-2026 P&Z and council packets." },
+    ask: "Run node scripts/import.mjs agendas (Titusville, Cocoa, Melbourne and Cocoa Beach on CivicClerk, including plain-text agendas and minutes outcomes; the county on Legistar) each refresh and work staging/agendas-<date>.md. Not covered by an API: West Melbourne and Rockledge (CivicPlus; read packets by hand) and Palm Bay (ask the City Clerk for the 2025-2026 P&Z and council packets)." },
   { source: "Melbourne Airport Authority", status: "site-refuses", host: "mlbair.com",
     detail: "Site returns 403 to automated clients. Project Sky and Autobahn come from press summaries.",
     ask: "Request the Project Sky and Autobahn lease packets from the Authority, or download them in a browser." },

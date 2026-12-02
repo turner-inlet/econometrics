@@ -5,6 +5,7 @@
 //   node scripts/import.mjs sjrwmd-gis [--since 2024-12-01]         live pull, writes data/erp-leads.json
 //   node scripts/import.mjs sjrwmd-export <file.xlsx|csv>          ePermitting Regulatory Search export
 //   node scripts/import.mjs costar-export <file.xlsx|csv>          CoStar property list export
+//   node scripts/import.mjs agendas [--since 2025-06-01] [--until <date>]   city and county agenda items
 import { writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,6 +13,8 @@ import { projects } from "../data/projects.mjs";
 import { matchRecord } from "../lib/match.mjs";
 import { fetchBrevard, toLeads } from "../importers/sjrwmd-gis.mjs";
 import { readTable, col, isIndustrial, businessOnly } from "../importers/common.mjs";
+import { fetchAgendas, CASE } from "../importers/agendas.mjs";
+import { normName } from "../lib/match.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const [, , which, file] = process.argv;
@@ -49,6 +52,20 @@ if (which === "sjrwmd-gis") {
     address: col(r, /site|loc|addr/i), parcels: [col(r, /parcel/i)].filter(Boolean),
   })).filter(r => isIndustrial(r.name)));
   review("sjrwmd-export", recs, r => `${r.permit} ${r.name} (${r.status}, received ${r.received ?? "?"}, issued ${r.issued ?? "?"}, ${r.acres ?? "?"} ac)`);
+} else if (which === "agendas") {
+  const until = opt("--until", new Date(Date.now() + 45 * 864e5).toISOString().slice(0, 10));
+  const { items, errors } = fetchAgendas({ since: opt("--since", "2025-06-01"), until });
+  // Match on a case number already in a project's record (e.g. PLAN2026-0009), else a project
+  // name or alias that appears in the item text.
+  const recs = items.map(r => {
+    const cases = r.item.match(CASE) ?? [], it = normName(r.item);
+    const hit = projects.find(p => cases.some(c => JSON.stringify(p).includes(c))) ??
+      projects.find(p => [p.name, ...(p.aliases ?? [])].some(n => normName(n).length > 10 && it.includes(normName(n))));
+    return { ...r, matched: hit?.id ?? null };
+  });
+  for (const e of errors) console.log(`skipped ${e}`);
+  console.log(`agendas: ${recs.length} industrial land-use items (${recs.filter(r => r.result).length} with a recorded result)`);
+  review("agendas", recs, r => `${r.date} ${r.jurisdiction}, ${r.body}${r.outline ? " " + r.outline : ""}: ${r.item}${r.ordinance ? " [" + r.ordinance + "]" : ""}${r.result ? " (result: " + r.result + ")" : r.status ? " (status: " + r.status + ")" : ""}${r.address ? " | " + r.address : ""} ${r.link}`);
 } else if (which === "costar-export") {
   const rows = await readTable(file);
   const recs = matchAll(rows.map(r => ({

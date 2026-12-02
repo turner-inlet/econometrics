@@ -66,6 +66,7 @@ node --test                      # tests
 node scripts/import.mjs sjrwmd-gis --since 2022-01-01    # live SJRWMD ERP pull -> data/erp-leads.json
 node scripts/import.mjs sjrwmd-export inputs/<file>.xlsx # ePermitting Regulatory Search export
 node scripts/import.mjs costar-export inputs/<file>.xlsx # CoStar property list export
+node scripts/import.mjs agendas --since 2025-06-01       # city and county agenda items (industrial land use)
 ```
 
 Importers never edit `data/projects.mjs`. They write a review list to `staging/` (new leads,
