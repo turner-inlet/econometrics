@@ -56,11 +56,11 @@ export const projects = [
   {
     id: "BRV-003", name: "Launch Commerce Center", aliases: ["84 Golden Knights Blvd"],
     developer: [c("InLight Real Estate Partners / DiGeronimo Companies", "inlight-lcc"), c("InLight", "lbr-q3")],
-    address: "84 Golden Knights Blvd", city: "Titusville",
+    address: "84 Golden Knights Blvd", parcels: ["23 3501-01-*-22"], city: "Titusville",
     type: "Spec Warehouse",
     acres: [c(10, "inlight-lcc")],
     parts: [
-      { name: "Building 1", sf: [c(137000, "inlight-lcc"), c(137000, "lbr-q3"), c(175000, "costar-sub", { reconciled: "CoStar's record; the developer and LBR both say 137,000, and CoStar's under-construction total reconciles once this is corrected" })], stage: [st("Under Construction", "2026-07-09", "inlight-lcc"), st("Under Construction", "2026-07", "costar-sub")], start: [c("2026-07", "costar-sub")], delivery: [c("2027-Q2", "inlight-lcc"), c("2027-07", "costar-sub")] },
+      { name: "Building 1", sf: [c(137000, "inlight-lcc"), c(137000, "lbr-q3"), c(175000, "costar-sub", { reconciled: "CoStar's record; the developer and LBR both say 137,000, and CoStar's under-construction total reconciles once this is corrected" })], stage: [st("Under Construction", "2026-07-09", "inlight-lcc"), st("Under Construction", "2026-07", "costar-sub"), st("Under Construction", "2026-08-21", "fdep-cgd", { note: "dewatering permit FLR20JN22 'Golden Knights Warehouse' on the 10 ac parcel" })], start: [c("2026-07", "costar-sub")], delivery: [c("2027-Q2", "inlight-lcc"), c("2027-07", "costar-sub")] },
     ],
     notes: "Matched on address: CoStar's unnamed 175,000 SF building at 84 Golden Knights Blvd is this project. Developer and LBR say 137,000 SF; preferred value is the developer's.",
   },
@@ -75,20 +75,20 @@ export const projects = [
   },
   {
     id: "BRV-005", name: "Lockheed Martin D5LE2 Production Facility",
-    developer: [c("Lockheed Martin", "lmt-d5")], address: "Lockheed Martin Titusville campus", city: "Titusville",
+    developer: [c("Lockheed Martin", "lmt-d5")], address: "1103 John Glenn Blvd", addresses: ["Lockheed Martin Titusville campus"], parcels: ["22 3533-00-760"], city: "Titusville",
     type: "Aerospace",
     parts: [
-      { name: "Production facility", sf: [c(225000, "lmt-d5"), c(225000, "defnews-2026-09")], stage: [st("Under Construction", "2025-01-31", "lmt-d5"), st("Under Construction", "2026-09-19", "defnews-2026-09", { note: "'projected to become operational in 2027'" })], delivery: [c("2027", "lmt-d5"), c("2027", "defnews-2026-09")] },
+      { name: "Production facility", sf: [c(225000, "lmt-d5"), c(225000, "defnews-2026-09")], stage: [st("Under Construction", "2025-01-31", "lmt-d5"), st("Under Construction", "2025-03-14", "fdep-cgd", { note: "dewatering permit FLR20IA49 'LMC - Florida Production Facility', 5+ ac, on a 14.25 ac parcel" }), st("Under Construction", "2026-09-19", "defnews-2026-09", { note: "'projected to become operational in 2027'" })], delivery: [c("2027", "lmt-d5"), c("2027", "defnews-2026-09")] },
     ],
     notes: "Owner-user defense manufacturing; about 300 jobs. Captive, not leasable supply.",
   },
   {
     id: "BRV-006", name: "Amazon Project Satellite (Titusville)",
-    developer: [c("Amazon", "ttv-amazon-tix")], address: "Horizon Dr", city: "Titusville",
+    developer: [c("Amazon", "ttv-amazon-tix")], address: "Horizon Dr", addresses: ["6695 Washington Ave"], parcels: ["23 3501-25-I"], city: "Titusville",
     type: "Build-to-Suit",
-    acres: [c(24, "ttv-amazon-tix-2", { note: "warehouse portion of the 45 ac Horizon Dr site" })],
+    acres: [c(24, "ttv-amazon-tix-2", { note: "warehouse portion of the 45 ac Horizon Dr site" }), c(24.66, "brevard-gis", { note: "parcel 23 3501-25-I (vacant industrial land) under the 'Project Satellite' dewatering permit" })],
     parts: [
-      { name: "Warehouse", sf: [c(112372, "ttv-amazon-tix-2")], stage: [st("Proposed", "2026-03-23", "ttv-amazon-tix", { note: "plans filed with the water district" })], delivery: [] },
+      { name: "Warehouse", sf: [c(112372, "ttv-amazon-tix-2")], stage: [st("Proposed", "2026-03-23", "ttv-amazon-tix", { note: "plans filed with the water district" }), st("Under Construction", "2026-09-19", "fdep-cgd", { note: "FDEP construction dewatering permit FLR20JP32 'Project Satellite', 5+ ac, issued 9/19/2026 on the 24.66 ac parcel: site work under way" })], delivery: [] },
     ],
     notes: "Horizon Dr, Titusville; land bought for $6.1M Dec 2025. Plans (112,372 SF on 24 of 45 ac) filed with SJRWMD per Talk of Titusville, read in full 12/1/2026; the article says a formal site plan is still to come and Amazon has not confirmed the use (the name and location point to Amazon Leo, not a delivery station). Not in the SJRWMD map-layer pull. No site-plan approval or building permit found yet.",
   },
@@ -217,7 +217,7 @@ export const projects = [
   },
   {
     id: "BRV-041", name: "TruLogics Distribution Center", aliases: ["Melbourne Distribution Center", "Opportunity Drive"],
-    developer: [c("Trusot Development", "costar-sub"), c("Trusot Development", "costar-news-trusot"), c("Smith Development", "lbr-q3", { note: "LBR names Smith Development; no other source does" })],
+    developer: [c("Trusot Development", "costar-sub"), c("Trusot Development", "costar-news-trusot"), c("Smith Development", "lbr-q3", { note: "LBR names Smith Development; no other source does. The parcel's owner of record is SDH Melbourne BP LLC (county GIS, 12/2/2026), which no public source ties to either firm; ask LBR" })],
     address: "Opportunity Dr at North Dr", addresses: ["4035 Opportunity Dr"], parcels: ["27 3626-00-2"], city: "Melbourne", type: "Spec Warehouse",
     acres: [c(40, "trulogics-flyer"), c(40, "brevard-gis", { note: "parcel 27 3626-00-2, DOR 4000 vacant industrial; owner of record SDH Melbourne BP LLC" })],
     totalSf: [c(583440, "trulogics-flyer"), c(583440, "costar-sub", { note: "sum of 3 buildings" })],
@@ -322,10 +322,10 @@ export const projects = [
   },
   {
     id: "BRV-083", name: "Foundation Commerce Center",
-    developer: [c("American Network Commercial, Inc.", "costar-sub")], address: "1540 Foundation Park Blvd SE", addresses: ["1520 Foundation Pkwy"], city: "Palm Bay",
+    developer: [c("American Network Commercial, Inc.", "costar-sub")], address: "1540 Foundation Park Blvd SE", addresses: ["1520 Foundation Pkwy", "1524 Foundation Park Blvd"], parcels: ["29 3709-00-23"], city: "Palm Bay",
     type: "Flex", acres: [c(21.5, "listing-foundation"), c(21.1957, "listing-foundation")],
     parts: [
-      { name: "Phase I", sf: [c(43001, "costar-sub"), c(43001, "listing-foundation")], stage: [st("Under Construction", "2026-10", "costar-sub")], start: [c("2026-10", "costar-sub")], delivery: [c("2027-03", "costar-sub")] },
+      { name: "Phase I", sf: [c(43001, "costar-sub"), c(43001, "listing-foundation")], stage: [st("Under Construction", "2026-01-30", "fdep-cgd", { note: "dewatering permit FLR20IY07 'Foundation Industrial Complex' on the 21.12 ac parcel (site work)" }), st("Under Construction", "2026-10", "costar-sub")], start: [c("2026-10", "costar-sub")], delivery: [c("2027-03", "costar-sub")] },
       { name: "Phase II (BTS 50,000 to 250,000 SF)", entitlement: true, sf: [], stage: [st("Proposed", "2026-10-01", "listing-foundation")], delivery: [] },
     ],
   },
@@ -368,8 +368,8 @@ export const projects = [
     id: "BRV-100", name: "Blue Origin Project Horizon",
     developer: [c("Blue Origin (Space Florida co-applicant)", "spacefl-horizon")], address: "Exploration Park / Rocket Park, Merritt Island", city: "Federal / Space Florida", area: "Spaceport",
     type: "Aerospace",
-    parts: [{ name: "Upper-stage factory", sf: [c(800000, "jmco-horizon", { superseded: "round figure from the early 2026 permit filings; Space Florida's 5/20/2026 announcement states 830,000" }), c(830000, "spacefl-horizon"), c(800000, "ttv-horizon", { superseded: "round figure from the early 2026 permit filings; Space Florida's 5/20/2026 announcement states 830,000" })], stage: [st("Proposed", "2026-02-24", "ttv-horizon", { note: "permits filed with SJRWMD" }), st("Permitted", "2026-03-26", "jmco-horizon", { note: "SJRWMD permit reported in trade press" }), st("Under Construction", "2026-03-06", "ns13-horizon", { note: "stormwater site work under way on the southern part of the campus" }), st("Under Construction", "2026-09", "nsf-cape-2026-09", { note: "building at foundation stage, footprint visible (search summary only)" })], delivery: [] }],
-    notes: "$600M, 500 jobs; 31 ac south of 8082 Space Commerce Way (Exploration Park). Space Florida approved up to $24.2M SIP (6/2/2026). No groundbreaking announced, but site work began 3/2026 and the building was at foundation stage by 9/2026. An FDEP 5+ ac construction NOI for 'blue origin, llc' was issued 7/30/2026 (site not confirmed as Horizon).",
+    parts: [{ name: "Upper-stage factory", sf: [c(800000, "jmco-horizon", { superseded: "round figure from the early 2026 permit filings; Space Florida's 5/20/2026 announcement states 830,000" }), c(830000, "spacefl-horizon", { note: "'an estimated 830,000-square-foot' facility (the developer's estimate)" }), c(800000, "ttv-horizon", { superseded: "round figure from the early 2026 permit filings; Space Florida's 5/20/2026 announcement states 830,000" })], stage: [st("Proposed", "2026-02-24", "ttv-horizon", { note: "permits filed with SJRWMD" }), st("Permitted", "2026-03-26", "jmco-horizon", { note: "SJRWMD permit reported in trade press" }), st("Under Construction", "2026-03-06", "ns13-horizon", { note: "stormwater site work under way on the southern part of the campus" }), st("Under Construction", "2026-09", "nsf-cape-2026-09", { note: "building at foundation stage, footprint visible (search summary only)" })], delivery: [] }],
+    notes: "$600M, 500 jobs; 31 ac south of 8082 Space Commerce Way (Exploration Park). Space Florida approved up to $24.2M SIP (6/2/2026). No groundbreaking announced, but site work began 3/2026 and the building was at foundation stage by 9/2026. An FDEP 5+ ac construction NOI for 'blue origin, llc' was issued 7/30/2026 (site not confirmed as Horizon). FDEP dewatering permits 'Blue Origin' (8/10/2026) and 'Blue Origin GS1' (10/3/2026) sit on the 139 ac campus parcel at 8082 Space Commerce Way; also not confirmed as Horizon.",
     distinctFrom: ["BRV-101"],
   },
   {
@@ -467,6 +467,29 @@ export const projects = [
     notes: "Heavy industrial yard; adds little or no building SF. Captive.",
   },
   {
+    id: "BRV-112", name: "Titan Titusville Aggregate Yard",
+    developer: [c("Titan", "fdep-cgd")], address: "7600 US Highway 1", parcels: ["23 3512-04-1-50"], city: "Titusville", cityBasis: "county GIS",
+    type: "IOS", acres: [c(14.34, "brevard-gis", { note: "parcel; vacant industrial land" })],
+    parts: [{ name: "Aggregate yard", sf: [], stage: [st("Under Construction", "2026-08-23", "fdep-cgd", { note: "dewatering permit FLR20JN41 'TITAN - TITUSVILLE', 1-5 ac" })], delivery: [] }],
+    notes: "Found 12/2/2026 in FDEP dewatering permits. Same operator as the Melbourne aggregate plant (BRV-050); use and size not stated. Heavy industrial yard; adds little or no building SF. Captive.",
+    distinctFrom: ["BRV-050"],
+  },
+  {
+    id: "BRV-113", name: "Smyrna Ready Mix Cocoa Plant",
+    developer: [c("Smyrna Ready Mix", "fdep-cgd")], address: "3520 Grissom Pkwy", parcels: ["24 3512-00-510"], city: "Cocoa", cityBasis: "county GIS",
+    type: "IOS", typeBasis: "concrete batch plant", acres: [c(10.47, "brevard-gis", { note: "parcel; vacant industrial land at the permit" })],
+    parts: [{ name: "Concrete plant", sf: [], stage: [st("Under Construction", "2025-03-30", "fdep-cgd", { note: "dewatering permit FLR20IC01 'Smyrna Ready Mix Facility', 5+ ac" })], delivery: [] }],
+    notes: "Found 12/2/2026 in FDEP dewatering permits; may be finished by now (check). Process plant; little building SF. Captive. Checked against the other Grissom Pkwy records: a different parcel from 3600 Grissom (BRV-031), Diamondback (3445) and Sims Crane.",
+    distinctFrom: ["BRV-031", "BRV-022", "BRV-021", "BRV-020", "BRV-023", "BRV-027"],
+  },
+  {
+    id: "BRV-114", name: "Sunbelt Rentals Melbourne Yard",
+    developer: [c("Sunbelt Rentals", "fdep-cgd")], address: "4320 Dow Rd", parcels: ["27 3626-00-255"], city: "Melbourne", cityBasis: "county GIS",
+    type: "IOS", typeBasis: "equipment rental yard", acres: [c(5.26, "brevard-gis", { note: "parcel; vacant industrial land at the permit" })],
+    parts: [{ name: "Equipment rental yard", sf: [], stage: [st("Under Construction", "2025-03-07", "fdep-cgd", { note: "dewatering permit FLR20HZ94 'Sunbelt Rentals', 5+ ac" })], delivery: [] }],
+    notes: "Found 12/2/2026 in FDEP dewatering permits; may be open by now (check). Yard with a small shop; captive.",
+  },
+  {
     id: "BRV-051", name: "EquipmentShare Titusville",
     developer: [c("EquipmentShare", "fdep-noi")], address: "Titusville", addresses: ["Golden Knights Blvd at Tico Rd"], parcels: ["23 3502-01-*-90", "23-35-02-01-*-77"], city: "Titusville", cityBasis: "county GIS",
     type: "IOS", acres: [c(3.25, "brevard-gis", { note: "parcel at the NOI point", measure: "one parcel" }), c(9.18, "tv-cc-2025-10-28", { note: "annexed site, parcels 23-35-02-01-*-90 and -77" })],
@@ -519,7 +542,7 @@ export const projects = [
     id: "BRV-032", name: "Linde Air Separation Plant Expansion (Mims)",
     developer: [c("Linde Inc.", "bc-legistar-linde")], address: "Hammock Rd, 150 ft north of Wiley Ave, Mims", parcels: ["21-35-09-00-511"],
     city: "Unincorporated Brevard", area: "North", type: "Manufacturing", acres: [c(10.46, "bc-legistar-linde", { note: "of a 26 ac site" })],
-    parts: [{ name: "Plant expansion (cryogenic cold box)", sf: [], stage: [st("Approved", "2025-07-17", "bc-legistar-linde", { note: "25Z00017 CUP approved by BCC; wetland determination 10/28/2025" })], delivery: [c("2027-Q1", "linde-2025-07", { note: "'expected to start up in the first quarter of 2027'" })] }],
+    parts: [{ name: "Plant expansion (cryogenic cold box)", sf: [], stage: [st("Approved", "2025-07-17", "bc-legistar-linde", { note: "25Z00017 CUP approved by BCC; wetland determination 10/28/2025" }), st("Approved", "2026-02-10", "bc-legistar-linde-2026-02", { note: "county laydown-site agreement for the plant on the 2/10/2026 agenda" }), st("Under Construction", "2026-02-19", "fdep-cgd-linde", { note: "FDEP construction dewatering permits issued 2/19 and 2/21/2026 at the plant site" })], delivery: [c("2027-Q1", "linde-2025-07", { note: "'expected to start up in the first quarter of 2027'" })] }],
     notes: "Industrial gases for launch (support letters from SpaceX, Nucor, CMC). Process plant; little building SF. Captive.",
   },
   {

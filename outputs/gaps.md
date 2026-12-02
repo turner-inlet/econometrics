@@ -14,7 +14,7 @@ As of 2026-11-30. Generated from `data/gaps.mjs`.
 - Status: partial
 - Host: ca.dep.state.fl.us/arcgis (open)
 - What happened: Active Construction Generic Permit NOIs pulled and placed with county GIS. The public layer returns only about 200 Brevard records and misses known sites (Harbour, TruLogics, Innovation Park), so it is a partial feed. Found Cranes Creek Commerce, EquipmentShare Titusville, Titan Melbourne aggregate plant, Tibbetts Truss Plant.
-- Next step: Request the full Brevard CGP NOI list since 12/1/2024 from FDEP Central District (Chapter 119), or export it from FDEP's ezDocs / NPDES search.
+- Next step: Run node scripts/import.mjs fdep-noi each refresh: it now includes construction dewatering permits (CGD), which carry many sites the NOI layer misses (12/2/2026: Amazon Project Satellite, Launch Commerce Center, Lockheed D5LE2, Foundation Commerce Center, Linde, plus new Titan Titusville, Smyrna Ready Mix and Sunbelt Rentals yards), places each on its county parcel and matches it to projects. For completeness, still request the full Brevard CGP NOI list since 12/1/2024 from FDEP Central District (Chapter 119).
 
 ## BCPAO parcel data (via Brevard County GIS)
 

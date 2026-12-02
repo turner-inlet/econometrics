@@ -5,6 +5,7 @@
 //   node scripts/import.mjs sjrwmd-gis [--since 2024-12-01]         live pull, writes data/erp-leads.json
 //   node scripts/import.mjs sjrwmd-export <file.xlsx|csv>          ePermitting Regulatory Search export
 //   node scripts/import.mjs costar-export <file.xlsx|csv>          CoStar property list export
+//   node scripts/import.mjs fdep-noi [--since 2024-12-01]          FDEP construction NOIs and dewatering permits -> data/noi-leads.json
 //   node scripts/import.mjs agendas [--since 2025-06-01] [--until <date>]   city and county agenda items
 import { writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -14,6 +15,10 @@ import { matchRecord } from "../lib/match.mjs";
 import { fetchBrevard, toLeads } from "../importers/sjrwmd-gis.mjs";
 import { readTable, col, isIndustrial, businessOnly } from "../importers/common.mjs";
 import { fetchAgendas, CASE } from "../importers/agendas.mjs";
+import { fetchBrevardNois, toNoiLeads } from "../importers/fdep-noi.mjs";
+import { parcelAt, cityAt, isIndustrialUse } from "../importers/brevard-gis.mjs";
+import { readFileSync } from "node:fs";
+import { isIndustrial as industrialName } from "../importers/common.mjs";
 import { normName } from "../lib/match.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -52,6 +57,28 @@ if (which === "sjrwmd-gis") {
     address: col(r, /site|loc|addr/i), parcels: [col(r, /parcel/i)].filter(Boolean),
   })).filter(r => isIndustrial(r.name)));
   review("sjrwmd-export", recs, r => `${r.permit} ${r.name} (${r.status}, received ${r.received ?? "?"}, issued ${r.issued ?? "?"}, ${r.acres ?? "?"} ac)`);
+} else if (which === "fdep-noi") {
+  // Every construction NOI or dewatering permit since the cut-off, placed on its county parcel;
+  // kept when the name or the parcel's land use is industrial, then matched to projects by
+  // parcel, address, name, or distance (within 150 m of a mapped project).
+  const all = fetchBrevardNois();
+  const since = opt("--since", "2024-12-01");
+  const geo = JSON.parse(readFileSync(join(ROOT, "data/geo.json"), "utf8")).projects;
+  const km = (a, b) => { const R = 6371, r = x => x * Math.PI / 180, dLat = r(b.lat - a.lat), dLon = r(b.lon - a.lon); return 2 * R * Math.asin(Math.sqrt(Math.sin(dLat / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLon / 2) ** 2)); };
+  const leads = [];
+  for (const l of toNoiLeads(all, since, () => true)) {
+    let pc = null; try { pc = parcelAt(l.lon, l.lat); } catch { /* GIS miss */ }
+    const use = pc ? `${pc.USE_CODE ?? ""} ${pc.USE_CODE_DESCRIPTION ?? ""}`.trim() : null;
+    if (!industrialName(l.name) && !isIndustrialUse(pc?.USE_CODE)) continue;
+    let city = null; try { city = cityAt(l.lon, l.lat); } catch { /* GIS miss */ }
+    const rec = { ...l, city, parcel: pc?.PARCEL_ID ?? null, parcelAcres: pc?.ACRES ?? null, use, situs: pc ? [pc.STREET_NUMBER, pc.STREET_NAME, pc.STREET_TYPE].filter(Boolean).join(" ") : null };
+    const hit = projects.find(p => matchRecord({ name: rec.name, address: rec.situs, parcels: [rec.parcel].filter(Boolean) }, p)) ??
+      projects.find(p => geo[p.id] && km(geo[p.id], rec) < 0.15);
+    leads.push({ ...rec, matched: hit?.id ?? null });
+  }
+  writeFileSync(join(ROOT, "data/noi-leads.json"), JSON.stringify(leads, null, 1) + "\n");
+  console.log(`FDEP: ${all.length} Brevard construction records; ${leads.length} industrial since ${since} written to data/noi-leads.json`);
+  review("fdep-noi", leads, r => `${r.issued} ${r.noi} ${r.name} (${r.kind}, ${r.size}) | ${r.city ?? ""} | parcel ${r.parcel ?? "?"} (${r.parcelAcres ?? "?"} ac, ${r.use ?? "use ?"}) | ${r.situs ?? ""}`);
 } else if (which === "agendas") {
   const until = opt("--until", new Date(Date.now() + 45 * 864e5).toISOString().slice(0, 10));
   const { items, errors } = fetchAgendas({ since: opt("--since", "2025-06-01"), until });

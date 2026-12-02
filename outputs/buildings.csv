@@ -7,10 +7,10 @@ BRV-001,Space Coast Innovation Park,"Phase II, Bldg 5",7980 Grissom Pky,Titusvil
 BRV-001,Space Coast Innovation Park,Phase III PID (master plan capacity),,Titusville,North,Spec Warehouse,true,false,Approved,2026-10-15,3542146,tv-cc-2026-10-13,,,2029,true,true
 BRV-002,NASA Causeway Logistics Center,Building A,,Titusville,North,Spec Warehouse,true,true,Under Construction,2026-09,215460,costar-sub,2027-04,costar-sub,2027,false,false
 BRV-002,NASA Causeway Logistics Center,Building B,,Titusville,North,Spec Warehouse,true,true,Under Construction,2026-06,91520,costar-sub,2027-04,costar-sub,2027,false,false
-BRV-003,Launch Commerce Center,Building 1,,Titusville,North,Spec Warehouse,true,true,Under Construction,2026-07-09,137000,inlight-lcc,2027-Q2,inlight-lcc,2027,false,false
+BRV-003,Launch Commerce Center,Building 1,,Titusville,North,Spec Warehouse,true,true,Under Construction,2026-08-21,137000,inlight-lcc,2027-Q2,inlight-lcc,2027,false,false
 BRV-004,NAP Commerce Park (Shepard Dr),Building,,Titusville,North,Spec Warehouse,true,true,Delivered,2026-04,101908,costar-sub,2026-04,costar-sub,,false,false
 BRV-005,Lockheed Martin D5LE2 Production Facility,Production facility,,Titusville,North,Aerospace,false,false,Under Construction,2026-09-19,225000,lmt-d5,2027,lmt-d5,2027,false,false
-BRV-006,Amazon Project Satellite (Titusville),Warehouse,,Titusville,North,Build-to-Suit,false,false,Proposed,2026-03-23,112372,ttv-amazon-tix-2,,,2029,true,false
+BRV-006,Amazon Project Satellite (Titusville),Warehouse,,Titusville,North,Build-to-Suit,false,false,Under Construction,2026-09-19,112372,ttv-amazon-tix-2,,,2027,true,false
 BRV-008,Blue Origin Titusville Manufacturing Facility,Phase II building,,Titusville,North,Aerospace,false,false,Approved,2026-08-27,50000,ttv-bo-tix,,,2029,true,false
 BRV-008,Blue Origin Titusville Manufacturing Facility,Phase III building,,Titusville,North,Aerospace,false,false,Approved,2025-09-23,142000,tv-cc-2025-09-23,,,2028,true,false
 BRV-009,Draper Titusville Test Facility,Building,,Titusville,North,Build-to-Suit,false,true,Delivered,2026-11-17,51010,costar-sub,2026-11,costar-sub,,false,false
@@ -69,12 +69,15 @@ BRV-107,Project Beep (Exploration Park),Campus,,Federal / Space Florida,Spacepor
 BRV-109,Panorama Melbourne Industrial Park,Four industrial buildings,,Melbourne,South,Spec Warehouse,true,false,Proposed,2026-11-19,450920,mel-pz-2026-11-19,,,2030,true,false
 BRV-049,Cranes Creek Commerce,Building,,Melbourne,South,Spec Warehouse,true,false,Under Construction,2026-11-09,69000,eastgroup-q3-2026,,,2027,true,false
 BRV-050,Titan Melbourne Aggregate Distribution Plant,Aggregate yard and plant,,Melbourne,South,IOS,false,false,Under Construction,2026-02-07,,,,,2027,true,false
+BRV-112,Titan Titusville Aggregate Yard,Aggregate yard,,Titusville,North,IOS,false,false,Under Construction,2026-08-23,,,,,2027,true,false
+BRV-113,Smyrna Ready Mix Cocoa Plant,Concrete plant,,Cocoa,Central,IOS,false,false,Under Construction,2025-03-30,,,,,2026,true,false
+BRV-114,Sunbelt Rentals Melbourne Yard,Equipment rental yard,,Melbourne,South,IOS,false,false,Under Construction,2025-03-07,,,,,2026,true,false
 BRV-051,EquipmentShare Titusville,Equipment rental yard,,Titusville,North,IOS,false,false,Under Construction,2026-05-30,,,,,2027,true,false
 BRV-088,Tibbetts Truss Plant,Truss manufacturing plant,,Palm Bay,South,Manufacturing,false,false,Under Construction,2025-01-30,,,,,2026,true,false
 BRV-062,Heritage Gateway (BJ Lane),Warehouse / distribution building,,West Melbourne,South,Spec Warehouse,true,false,Proposed,2026-10-20,245700,wm-cc-2026-12-01,,,2030,true,false
 BRV-063,9075 Ellis Rd Warehouse and Freight Yard,Warehouse / storage buildings and freight parking,,West Melbourne,South,IOS,false,false,Approved,2025-06-03,44800,wm-projlist-2026-10,,,2027,true,false
 BRV-030,Cirrus Properties Flex Warehouse,Flex warehouse,,Unincorporated Brevard,Central,Flex,true,false,Proposed,2026-09-14,18000,bc-legistar-cirrus,,,2030,true,false
 BRV-031,3600 Grissom Pkwy Industrial Rezoning (40 ac),"Land use to Industrial, zoning to M-2",,Cocoa,Central,Spec Warehouse,true,false,Proposed,2026-07-01,,,,,2030,true,true
-BRV-032,Linde Air Separation Plant Expansion (Mims),Plant expansion (cryogenic cold box),,Unincorporated Brevard,North,Manufacturing,false,false,Approved,2025-07-17,,,2027-Q1,linde-2025-07,2027,false,false
+BRV-032,Linde Air Separation Plant Expansion (Mims),Plant expansion (cryogenic cold box),,Unincorporated Brevard,North,Manufacturing,false,false,Under Construction,2026-02-19,,,2027-Q1,linde-2025-07,2027,false,false
 BRV-033,222 Yellow Place Industrial Park Annexation,Annexation with Industrial Park zoning,,Rockledge,Central,Flex,true,false,Proposed,2026-07-07,,,,,2030,true,true
 BRV-052,Lansing St Outdoor RV Storage,Outdoor storage yard,,Melbourne,South,IOS,false,false,Approved,2026-01-13,,,,,2028,true,false
