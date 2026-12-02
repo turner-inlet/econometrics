@@ -467,6 +467,33 @@ export const projects = [
     notes: "Heavy industrial yard; adds little or no building SF. Captive.",
   },
   {
+    id: "BRV-115", name: "ETA Space Titusville Facility", aliases: ["Eta Space"],
+    developer: [c("ETA Space, Inc.", "bc-scp-eta-2026-01")], address: "Spaceport Commerce Park (Shepard Dr / Armstrong Dr)", parcels: ["23 3503-NN-E"], city: "Titusville",
+    type: "Aerospace", acres: [c(2, "bc-scp-eta-2026-01", { note: "about 2 ac, southern part of parcel 23-35-03-NN-E" })],
+    parts: [
+      { name: "Lab, testing and fabrication building", sf: [c(6000, "bc-scp-eta-2026-01")], stage: [st("Proposed", "2026-01-13", "bc-scp-eta-2026-01", { note: "county approved the land sale for this plan; no site plan or permit found yet" })], delivery: [] },
+    ],
+    notes: "Found 12/2/2026 through the agenda importer. The plan also has a separate 4,000 SF office building, left out as non-industrial. Moving from a shared 15,000 SF space in Rockledge; 17 to 23 new jobs. Parcel still county-owned on 12/2/2026 (sale not closed or not yet recorded). Built for a user.",
+    distinctFrom: ["BRV-004", "BRV-116", "BRV-117"],
+  },
+  {
+    id: "BRV-116", name: "Milton J. Wood Fire Protection Titusville Facility", aliases: ["MJW Consolidated expansion"],
+    developer: [c("Milton J. Wood Fire Protection, Inc.", "bc-scp-mjw-2025-09")], address: "Spaceport Commerce Park (Shepard Dr / Armstrong Dr)", parcels: ["23 3503-NN-C.2"], city: "Titusville",
+    type: "Manufacturing", typeBasis: "pipe fabrication and fire-protection contractor shop",
+    acres: [c(3, "bc-scp-mjw-2025-09", { note: "about 3 ac, northwest part of parcel 23-35-03-NN-C" }), c(3, "brevard-gis", { note: "parcel 23 3503-NN-C.2, vacant industrial, now owned by the buyer" })],
+    parts: [{ name: "Fabrication building", sf: [c(25000, "bc-scp-mjw-2025-09", { note: "adopted resolution: 'manufacturing facility measuring 25,000 sq. ft.'" }), c(20600, "bc-scp-mjw-2025-09", { note: "the same packet's economic impact analysis: 20,600 SF" })], stage: [st("Proposed", "2025-09-16", "bc-scp-mjw-2025-09", { note: "county approved the land sale; the buyer owns the parcel (county GIS, 12/2/2026); no site plan or permit found yet" })], delivery: [] }],
+    notes: "Found 12/2/2026 through the agenda importer. Impact analysis timeline: construction 2025 to 2026, budget about $3.6M, 39 to 44 new jobs; no construction permit found as of 12/2/2026. Built for a user.",
+    distinctFrom: ["BRV-004", "BRV-115", "BRV-117"],
+  },
+  {
+    id: "BRV-117", name: "DENEC Solutions Titusville Plant",
+    developer: [c("DENEC Solutions", "bc-scp-denec-2026-05")], address: "Spaceport Commerce Park (Shepard Dr / Armstrong Dr)", parcels: ["23 3503-NN-C"], city: "Titusville",
+    type: "Manufacturing", acres: [c(3, "bc-scp-denec-2026-05", { note: "about 3 ac, southeast part of parcel 23-35-03-NN-C" })],
+    parts: [{ name: "Manufacturing plant", sf: [c(15000, "bc-scp-denec-2026-05", { note: "approximately" })], stage: [st("Proposed", "2026-05-05", "bc-scp-denec-2026-05", { note: "county approved the land sale for this plan; no site plan or permit found yet" })], delivery: [] }],
+    notes: "Found 12/2/2026 through the agenda importer. Moving from a small Titusville facility; about 4 new jobs, budget about $3M. Parcel still county-owned on 12/2/2026. Built for a user.",
+    distinctFrom: ["BRV-004", "BRV-115", "BRV-116"],
+  },
+  {
     id: "BRV-112", name: "Titan Titusville Aggregate Yard",
     developer: [c("Titan", "fdep-cgd")], address: "7600 US Highway 1", parcels: ["23 3512-04-1-50"], city: "Titusville", cityBasis: "county GIS",
     type: "IOS", acres: [c(14.34, "brevard-gis", { note: "parcel; vacant industrial land" })],

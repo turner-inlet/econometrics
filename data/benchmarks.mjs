@@ -13,6 +13,8 @@ export const benchmarks = [
   b("Vacancy", 3.2, "%", "Brevard County", "2026 Q4", "costar-sub"),
   b("Market asking rent", 13.70, "$/SF/yr", "Brevard County", "2026 Q4", "costar-sub", "Logistics $12.81; Specialized $13.74; Flex $15.78"),
   b("Forecast inventory growth 2027", 589444, "SF", "Brevard County", "CoStar forecast", "costar-sub"),
+  b("Non-owner-occupied industrial delivered since 2014", 690011, "SF", "Brevard County", "2014 to 2025", "edc-spec-letter-2025-12", "27 buildings, per CoStar data cited by the EDC; 443,046 SF excluding the Titusville Logistics Center (247,069 SF)"),
+  b("Unfulfilled industrial demand (inquiries)", 11400000, "SF", "Space Coast region", "2020 to 2025", "edc-spec-letter-2025-12", "'up to' 11.4M SF of requirements from RFPs and direct inquiries the EDC could not place; a demand signal, not absorption"),
   b("Forecast inventory growth 2028", 1203206, "SF", "Brevard County", "CoStar forecast", "costar-sub"),
   b("Forecast inventory growth 2029", 580236, "SF", "Brevard County", "CoStar forecast", "costar-sub"),
   b("Forecast inventory growth 2030", 630891, "SF", "Brevard County", "CoStar forecast", "costar-sub"),
