@@ -27,8 +27,8 @@ As of 2026-11-30. Generated from `data/gaps.mjs`.
 
 - Status: used
 - Host: spaceflorida.gov (open)
-- What happened: 27 packets from 2025 to 2026 read in full. Confirmed Project Daisy is Northrop Grumman (merged), added Blue Origin payload facility 125k SF, Project Horizon SIP, Beep terms, Relativity (Forge) financing. No building SF disclosed for Relativity, Beep, Horseshoe.
-- Next step: Re-check after the 12/10/2026 board (Relativity KSC sublease).
+- What happened: 27 packets from 2025 to 2026 read in full. Confirmed Project Daisy is Northrop Grumman (merged), added Blue Origin payload facility 125k SF, Project Horizon SIP, Beep terms, Relativity (Forge) financing. No building SF disclosed for Relativity, Beep, Horseshoe. 12/10/2026 board: Relativity's 239 ac, 30-year KSC sublease approved (per Florida Today and Spaceflight Now); the packet was not posted as of 12/11/2026.
+- Next step: Read the 12/10/2026 board packet and the 11/23/2026 Investment Committee packet once posted (event pages on spaceflorida.gov) for Relativity, Beep and Horseshoe building sizes.
 
 ## Brevard County permits (BASS / Accela) and county website
 

@@ -412,11 +412,11 @@ export const projects = [
     notes: "Built: under construction 7/2025 (Amazon); described as added by Amazon's 1/30/2026 FCC filing. The delivered date is the filing date, an upper bound.",
   },
   {
-    id: "BRV-106", name: "Relativity Space Terran R Expansion (KSC tract)",
+    id: "BRV-106", name: "Relativity Space Terran R Expansion (KSC tract)", aliases: ["Project Forge (KSC factory site)"],
     developer: [c("Relativity Space (Space Florida sublease)", "spacefl-relativity")], address: "KSC, NE end of former shuttle landing facility", city: "Federal / Space Florida", area: "Spaceport",
     type: "Aerospace", acres: [c(239, "yahoo-relativity")],
-    parts: [{ name: "Manufacturing, payload processing and test", entitlement: true, sf: [], stage: [st("Proposed", "2026-07-21", "spacefl-relativity")], delivery: [] }],
-    notes: "$565M, 590 jobs. No building SF published.",
+    parts: [{ name: "Manufacturing, payload processing and test", entitlement: true, sf: [], stage: [st("Proposed", "2026-07-21", "spacefl-relativity"), st("Approved", "2026-12-10", "ft-relativity-2026-12", { note: "Space Florida board voted unanimously to complete negotiations and enter a 30-year sublease (with renewals) of about 239 ac; preconstruction environmental permitting in final stages" }), st("Approved", "2026-12-10", "sfn-relativity-2026-12", { note: "sublease approved; site 'working under the working name Project Forge'" })], delivery: [] }],
+    notes: "$565M initial phase, 590 jobs. Terran R factory northeast of the former Shuttle Landing Facility. Spaceflight Now (12/11/2026) calls the 239 ac site 'Project Forge', the name also on the 9/2026 FDOT / Space Florida funding agreements (BRV-110). No building SF published; the 12/10/2026 board packet was not posted as of 12/11. Stays on the watch list until a building size and a filing appear.",
   },
   {
     id: "BRV-107", name: "Project Beep (Exploration Park)",
@@ -446,7 +446,7 @@ export const projects = [
     developer: [c("Relativity Space", "spacefl-bod-2026-09")], address: "Cape Canaveral Space Force Station and KSC", city: "Federal / Space Florida", area: "Spaceport",
     type: "Aerospace", excluded: "Funding agreements only: no SF or site plan. Add to the totals when a building size or permit appears.",
     parts: [{ name: "Payload processing facility (CCSFS) and upper-stage test facility (KSC)", sf: [], stage: [st("Approved", "2026-09-10", "spacefl-bod-2026-09", { note: "FDOT / Space Florida agreements up to $26M approved, including LC-16 improvements" })], delivery: [] }],
-    notes: "Appears separate from the Terran R tract at the former shuttle landing facility (BRV-106); confirm when site plans appear.",
+    notes: "The Project Forge name now also covers the 239 ac KSC factory site (BRV-106, Spaceflight Now 12/11/2026); this record keeps the 9/2026 funding agreements for the CCSFS payload processing facility and the KSC upper-stage test stand (right of entry and federal environmental approval per Spaceflight Now), so the two stay separate. Confirm when site plans appear.",
     distinctFrom: ["BRV-106"],
   },
 
